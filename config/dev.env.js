@@ -12,7 +12,7 @@ module.exports = merge(prodEnv, {
   // DW_API_URL: '"http://192.168.3.32:8081"',//开发环境不需要修改，只需要 config/index.js target
   // DW_WEB_URL: '"http://192.168.3.32:8081"',//开发环境不需要修改，只需要 config/index.js target
   // DW_RESOURCE_URL: '"http://192.168.3.32:8080"'
-  DW_API_URL: '"http://localhost:8081"',//开发环境不需要修改，只需要 config/index.js target
-  DW_WEB_URL: '"http://localhost:8081"',//开发环境不需要修改，只需要 config/index.js target
-  DW_RESOURCE_URL: '"http://localhost:8080"'
+  DW_API_URL: '""',//开发环境不需要修改，只需要 config/index.js target
+  DW_WEB_URL: '""',//开发环境不需要修改，只需要 config/index.js target
+  DW_RESOURCE_URL: '""'
 })

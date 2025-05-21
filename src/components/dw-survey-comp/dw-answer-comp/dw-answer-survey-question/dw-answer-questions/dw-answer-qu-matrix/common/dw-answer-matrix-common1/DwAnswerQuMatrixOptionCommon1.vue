@@ -5,7 +5,7 @@
         <table>
           <thead>
             <tr>
-              <td :colspan="survey.questions[index].quCols.length-1" class="dw-matrix-row-title-td" style="padding: 0 0 5px 0;" >
+              <td :colspan="survey.questions[index].quCols.length-1" class="dw-matrix-row-title-td" style="padding: 0 0 5px 0;">
                 <div class="dw-display-flex">
                   <div style="position: sticky;left: 0;z-index: 1;padding-left: 5px;font-size: 12px;color: #afafb0;">如显示不全，试试在矩阵表区域左右滑动</div>
                   <div style="flex-grow: 1;"></div>
@@ -13,42 +13,46 @@
               </td>
             </tr>
             <tr class="dw-el-radio-checkbox-tr">
-              <td v-for="(colOption) in survey.questions[index].quCols" v-if="!colOption.tempEmptyOption" :key="`col_${colOption.dwId}`" class="matrix-title-td">
-                <dw-html-label-common ref="dwEditLabel" :value="colOption.optionTitleObj" ></dw-html-label-common>
-              </td>
+              <template v-for="(colOption) in survey.questions[index].quCols">
+                <td v-if="!colOption.tempEmptyOption" :key="`col_${colOption.dwId}`" class="matrix-title-td">
+                  <dw-html-label-common ref="dwEditLabel" :value="colOption.optionTitleObj"></dw-html-label-common>
+                </td>
+              </template>
             </tr>
           </thead>
           <tbody v-for="(rowOption, rowOptionIndex) in survey.questions[index].quRows" :key="`matrix-rowOption-${rowOption.dwId}`">
             <tr>
-              <td :colspan="survey.questions[index].quCols.length-1" class="dw-matrix-row-title-td" style="text-align: left;" >
+              <td :colspan="survey.questions[index].quCols.length-1" class="dw-matrix-row-title-td" style="text-align: left;">
                 <div class="dw-display-flex">
                   <div style="position: sticky;left: 0;z-index: 1;padding-left: 5px;">
-                    <dw-html-label-common ref="dwEditLabel" :value="rowOption.optionTitleObj" ></dw-html-label-common>
+                    <dw-html-label-common ref="dwEditLabel" :value="rowOption.optionTitleObj"></dw-html-label-common>
                   </div>
                   <div style="flex-grow: 1;"></div>
                 </div>
               </td>
             </tr>
             <tr class="dw-el-radio-checkbox-tr">
-              <td v-for="(colOption, colIndex) in survey.questions[index].quCols" v-if="!colOption.tempEmptyOption" :key="`matrix-colOption-content-${colIndex}`" @click.stop="clickItem(rowOptionIndex,colIndex)" >
-                <template v-if="quType === 'MATRIX_RADIO'">
-                  <div class="dw-qu-item-el-checkbox-radio dw-item-checked matrix-item">
-                    <i v-if="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-solid fa-circle-dot animate__animated animate__tada dw-checked"></i>
-                    <i v-else class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-regular fa-circle"></i>
-                  </div>
-                </template>
-                <template v-else-if="quType === 'MATRIX_CHECKBOX'">
-                  <div class="dw-qu-item-el-checkbox-radio dw-item-checked matrix-item">
-                    <i v-if="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-solid fa-square-check animate__animated animate__tada dw-checked"></i>
-                    <i v-else class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-regular fa-square"></i>
-                  </div>
-                </template>
-                <template v-else-if="quType === 'MATRIX_INPUT'">
-                  <div style="padding: 5px;">
-                    <el-input v-model="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].answerValue" placeholder="请输入" @blur="onBlur"></el-input>
-                  </div>
-                </template>
-              </td>
+              <template v-for="(colOption, colIndex) in survey.questions[index].quCols">
+                <td v-if="!colOption.tempEmptyOption" :key="`matrix-colOption-content-${colIndex}`" @click.stop="clickItem(rowOptionIndex,colIndex)">
+                  <template v-if="quType === 'MATRIX_RADIO'">
+                    <div class="dw-qu-item-el-checkbox-radio dw-item-checked matrix-item">
+                      <i v-if="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-solid fa-circle-dot animate__animated animate__tada dw-checked"></i>
+                      <i v-else class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-regular fa-circle"></i>
+                    </div>
+                  </template>
+                  <template v-else-if="quType === 'MATRIX_CHECKBOX'">
+                    <div class="dw-qu-item-el-checkbox-radio dw-item-checked matrix-item">
+                      <i v-if="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-solid fa-square-check animate__animated animate__tada dw-checked"></i>
+                      <i v-else class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-regular fa-square"></i>
+                    </div>
+                  </template>
+                  <template v-else-if="quType === 'MATRIX_INPUT'">
+                    <div style="padding: 5px;">
+                      <el-input v-model="survey.questions[index].quRows[rowOptionIndex].rowCols[colIndex].answerValue" placeholder="请输入" @blur="onBlur"></el-input>
+                    </div>
+                  </template>
+                </td>
+              </template>
             </tr>
           </tbody>
         </table>

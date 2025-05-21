@@ -2,7 +2,7 @@
   <div style="padding: 0 10px;">
     <div>
       <div v-if="logicNum>0">
-        <div v-for="(item, itemIndex) in survey.questions[index].questionLogics" :key="`logic_${itemIndex}`">
+        <div v-for="(item, itemOptionIndex) in survey.questions[index].questionLogics" :key="`logic_${itemOptionIndex}`">
           <div v-if="item.logicType === logicType">
             <div v-if="item.error">
               <div style="color: red;font-size: 12px;">请确认每个配置项都有合适的值</div>
@@ -44,7 +44,7 @@
               <el-select v-model="item.skQuId" :multiple="logicType==='SHOW'" placeholder="请选择题目" style="width: 130px;" size="mini">
                 <el-option v-for="(question,questionIndex) in questions" :key="`question_${questionIndex}`" :value="question.dwId" :label="`Q${question.quNum}、${question.quTitleObj.dwText}`"></el-option>
               </el-select>
-              <el-button icon="el-icon-delete" size="mini" style="margin-left: 10px;" @click="deleteQuLogic(itemIndex)"></el-button>
+              <el-button icon="el-icon-delete" size="mini" style="margin-left: 10px;" @click="deleteQuLogic(itemOptionIndex)"></el-button>
             </div>
           </div>
         </div>
@@ -113,8 +113,8 @@ export default {
       this.survey.questions[this.index].questionLogics.push(questionLogic)
       // 逻辑要分类，计算不同类型的数量。
     },
-    deleteQuLogic (itemIndex) {
-      this.survey.questions[this.index].questionLogics.splice(itemIndex, 1)
+    deleteQuLogic (itemOptionIndex) {
+      this.survey.questions[this.index].questionLogics.splice(itemOptionIndex, 1)
     }
   }
 }

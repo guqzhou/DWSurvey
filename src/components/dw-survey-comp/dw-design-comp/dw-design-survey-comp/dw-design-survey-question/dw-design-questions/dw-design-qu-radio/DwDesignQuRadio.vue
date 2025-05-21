@@ -3,13 +3,10 @@
 </template>
 
 <script>
-import DwDesignQuestionCommon from '../../DwDesignQuestionCommon'
-import DwQuOptionCommon1 from '../../dw-design-options/dw-qu-option-common2/DwQuOptionCommon2.vue'
 import DwQuRadioOptions from './components/DwQuRadioOptions'
-import DwDesignQuestionBottomType1 from '../../dw-design-common/DwDesignQuestionBottomType1'
 export default {
   name: 'DwDesignQuRadio',
-  components: {DwDesignQuestionBottomType1, DwQuRadioOptions, DwQuOptionCommon1, DwDesignQuestionCommon},
+  components: {DwQuRadioOptions},
   model: {
     prop: 'survey',
     event: 'update-survey'

@@ -2,10 +2,11 @@
   <div>
     <el-select v-model="value" :multiple="quType==='CHECKBOX'" placeholder="请选择">
       <el-option
-        v-for="(item, index) in options"
-        :key="`fa_${index}`"
+        v-for="(item, optionIndex) in options"
+        :key="`fa_${optionIndex}`"
         :label="item.optionTitleObj.dwHtml"
-        :value="item.optionTitleObj.dwHtml">
+        :value="item.optionTitleObj.dwHtml"
+      >
       </el-option>
     </el-select>
   </div>
