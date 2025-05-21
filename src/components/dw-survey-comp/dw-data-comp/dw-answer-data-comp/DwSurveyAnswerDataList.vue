@@ -158,6 +158,7 @@ import {
 } from '../api/dw-survey-answer-data'
 import DwSurveyAnswerInfoDialog from './components/DwSurveyAnswerInfoDialog.vue'
 import {secondsToHms} from '../../dw-utils/dw-common/dw-common-1'
+import dwAuthorized from '../../../../utils/dw-authorized'
 
 export default {
   name: 'DwSurveyAnswerDataList',
@@ -332,7 +333,7 @@ export default {
       const surveyAnswerExportDownload = `/api/dwsurvey/app/v6/answer/export-log/download-answer-xls.do`
       const downUrl = `${process.env.DW_API_URL}${surveyAnswerExportDownload}?surveyId=${this.$route.params.dwSurveyId}&exportLogId=${this.exportLogId}`
       console.log('downUrl', downUrl)
-      window.location.href = downUrl
+      window.location.href = downUrl + '&Authorization='+dwAuthorized.getToken()
     },
     cancelExportData () {
       if (this.exportLogId !== null && this.exportLogInfoInterval !== null) {
