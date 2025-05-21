@@ -181,7 +181,12 @@ export default {
       if (quType === 'FILLBLANK') {
         try {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].answer)
+            const answer = this.survey.questions[this.index].answer
+            if (/^-?\d+(\.\d+)?$/.test(answer)) {
+              this.inputAnswer = this.survey.questions[this.index].answer
+            } else {
+              this.inputAnswer = JSON.parse(this.survey.questions[this.index].answer)
+            }
           }
         } catch (e) {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
