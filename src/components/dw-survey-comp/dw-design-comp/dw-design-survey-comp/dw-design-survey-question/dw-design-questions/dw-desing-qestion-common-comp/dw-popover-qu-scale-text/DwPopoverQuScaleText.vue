@@ -1,5 +1,5 @@
 <template>
-  <el-popover :value="survey.questions[index].quFocusObj.quScaleTextPopoverShow" trigger="manual" placement="right" popper-class="dw-popover-more-options" @show="showPopoverLoad" >
+  <el-popover :value="survey.questions[index].quFocusObj.quScaleTextPopoverShow" trigger="manual" placement="right" popper-class="dw-popover-more-options" @show="showPopoverLoad">
     <div style="display: block;">
       <div style="font-size: 14px;padding-bottom: 5px;">{{ popoverTitle }}</div>
       <div style="text-align: left;">
@@ -12,21 +12,21 @@
           <el-tag @click="clickTag('可能')">可能性</el-tag>
         </div>
         <div v-if="survey.questions[index].quType === 'MATRIX_SCALE'">
-          <div v-if="survey.questions[index].quAttr.scaleAttr.min!==undefined" style="padding: 0;" >
+          <div v-if="survey.questions[index].quAttr.scaleAttr.min!==undefined" style="padding: 0;">
             <div style="padding: 5px;">{{ survey.questions[index].quAttr.scaleAttr.min }}分文案：</div>
             <el-input v-model="leftText"></el-input>
           </div>
-          <div v-if="survey.questions[index].quAttr.scaleAttr.max!==undefined" style="padding: 0;" >
+          <div v-if="survey.questions[index].quAttr.scaleAttr.max!==undefined" style="padding: 0;">
             <div style="padding: 5px;">{{ survey.questions[index].quAttr.scaleAttr.max }}分文案：</div>
             <el-input v-model="rightText"></el-input>
           </div>
         </div>
         <div v-else>
-          <div v-if="survey.questions[index].quAttr.sliderAttr.min!==undefined" style="padding: 0;" >
+          <div v-if="survey.questions[index].quAttr.sliderAttr.min!==undefined" style="padding: 0;">
             <div style="padding: 5px;">{{ survey.questions[index].quAttr.sliderAttr.min }}分文案：</div>
             <el-input v-model="leftText"></el-input>
           </div>
-          <div v-if="survey.questions[index].quAttr.sliderAttr.max!==undefined" style="padding: 0;" >
+          <div v-if="survey.questions[index].quAttr.sliderAttr.max!==undefined" style="padding: 0;">
             <div style="padding: 5px;">{{ survey.questions[index].quAttr.sliderAttr.max }}分文案：</div>
             <el-input v-model="rightText"></el-input>
           </div>
@@ -36,12 +36,12 @@
         <!--        <el-button type="text" size="small" style="margin-top:5px;" @click="cancelAddOptionEvent">取消</el-button>-->
         <div style="text-align: left"><span style="font-size: 13px;margin-right: 5px;color: darkgrey;">提示：确定后会把此题所有的左右极点文字进行统一替换</span></div>
         <div style="text-align: right;">
-          <el-button type="primary" size="small" style="margin-top:5px;" @click="configBtnEvent" >确定</el-button>
+          <el-button type="primary" size="small" style="margin-top:5px;" @click="configBtnEvent">确定</el-button>
         </div>
       </div>
     </div>
     <div slot="reference" @click.stop="clickShowPopoverEvent">
-      <slot/>
+      <slot />
     </div>
   </el-popover>
 </template>

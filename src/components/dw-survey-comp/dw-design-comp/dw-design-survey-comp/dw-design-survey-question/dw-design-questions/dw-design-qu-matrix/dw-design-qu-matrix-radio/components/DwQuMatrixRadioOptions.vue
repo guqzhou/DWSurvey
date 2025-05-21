@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dw-qu-matrix-option-common1 v-model="survey" :index="index" ></dw-qu-matrix-option-common1>
+    <dw-qu-matrix-option-common1 v-model="survey" :index="index"></dw-qu-matrix-option-common1>
   </div>
 </template>
 

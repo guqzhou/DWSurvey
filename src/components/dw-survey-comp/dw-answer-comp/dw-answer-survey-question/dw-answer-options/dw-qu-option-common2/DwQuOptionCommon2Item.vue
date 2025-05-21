@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="dw-qu-item" @click.stop="clickItem" >
+    <div class="dw-qu-item" @click.stop="clickItem">
       <div class="dw-qu-item-body">
-        <template v-if="quType==='RADIO'" >
+        <template v-if="quType==='RADIO'">
           <!--        :style="survey.questions[quIndex].quRadios[optionIndex].checked ? `border-color:${themeColor}`: ''"-->
           <div :class="survey.questions[quIndex].quRadios[optionIndex].checked ? `dw-item-checked`: ''" class="dw-qu-item-el-checkbox-radio">
             <i v-if="survey.questions[quIndex].quRadios[optionIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-solid fa-circle-dot animate__animated animate__tada dw-checked"></i>
@@ -10,32 +10,32 @@
             <!--
             <i v-if="survey.questions[quIndex].quRadios[optionIndex].checked" :style="`color: ${themeColor}`" class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-solid fa-circle-check dw-checked" ></i>
             <i v-else class="dw-qu-item-el-checkbox-radio-icon dw-radio-icon fa-solid fa-circle-check" ></i>-->
-            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj" ></dw-html-label-common></div>
+            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj"></dw-html-label-common></div>
             <span v-show="survey.dwDebug">{{ survey.questions[quIndex].quRadios[optionIndex].checked }} </span>
           </div>
         </template>
-        <template v-else-if="quType==='CHECKBOX'" >
+        <template v-else-if="quType==='CHECKBOX'">
           <!--        :style="survey.questions[quIndex].quCheckboxs[optionIndex].checked ? `border-color:${themeColor}`: ''"-->
           <div :class="survey.questions[quIndex].quCheckboxs[optionIndex].checked ? `dw-item-checked`: ''" class="dw-qu-item-el-checkbox-radio">
             <!--
               <i v-if="survey.questions[quIndex].quCheckboxs[optionIndex].checked" :style="`color: ${themeColor}`" class="dw-qu-item-el-checkbox-radio-icon far fa-check-square dw-checked"></i>
               <i v-else class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>
               -->
-            <i v-if="survey.questions[quIndex].quCheckboxs[optionIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-solid fa-square-check animate__animated animate__tada dw-checked " ></i>
-            <i v-if="!survey.questions[quIndex].quCheckboxs[optionIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-regular fa-square" ></i>
-            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj" ></dw-html-label-common></div>
+            <i v-if="survey.questions[quIndex].quCheckboxs[optionIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-solid fa-square-check animate__animated animate__tada dw-checked "></i>
+            <i v-if="!survey.questions[quIndex].quCheckboxs[optionIndex].checked" class="dw-qu-item-el-checkbox-radio-icon dw-checkbox-icon fa-regular fa-square"></i>
+            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj"></dw-html-label-common></div>
             <span v-show="survey.dwDebug">{{ survey.questions[quIndex].quCheckboxs[optionIndex].checked }}</span>
           </div>
         </template>
         <template v-else>
           <div style="margin-bottom: 5px;">
-            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj" ></dw-html-label-common></div>
-            <template v-if="quType==='MULTIFILLBLANK'" >
+            <div class="dw-qu-item-option-title"><dw-html-label-common ref="dwEditLabel" :value="options[optionIndex].optionTitleObj"></dw-html-label-common></div>
+            <template v-if="quType==='MULTIFILLBLANK'">
               <!--              <el-input v-if="options[optionIndex].answerInputRow>1" v-model="survey.questions[quIndex].quMultiFillblanks[optionIndex].inputText" :class="isAnswer ? 'dw-input-active':''" :placeholder="options[optionIndex].placeholder" :autosize="{ minRows: options[optionIndex].answerInputRow }" :disabled="survey.readonly" type="textarea" @blur="onBlur" @input="onBlur"></el-input>
               <el-input v-else v-model="survey.questions[quIndex].quMultiFillblanks[optionIndex].inputText" :class="isAnswer ? 'dw-input-active':''" :placeholder="options[optionIndex].placeholder" :disabled="survey.readonly" @blur="onBlur" @input="onBlur"/>-->
               <dw-answer-input1 v-model="survey" :index="quIndex" :option-index="optionIndex" :input-attr="survey.questions[quIndex].quMultiFillblanks[optionIndex].inputAttr"></dw-answer-input1>
             </template>
-            <el-rate v-if="quType==='SCORE'" v-model="survey.questions[quIndex].quScores[optionIndex].answerScore" :max="survey.questions[quIndex].paramInt02" :colors="[survey.surveyStyle.pageThemeColor,survey.surveyStyle.pageThemeColor,survey.surveyStyle.pageThemeColor]" :disabled="survey.readonly" @change="clickItem" ></el-rate>
+            <el-rate v-if="quType==='SCORE'" v-model="survey.questions[quIndex].quScores[optionIndex].answerScore" :max="survey.questions[quIndex].paramInt02" :colors="[survey.surveyStyle.pageThemeColor,survey.surveyStyle.pageThemeColor,survey.surveyStyle.pageThemeColor]" :disabled="survey.readonly" @change="clickItem"></el-rate>
           </div>
         </template>
         <template>
@@ -47,10 +47,10 @@
           </transition>
         </template>
       </div>
-      <div class="dw-qu-item-toolbar dw-display-flex-right" ></div>
+      <div class="dw-qu-item-toolbar dw-display-flex-right"></div>
     </div>
     <div>
-      <template v-if="(options[optionIndex].checked && (quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)" >
+      <template v-if="(options[optionIndex].checked && (quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)">
         <div style="margin-bottom: 5px;">
           <!--          <el-input v-if="options[optionIndex].inputAttr.commonAttr.inputRow>1" v-model="options[optionIndex].otherText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" :autosize="{ minRows: options[optionIndex].inputAttr.commonAttr.inputRow }" type="textarea" ></el-input>
           <el-input v-else v-model="options[optionIndex].otherText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" />-->

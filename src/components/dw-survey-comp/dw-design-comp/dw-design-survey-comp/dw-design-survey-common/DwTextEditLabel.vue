@@ -1,18 +1,18 @@
 <template>
-  <div class="dwEditorRoot dw-width-100bf" @input="inputEdit" @mouseover="mouseover" @mouseleave="mouseleave" >
-    <div class="dw-flex-start" >
+  <div class="dwEditorRoot dw-width-100bf" @input="inputEdit" @mouseover="mouseover" @mouseleave="mouseleave">
+    <div class="dw-flex-start">
       <div class="dw-flex-item-auto">
-        <div id="curEdit" ref="curEdit" :class="[itemStatus.itemClick ? 'dw-input-focus':'dwEditRoot',itemStatus.itemHover ? 'dw-input-hover':'dwEditRoot']" :placeholder="value.dwPlaceholder" contenteditable="plaintext-only" class="dw-input-default dw-qu-option-text dw-border-blue editor-content-view" @click="editClick" @blur="editBlur" v-html="editorText" ></div>
+        <div id="curEdit" ref="curEdit" :class="[itemStatus.itemClick ? 'dw-input-focus':'dwEditRoot',itemStatus.itemHover ? 'dw-input-hover':'dwEditRoot']" :placeholder="value.dwPlaceholder" contenteditable="plaintext-only" class="dw-input-default dw-qu-option-text dw-border-blue editor-content-view" @click="editClick" @blur="editBlur" v-html="editorText"></div>
         <!--<div ref="curEdit" :class="[itemClick ? 'dw-input-focus':'dwEditRoot',hover ? 'dw-input-hover':'dwEditRoot']" :placeholder="value.dwPlaceholder" contenteditable="plaintext-only" class="dw-input-default dw-qu-option-text dw-border-blue editor-content-view" @click="editClick" v-html="value.dwHtml" ></div>-->
       </div>
-      <div class="dw-edit-toolbar" >
-        <div v-show="itemBtnShow" class="dw-qu-option-text dw-btn-blue-1 dw-cursor-pointer" style="margin-left: -1px!important;" @click="addToolbar" ><i class="fa fa-align-left"></i></div>
+      <div class="dw-edit-toolbar">
+        <div v-show="itemBtnShow" class="dw-qu-option-text dw-btn-blue-1 dw-cursor-pointer" style="margin-left: -1px!important;" @click="addToolbar"><i class="fa fa-align-left"></i></div>
       </div>
       <!--      itemClick: {{ itemClick }}  hover: {{ hover }}-->
       <!--      dwHtml: {{ value.dwHtml }}-->
     </div>
     <div>
-      <DwEditor ref="curDwEditor" :center-dialog-visible="centerDialogVisible" @upVisible="upVisible" @upHtmlValue="upHtmlValue" ></DwEditor>
+      <DwEditor ref="curDwEditor" :center-dialog-visible="centerDialogVisible" @upVisible="upVisible" @upHtmlValue="upHtmlValue"></DwEditor>
     </div>
   </div>
 </template>

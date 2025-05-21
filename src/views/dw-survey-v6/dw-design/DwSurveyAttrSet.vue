@@ -23,7 +23,7 @@
                           </div>
                         </el-form-item>
                         <el-form-item>
-                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anIpAttr.enabled" >启用IP回答限制</el-checkbox></div>
+                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anIpAttr.enabled">启用IP回答限制</el-checkbox></div>
                           <div style="font-size: 12px;">
                             每个IP可回答次数 <el-input-number v-model="thSurvey.surveyAttrs.anIpAttr.anNum" :min="1" :max="100000" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
                           </div>

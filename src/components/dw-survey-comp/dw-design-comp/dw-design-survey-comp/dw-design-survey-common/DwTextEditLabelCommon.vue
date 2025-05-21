@@ -1,8 +1,8 @@
 <template>
   <!--  @click.stop="clickItem"-->
-  <div @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem" >
+  <div @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem">
     <!--    <dw-text-edit-label ref="curEditLabel" v-model="value" :item-click="survey.curEditObj[itemIndex].itemClick" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>-->
-    <dw-text-edit-label ref="curEditLabel" v-model="value" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>
+    <dw-text-edit-label ref="curEditLabel" v-model="value" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue"></dw-text-edit-label>
   </div>
 </template>
 

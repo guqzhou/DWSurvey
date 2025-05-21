@@ -1,7 +1,7 @@
 <template>
   <div>
-    <dw-survey-dcs-wrapper-v6 :is-answer-data="true" >
-      <template v-slot:dw-dcs-main-slot="{survey}" >
+    <dw-survey-dcs-wrapper-v6 :is-answer-data="true">
+      <template v-slot:dw-dcs-main-slot>
         <div v-if="thSurvey!==null">
           <dw-survey-answer-data-list :survey="thSurvey"></dw-survey-answer-data-list>
         </div>
@@ -13,12 +13,11 @@
 <script>
 
 import DwSurveyAnswerDataList
-  from '../../../components/dw-survey-comp/dw-data-comp/dw-answer-data-comp/DwSurveyAnswerDataList.vue'
+from '../../../components/dw-survey-comp/dw-data-comp/dw-answer-data-comp/DwSurveyAnswerDataList.vue'
 import DwSurveyDcsWrapperV6 from '../../../components/common/DwSurveyDcsWrapperV6.vue'
 import {
-  getDesignSurveyJsonBySurveyId,
-  getSurveyTypeSimpleName
-} from "../../../components/dw-survey-comp/dw-utils/dw-survey-common";
+  getDesignSurveyJsonBySurveyId
+} from '../../../components/dw-survey-comp/dw-utils/dw-survey-common'
 
 export default {
   name: 'DwSurveyAnswerDataListV6',

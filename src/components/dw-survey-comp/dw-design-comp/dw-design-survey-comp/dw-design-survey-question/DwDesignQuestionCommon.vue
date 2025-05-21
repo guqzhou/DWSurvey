@@ -2,13 +2,13 @@
   <div @click.stop="clickItem">
     <!--    :class="hover || survey.curEditObj[itemIndex].itemClick ? 'focus-question':''" -->
     <div :class="hover || survey.questions[index].quFocusObj.quFocus ? 'focus-question':''" class="dw-question-root dw-padding-tb-5" @mouseover="mouseover" @mouseleave="mouseleave">
-      <div class="dw-question-top dw-height-20px" style="display: none;" >
+      <div class="dw-question-top dw-height-20px" style="display: none;">
         <div class="">
           <div class="dw-margin-left-right-10" style="font-size: 14px;"></div>
           <!--          || survey.curEditObj[itemIndex].itemClick-->
           <div v-show="hover || survey.questions[index].quFocusObj.quFocus" class="dw-display-flex-right">
             <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="复制本题" placement="top">
-              <div class="dw-question-toolbar dw-margin-right-10" ><i class="dwMoveSortQu dw-cursor-pointer dw-event-icon dw-event-color fa fa-copy" aria-hidden="true"></i></div>
+              <div class="dw-question-toolbar dw-margin-right-10"><i class="dwMoveSortQu dw-cursor-pointer dw-event-icon dw-event-color fa fa-copy" aria-hidden="true"></i></div>
             </el-tooltip>
             <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="向上移" placement="top">
               <div class="dw-question-toolbar dw-margin-right-5"><i class="dw-cursor-pointer dw-event-color fa fa-list-ul" aria-hidden="true"></i></div>
@@ -19,14 +19,14 @@
           </div>
         </div>
       </div>
-      <div class="dw-question-body" >
+      <div class="dw-question-body">
         <div class="dw-question-body-left dw-text-align-center dw-padding-top-2">
           <!--          || survey.curEditObj[itemIndex].itemClick-->
           <div v-show="hover || survey.questions[index].quFocusObj.quFocus">
             <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="移动本题" placement="left">
               <div class="dw-question-toolbar dw-margin-bottom-10"><i class="dwMoveSortQu dw-cursor-pointer dw-event-color fa fa-arrows" aria-hidden="true"></i></div>
             </el-tooltip>
-            <template v-if="survey.questions[index].quType !== 'PARAGRAPH' && survey.questions[index].quType !== 'PAGETAG'" >
+            <template v-if="survey.questions[index].quType !== 'PARAGRAPH' && survey.questions[index].quType !== 'PAGETAG'">
               <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="题目设置" placement="left">
                 <dw-popover-qu-attrs v-model="survey" :index="index" add-or-edit="add" @click-item="clickItem">
                   <div class="dw-question-toolbar dw-margin-bottom-10"><i class="dw-cursor-pointer dw-event-color fa fa-cog" aria-hidden="true"></i></div>
@@ -34,33 +34,33 @@
               </el-tooltip>
               <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="题目逻辑" placement="left">
                 <dw-popover-qu-logics v-model="survey" :index="index" add-or-edit="add" @click-item="clickItem">
-                  <el-badge :hidden="survey.questions[index].questionLogics.length<=0" :value="survey.questions[index].questionLogics.length" class="dw-el-badge-logic-set" >
+                  <el-badge :hidden="survey.questions[index].questionLogics.length<=0" :value="survey.questions[index].questionLogics.length" class="dw-el-badge-logic-set">
                     <div class="dw-question-toolbar dw-margin-bottom-10"><i class="dw-cursor-pointer dw-event-color fa fa-code-fork" aria-hidden="true"></i></div>
                   </el-badge>
                 </dw-popover-qu-logics>
               </el-tooltip>
             </template>
             <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="删除本题" placement="left">
-              <div class="dw-question-toolbar dw-margin-bottom-10" @click="deleteQu" ><i class="dw-cursor-pointer dw-event-color fa fa-trash-alt" aria-hidden="true"></i></div>
+              <div class="dw-question-toolbar dw-margin-bottom-10" @click="deleteQu"><i class="dw-cursor-pointer dw-event-color fa fa-trash-alt" aria-hidden="true"></i></div>
             </el-tooltip>
           </div>
         </div>
-        <div class="dw-question-body-center" >
-          <div class="dw-question-body-center-body dw-color-333" >
+        <div class="dw-question-body-center">
+          <div class="dw-question-body-center-body dw-color-333">
             <div class="dw-qu-content">
               <div v-if="survey.questions[index].quType !== 'PAGETAG'" class="dw-qu-title-body dw-display-flex dw-width-100bf">
                 <div v-if="survey.questions[index].quType !== 'PARAGRAPH'" class="dw-qu-num">{{ quNum }}、</div>
-                <div :class="survey.questions[index].quType !== 'PARAGRAPH' ? '':'dw-qu-paragraph'" class="dw-flex-item-auto" >
+                <div :class="survey.questions[index].quType !== 'PARAGRAPH' ? '':'dw-qu-paragraph'" class="dw-flex-item-auto">
                   <dw-text-edit-label-common ref="dwQuTitle" v-model="survey.questions[index].quTitleObj" :survey="survey" :index="index"></dw-text-edit-label-common>
                 </div>
-                <div class="dw-qu-type-name dw-padding-left-10" >
+                <div class="dw-qu-type-name dw-padding-left-10">
                   <div v-show="hover" class="dw-font-12 dw-color-grey-10">{{ survey.questions[index].quTypeName }}</div>
                 </div>
               </div>
 
               <div>
                 <el-collapse-transition>
-                  <div v-show="survey.questions[index].quAttr.hasOwnProperty('showQuNote') && survey.questions[index].quAttr.showQuNote" style="font-size: 12px;color: grey;margin-bottom: 5px;" >
+                  <div v-show="survey.questions[index].quAttr.hasOwnProperty('showQuNote') && survey.questions[index].quAttr.showQuNote" style="font-size: 12px;color: grey;margin-bottom: 5px;">
                     <dw-text-edit-label-common ref="dwQuNote" v-model="survey.questions[index].quNoteObj" :survey="survey" :index="index"></dw-text-edit-label-common>
                   </div>
                 </el-collapse-transition>
@@ -68,7 +68,7 @@
               <div class="dw-qu-content-body">
 
                 <div class="dw-qu-content-body-content">
-                  <slot name="editQuContent" ></slot>
+                  <slot name="editQuContent"></slot>
                 </div>
 
                 <div v-if="survey.questions[index].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled" class="dw-padding-top-5" style="font-size: 12px;color: grey;">
@@ -82,8 +82,8 @@
                       <div v-if="survey.questions[index].quType!=='FILLBLANK' && survey.questions[index].quType!=='UPLOADFILE'" class="dw-display-flex-left">
                         <template v-if="survey.questions[index].hv===4">
                           <el-tooltip :open-delay="openDelay" :disabled="survey.questions[index].quFocusObj.quMoreOptionShowEdit" class="item dw-margin-right-20" effect="dark" content="批量修改选项" placement="left">
-                            <dw-popover-more-options v-model="survey" :index="index" add-or-edit="edit" popover-title="修改题目选项" text-placeholder="请输入修改的内容" @click-item="clickItem" >
-                              <div class="dw-question-toolbar" ><i class="dw-cursor-pointer dw-event-color fa fa-pencil" aria-hidden="true"></i></div>
+                            <dw-popover-more-options v-model="survey" :index="index" add-or-edit="edit" popover-title="修改题目选项" text-placeholder="请输入修改的内容" @click-item="clickItem">
+                              <div class="dw-question-toolbar"><i class="dw-cursor-pointer dw-event-color fa fa-pencil" aria-hidden="true"></i></div>
                             </dw-popover-more-options>
                           </el-tooltip>
                         </template>
@@ -96,21 +96,21 @@
                           <!--                          :disabled="survey.curEditObj[itemIndex].itemClick"-->
                           <el-tooltip :open-delay="openDelay" :disabled="survey.questions[index].quFocusObj.quMoreOptionShow" class="item dw-margin-right-20" effect="dark" content="批量添加选项" placement="bottom">
                             <dw-popover-more-options v-model="survey" :index="index" add-or-edit="add" @click-item="clickItem">
-                              <div class="dw-question-toolbar" ><i class="dw-cursor-pointer dw-event-color fa fa-list-ul" aria-hidden="true"></i></div>
+                              <div class="dw-question-toolbar"><i class="dw-cursor-pointer dw-event-color fa fa-list-ul" aria-hidden="true"></i></div>
                             </dw-popover-more-options>
                           </el-tooltip>
                         </template>
                         <template v-if="survey.questions[index].quType==='RADIO' || survey.questions[index].quType==='CHECKBOX' || survey.questions[index].quType==='MATRIX_RADIO' || survey.questions[index].quType==='MATRIX_CHECKBOX'">
                           <el-tooltip :open-delay="openDelay" :disabled="survey.questions[index].quFocusObj.quScorePopoverShow" class="item dw-margin-right-20" effect="dark" content="批量配置分值" placement="right">
                             <dw-popover-set-qu-score v-model="survey" :index="index" add-or-edit="add" @click-item="clickItem">
-                              <div class="dw-question-toolbar" ><i class="dw-cursor-pointer dw-event-color fa-regular fa-star" aria-hidden="true"></i></div>
+                              <div class="dw-question-toolbar"><i class="dw-cursor-pointer dw-event-color fa-regular fa-star" aria-hidden="true"></i></div>
                             </dw-popover-set-qu-score>
                           </el-tooltip>
                         </template>
                         <template v-if="survey.questions[index].quType === 'MATRIX_SCALE' || survey.questions[index].quType === 'MATRIX_SLIDER' ">
                           <el-tooltip :open-delay="openDelay" :disabled="survey.questions[index].quFocusObj.quScaleTextPopoverShow" class="item dw-margin-right-20" effect="dark" content="批量配置分值" placement="right">
                             <dw-popover-qu-scale-text v-model="survey" :index="index" add-or-edit="add" @click-item="clickItem">
-                              <div class="dw-question-toolbar" ><i class="dw-cursor-pointer dw-event-color el-icon-set-up" aria-hidden="true"></i></div>
+                              <div class="dw-question-toolbar"><i class="dw-cursor-pointer dw-event-color el-icon-set-up" aria-hidden="true"></i></div>
                             </dw-popover-qu-scale-text>
                           </el-tooltip>
                         </template>
@@ -121,7 +121,7 @@
 
                 <div>
                   <el-collapse-transition>
-                    <div v-show="survey.questions[index].quFocusObj.quFocus" >
+                    <div v-show="survey.questions[index].quFocusObj.quFocus">
                       <div style="border-top: 1px solid #dadada;margin-top: 10px;padding: 10px 0;">
                         <div class="dw-display-flex" style="font-size: 13px;">
                           <div class="bottomQuAttrItem">
@@ -182,7 +182,7 @@
         <div class="dw-question-body-right dw-text-align-center dw-padding-top-2">
           <!--          || survey.curEditObj[itemIndex].itemClick-->
           <div v-show="hover || survey.questions[index].quFocusObj.quFocus">
-            <div class="dw-question-toolbar dw-margin-bottom-10" @click.stop="copyQu" ><i class="dw-cursor-pointer dw-event-color fa fa-clipboard" aria-hidden="true"></i></div>
+            <div class="dw-question-toolbar dw-margin-bottom-10" @click.stop="copyQu"><i class="dw-cursor-pointer dw-event-color fa fa-clipboard" aria-hidden="true"></i></div>
             <div v-show="index>0" class="dw-question-toolbar dw-margin-bottom-10" @click.stop="upQu"><i class="dw-cursor-pointer dw-event-color fa fa-arrow-up" aria-hidden="true"></i></div>
             <div v-show="(index+1)<survey.questions.length" class="dw-question-toolbar dw-margin-bottom-10" @click.stop="downQu"><i class="dw-cursor-pointer dw-event-color fa fa-arrow-down" aria-hidden="true"></i></div>
             <!--<div class="dw-question-toolbar dw-margin-bottom-10"><i class="dwMoveSortQu dw-cursor-pointer dw-event-color el-icon-top" aria-hidden="true"></i></div>-->
@@ -197,7 +197,6 @@
 
 <script>
 
-import DwTextEditLabel from '../dw-design-survey-common/DwTextEditLabel'
 import DwTextEditLabelCommon from '../dw-design-survey-common/DwTextEditLabelCommon'
 import DwPopoverMoreOptions from './dw-design-questions/dw-desing-qestion-common-comp/DwPopoverMoreOptions.vue'
 import {
@@ -207,19 +206,19 @@ import {
 import DwPopoverQuAttrs from './dw-design-questions/dw-desing-qestion-common-comp/DwPopoverQuAttrs.vue'
 import DwPopoverQuLogics from './dw-design-questions/dw-desing-qestion-common-comp/dw-popover-qu-logics/DwPopoverQuLogics.vue'
 import {v4 as uuidV4} from 'uuid'
-import {parseQuOptionType1Item, parseQuOptionTypeByQu, resetQuestion} from '../../../dw-utils/dw-survey-parse'
+import {parseQuOptionTypeByQu, resetQuestion} from '../../../dw-utils/dw-survey-parse'
 import {resetOtherClickItem} from '../../../dw-utils/dw-survey-update-item-click'
 import DwPopoverSetQuScore
-  from './dw-design-questions/dw-desing-qestion-common-comp/dw-popover-qu-score/DwPopoverSetQuScore.vue'
+from './dw-design-questions/dw-desing-qestion-common-comp/dw-popover-qu-score/DwPopoverSetQuScore.vue'
 import DwPopoverQuScaleText
-  from './dw-design-questions/dw-desing-qestion-common-comp/dw-popover-qu-scale-text/DwPopoverQuScaleText.vue'
+from './dw-design-questions/dw-desing-qestion-common-comp/dw-popover-qu-scale-text/DwPopoverQuScaleText.vue'
 
 export default {
   name: 'DwDesignQuestionCommon',
   components: {
     DwPopoverQuScaleText,
     DwPopoverSetQuScore,
-    DwPopoverQuLogics, DwPopoverQuAttrs, DwPopoverMoreOptions, DwTextEditLabelCommon, DwTextEditLabel},
+    DwPopoverQuLogics, DwPopoverQuAttrs, DwPopoverMoreOptions, DwTextEditLabelCommon},
   model: {
     prop: 'survey',
     event: 'update-survey'

@@ -10,10 +10,11 @@
       ghost-class="dwGhostClass"
       chosen-class="dwChosenClass"
       @start="onStart"
-      @end="onEnd">
+      @end="onEnd"
+    >
       <transition-group>
-        <div v-for="(item,optionIndex) in dragOptions" :key="`quOption-${optionIndex}`" >
-          <dw-qu-option-common2-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions" ></dw-qu-option-common2-item>
+        <div v-for="(item,optionIndex) in dragOptions" :key="`quOption-${optionIndex}`">
+          <dw-qu-option-common2-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions"></dw-qu-option-common2-item>
         </div>
       </transition-group>
     </draggable>

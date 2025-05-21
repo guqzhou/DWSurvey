@@ -9,12 +9,11 @@
 </template>
 
 <script>
-import DwAnswerSurveyMain from '../../../components/dw-survey-comp/dw-answer-comp/DwAnswerSurveyMain.vue'
 import DwAnswerSurvey from '../../../components/dw-survey-comp/dw-answer-comp/DwAnswerSurvey.vue'
 
 export default {
   name: 'DwAnswerSurveyV6',
-  components: {DwAnswerSurvey, DwAnswerSurveyMain},
+  components: {DwAnswerSurvey},
   data () {
     return {
       answerProps: {sid: null, answerId: null, anPwd: ''}

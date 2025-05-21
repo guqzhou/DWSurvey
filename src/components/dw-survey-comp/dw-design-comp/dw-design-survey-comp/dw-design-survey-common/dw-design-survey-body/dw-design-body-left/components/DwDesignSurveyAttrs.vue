@@ -1,29 +1,29 @@
 <template>
   <div>
-    <el-form ref="form" size="mini" >
+    <el-form ref="form" size="mini">
       <div>
         <div>
           <el-form-item>
-            <div><el-checkbox v-model="survey.surveyAttrs.opoqAttr.enabled" >一页一题</el-checkbox></div>
+            <div><el-checkbox v-model="survey.surveyAttrs.opoqAttr.enabled">一页一题</el-checkbox></div>
           </el-form-item>
         </div>
         <div class="dw-title-attr">回答限制</div>
         <div style="padding-left: 10px;">
           <el-form-item>
-            <div><el-checkbox v-model="survey.surveyAttrs.anBroAttr.enabled" >启用浏览器终端回答限制</el-checkbox></div>
+            <div><el-checkbox v-model="survey.surveyAttrs.anBroAttr.enabled">启用浏览器终端回答限制</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anBroAttr.enabled" style="font-size: 12px;">
-              每个浏览器可回答次数<el-input-number :min="1" :max="100000" v-model="survey.surveyAttrs.anBroAttr.anNum" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
+              每个浏览器可回答次数<el-input-number v-model="survey.surveyAttrs.anBroAttr.anNum" :min="1" :max="100000" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
             </div>
           </el-form-item>
           <el-form-item>
-            <div><el-checkbox v-model="survey.surveyAttrs.anIpAttr.enabled" >启用IP回答限制</el-checkbox></div>
+            <div><el-checkbox v-model="survey.surveyAttrs.anIpAttr.enabled">启用IP回答限制</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anIpAttr.enabled" style="font-size: 12px;">
-              每个IP可回答次数<el-input-number :min="1" :max="100000" v-model="survey.surveyAttrs.anIpAttr.anNum" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
+              每个IP可回答次数<el-input-number v-model="survey.surveyAttrs.anIpAttr.anNum" :min="1" :max="100000" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
             </div>
           </el-form-item>
-          <el-checkbox v-model="survey.surveyAttrs.anRefreshAttr.randomCode" >重复回答启用验证码</el-checkbox>
+          <el-checkbox v-model="survey.surveyAttrs.anRefreshAttr.randomCode">重复回答启用验证码</el-checkbox>
           <el-form-item>
-            <div><el-checkbox v-model="survey.surveyAttrs.anPwdAttr.enabled" >启用通过密码答卷</el-checkbox></div>
+            <div><el-checkbox v-model="survey.surveyAttrs.anPwdAttr.enabled">启用通过密码答卷</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anPwdAttr.enabled"><el-input v-model="survey.surveyAttrs.anPwdAttr.anPwdCode" size="mini" placeholder="请输入密码" style="width: 160px;"></el-input></div>
           </el-form-item>
         </div>
@@ -52,19 +52,19 @@
           <el-form-item>
             <div><el-checkbox v-model="survey.surveyAttrs.anEndNumAttr.enabled">指定结束份数</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anEndNumAttr.enabled">
-              <el-input-number :min="1" :max="100000" v-model="survey.surveyAttrs.anEndNumAttr.endNum" size="mini" style="width: 160px;"></el-input-number>
+              <el-input-number v-model="survey.surveyAttrs.anEndNumAttr.endNum" :min="1" :max="100000" size="mini" style="width: 160px;"></el-input-number>
             </div>
           </el-form-item>
           <el-form-item>
             <div><el-checkbox v-model="survey.surveyAttrs.anStartTimeAttr.enabled">指定开始时间</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anStartTimeAttr.enabled">
-              <el-date-picker v-model="survey.surveyAttrs.anStartTimeAttr.startTime" value-format="yyyy-MM-dd HH:mm:ss" type="datetime" placeholder="选择日期时间" style="width: 160px;" ></el-date-picker>
+              <el-date-picker v-model="survey.surveyAttrs.anStartTimeAttr.startTime" value-format="yyyy-MM-dd HH:mm:ss" type="datetime" placeholder="选择日期时间" style="width: 160px;"></el-date-picker>
             </div>
           </el-form-item>
           <el-form-item>
             <div><el-checkbox v-model="survey.surveyAttrs.anEndTimeAttr.enabled">指定结束时间</el-checkbox></div>
             <div v-show="survey.surveyAttrs.anEndTimeAttr.enabled">
-              <el-date-picker v-model="survey.surveyAttrs.anEndTimeAttr.endTime" value-format="yyyy-MM-dd HH:mm:ss" type="datetime" placeholder="选择日期时间" style="width: 160px;" ></el-date-picker>
+              <el-date-picker v-model="survey.surveyAttrs.anEndTimeAttr.endTime" value-format="yyyy-MM-dd HH:mm:ss" type="datetime" placeholder="选择日期时间" style="width: 160px;"></el-date-picker>
             </div>
           </el-form-item>
         </div>

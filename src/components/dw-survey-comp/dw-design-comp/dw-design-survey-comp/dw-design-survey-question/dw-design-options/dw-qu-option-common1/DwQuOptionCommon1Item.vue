@@ -1,10 +1,10 @@
 <template>
   <!--  @click.stop="clickItem"-->
-  <div class="dw-qu-item" @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem" >
-    <div v-show="itemBtnShow" class="dw-qu-item-toolbar" >
+  <div class="dw-qu-item" @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem">
+    <div v-show="itemBtnShow" class="dw-qu-item-toolbar">
       <div class="dw-display-grid">
         <div class="dw-question-toolbar"><i class="dwMoveSortQuOption dw-cursor-pointer dw-event-color el-icon-rank" aria-hidden="true"></i></div>
-        <div class="dw-question-toolbar" @click.stop="addOptionBefore" ><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
+        <div class="dw-question-toolbar" @click.stop="addOptionBefore"><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
         <div class="dw-question-toolbar" @click.stop="deleteOption"><i class="dw-cursor-pointer dw-event-color el-icon-remove-outline" aria-hidden="true"></i></div>
       </div>
     </div>
@@ -13,7 +13,7 @@
         <!--
         <i v-show="quType==='RADIO'" class="dw-qu-item-el-checkbox-radio-icon far fa-circle"></i>
         <i v-show="quType==='CHECKBOX'" class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>-->
-        <el-badge :hidden="!(survey.questions[quIndex].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || options[optionIndex].scoreNum===undefined" :value="`${options[optionIndex].scoreNum}分`" class="dw-el-badge-option-score" type="warning" >
+        <el-badge :hidden="!(survey.questions[quIndex].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || options[optionIndex].scoreNum===undefined" :value="`${options[optionIndex].scoreNum}分`" class="dw-el-badge-option-score" type="warning">
           <i v-show="quType==='RADIO'" class="dw-qu-item-el-checkbox-radio-icon far fa-circle"></i>
           <i v-show="quType==='CHECKBOX'" class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>
         </el-badge>
@@ -21,10 +21,10 @@
           <strong style="color: red;">{{ options[optionIndex].scoreNum }}</strong>
         </div>-->
         <!--        <dw-text-edit-label ref="dwEditLabel" v-model="value" :item-click="survey.curEditObj[itemIndex].itemClick" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>-->
-        <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>
+        <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue"></dw-text-edit-label>
       </div>
-      <template v-if="((quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)" >
-        <el-input v-if="options[optionIndex].inputAttr.commonAttr.inputRow>1" v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" :autosize="{ minRows: options[optionIndex].inputAttr.commonAttr.inputRow }" type="textarea" ></el-input>
+      <template v-if="((quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)">
+        <el-input v-if="options[optionIndex].inputAttr.commonAttr.inputRow>1" v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" :autosize="{ minRows: options[optionIndex].inputAttr.commonAttr.inputRow }" type="textarea"></el-input>
         <el-input v-else v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" />
       </template>
     </div>

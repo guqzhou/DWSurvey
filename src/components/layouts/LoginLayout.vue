@@ -1,13 +1,13 @@
 <template>
-  <div id="dw-layout" style="height: 100vh;" class="dw-layout-body" >
+  <div id="dw-layout" style="height: 100vh;" class="dw-layout-body">
     <el-container>
       <el-container style="padding: 0px;height: calc(100vh - 80px);">
-        <el-header height="80" style="padding: 0px;" >
+        <el-header height="80" style="padding: 0px;">
           <dw-header-login></dw-header-login>
         </el-header>
         <el-container style="z-index: 1;">
           <el-container>
-            <el-main style="padding: 20px 0px;" >
+            <el-main style="padding: 20px 0px;">
               <router-view></router-view>
             </el-main>
           </el-container>
@@ -19,16 +19,12 @@
 </template>
 <script>
 
-import DwHeader from '@/components/layouts/DwHeader.vue'
 import DwHeaderLogin from '@/components/layouts/DwHeaderLogin.vue'
-import DwNavMenu from '@/components/layouts/DwNavMenu.vue'
 import DwFooter from '@/components/layouts/DwFooter.vue'
 
 export default {
   name: 'LoginLayout',
   components: {
-    'dw-nav-menu': DwNavMenu,
-    'dw-header': DwHeader,
     'dw-header-login': DwHeaderLogin,
     'dw-footer': DwFooter
   },

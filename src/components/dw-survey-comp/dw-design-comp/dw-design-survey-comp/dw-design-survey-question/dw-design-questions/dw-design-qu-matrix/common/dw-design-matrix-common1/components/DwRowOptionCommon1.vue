@@ -10,40 +10,42 @@
     ghost-class="dwGhostClass"
     chosen-class="dwChosenClass"
     @start="onStart"
-    @end="onEnd">
+    @end="onEnd"
+  >
     <tr v-for="(rowOption, rowOptionIndex) in dragOptions" :key="`matrix-rowOption-${rowOption.dwId}`">
-      <td style="text-align: left;min-width: 200px;position: sticky;left: 0;z-index: 1;padding-left: 5px;" >
+      <td style="text-align: left;min-width: 200px;position: sticky;left: 0;z-index: 1;padding-left: 5px;">
         <div style="padding-left: 10px;">
-          <dw-row-option-common1-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="rowOptionIndex" :qu-type="quType" @refresh-options="refreshOptions" ></dw-row-option-common1-item>
+          <dw-row-option-common1-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="rowOptionIndex" :qu-type="quType" @refresh-options="refreshOptions"></dw-row-option-common1-item>
         </div>
       </td>
-      <td v-for="(option, colIndex) in survey.questions[index].quCols" v-if="!option.tempEmptyOption" :key="`matrix-colOption-content-${colIndex}`" style="padding-right: 40px;" class="dwMoveSortQuOption">
-        <template v-if="quType === 'MATRIX_RADIO'">
-          <el-badge :hidden="!(survey.questions[index].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || option.scoreNum===undefined" :value="`${option.scoreNum}分`" class="dw-el-badge-option-score" type="warning" >
-            <i class="dw-qu-item-el-checkbox-radio-icon far fa-circle"></i>
-          </el-badge>
-        </template>
-        <template v-else-if="quType === 'MATRIX_CHECKBOX'">
-          <el-badge :hidden="!(survey.questions[index].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || option.scoreNum===undefined" :value="`${option.scoreNum}分`" class="dw-el-badge-option-score" type="warning" >
-            <i class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>
-          </el-badge>
-        </template>
-        <template v-else-if="quType === 'MATRIX_INPUT'">
-          <el-input></el-input>
-        </template>
-      </td>
+      <template v-for="(option, colIndex) in survey.questions[index].quCols">
+        <td v-if="!option.tempEmptyOption" :key="`matrix-colOption-content-${colIndex}`" style="padding-right: 40px;" class="dwMoveSortQuOption">
+          <template v-if="quType === 'MATRIX_RADIO'">
+            <el-badge :hidden="!(survey.questions[index].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || option.scoreNum===undefined" :value="`${option.scoreNum}分`" class="dw-el-badge-option-score" type="warning">
+              <i class="dw-qu-item-el-checkbox-radio-icon far fa-circle"></i>
+            </el-badge>
+          </template>
+          <template v-else-if="quType === 'MATRIX_CHECKBOX'">
+            <el-badge :hidden="!(survey.questions[index].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || option.scoreNum===undefined" :value="`${option.scoreNum}分`" class="dw-el-badge-option-score" type="warning">
+              <i class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>
+            </el-badge>
+          </template>
+          <template v-else-if="quType === 'MATRIX_INPUT'">
+            <el-input></el-input>
+          </template>
+        </td>
+      </template>
     </tr>
   </draggable>
 </template>
 
 <script>
 import draggable from 'vuedraggable'
-import DwColOptionCommon1Item from './DwColOptionCommon1Item.vue'
 import DwRowOptionCommon1Item from './DwRowOptionCommon1Item.vue'
 
 export default {
   name: 'DwRowOptionCommon1',
-  components: {DwRowOptionCommon1Item, DwColOptionCommon1Item, draggable},
+  components: {DwRowOptionCommon1Item, draggable},
   model: {
     prop: 'options',
     event: 'update-options'

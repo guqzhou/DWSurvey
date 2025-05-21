@@ -1,9 +1,9 @@
 <template>
   <!--  trigger="manual"  :value="popoverValue" -->
-  <el-popover :value="survey.questions[index].quFocusObj.quLogicShow" trigger="manual" placement="right-start" width="700" popper-class="dw-qu-set-popper" @show="showPopoverLoad" >
+  <el-popover :value="survey.questions[index].quFocusObj.quLogicShow" trigger="manual" placement="right-start" width="700" popper-class="dw-qu-set-popper" @show="showPopoverLoad">
     <div>
       <div>
-        <el-tabs v-model="activeName" :before-leave="beforeLeave" >
+        <el-tabs v-model="activeName" :before-leave="beforeLeave">
           <el-tab-pane label="显示逻辑" name="logicShowTab">
             <span slot="label">显示逻辑&nbsp;<el-badge :value="logicNumShow" :hidden="logicNumShow<=0" class="mark" /></span>
             <dw-qu-logic-show-go v-model="survey" :index="index" logic-type="SHOW"></dw-qu-logic-show-go>
@@ -17,7 +17,7 @@
     </div>
     <!--    @click.stop="clickShowPopoverEvent"-->
     <div slot="reference" @click.stop="clickShowPopoverEvent">
-      <slot/>
+      <slot />
     </div>
   </el-popover>
 </template>

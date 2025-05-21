@@ -3,7 +3,8 @@
     :visible.sync="dialogVisible"
     :append-to-body="true"
     title="提示"
-    width="600px">
+    width="600px"
+  >
     <div>
       <div style="font-size: 14px;font-weight: 600;">需要更多题型吗？企业版支持多达&nbsp;<span style="color: #ce6105;">50多种题型</span>，赶快了解一下吧！</div>
       <div style="font-size: 13px;color: #9d9d9d;margin-top: 10px;">提示：设计数据已经自动保存</div>

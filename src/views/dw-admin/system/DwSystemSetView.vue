@@ -36,7 +36,8 @@
                         class="avatar-uploader"
                         action="/api/dwsurvey/up/up-file.do"
                         :before-upload="handleExceed"
-                        :show-file-list="false" >
+                        :show-file-list="false"
+                      >
                         <img v-if="form.logoImageUrl" :src="form.logoImageUrl" class="avatar">
                         <img v-else src="@/assets/logo.png" class="avatar">
                       </el-upload>

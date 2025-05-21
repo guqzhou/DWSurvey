@@ -11,11 +11,12 @@
         ghost-class="dwGhostClass"
         chosen-class="dwChosenClass"
         @start="onStart"
-        @end="onEnd">
+        @end="onEnd"
+      >
         <transition-group :style="`grid-template-columns: repeat(${survey.questions[index].cellCount}, minmax(auto,1fr));`" class="dw-grid">
-          <div v-for="(item,optionIndex) in dragOptions" :key="`quOption-${optionIndex}`" style="width: 100%;" >
+          <div v-for="(item,optionIndex) in dragOptions" :key="`quOption-${optionIndex}`" style="width: 100%;">
             <!--            <dw-qu-option-common1-item ref="quCommonItem" v-model="item.optionTitleObj" :survey="survey" :option-index="optionIndex" :qu-type="quType" ></dw-qu-option-common1-item>-->
-            <dw-qu-option-common1-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions" ></dw-qu-option-common1-item>
+            <dw-qu-option-common1-item ref="quCommonItem" v-model="dragOptions" :survey="survey" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions"></dw-qu-option-common1-item>
           </div>
         </transition-group>
       </draggable>

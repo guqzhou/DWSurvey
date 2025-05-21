@@ -5,8 +5,9 @@
       :default-active="defActive"
       class="el-menu-vertical-demo"
       style="height: 600px;"
-      router>
-      <el-menu-item index="/v6/dw/user" >
+      router
+    >
+      <el-menu-item index="/v6/dw/user">
         <i class="el-icon-user"></i>
         <span slot="title">我的账号</span>
       </el-menu-item>
@@ -21,8 +22,9 @@
       :default-active="defActive"
       class="el-menu-vertical-demo"
       style="height: 600px;"
-      router>
-      <el-menu-item index="/v6/lr/dw/user" >
+      router
+    >
+      <el-menu-item index="/v6/lr/dw/user">
         <i class="el-icon-user"></i>
         <span slot="title">我的账号</span>
       </el-menu-item>

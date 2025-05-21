@@ -39,7 +39,8 @@
           <div v-if="survey.questions[index].quCols!==null">
             <el-table
               ref="singleTable"
-              :data="survey.questions[index].quCols.slice(1)">
+              :data="survey.questions[index].quCols.slice(1)"
+            >
               <el-table-column property="optionTitleObj.dwText" label="列标题" width="520"></el-table-column>
               <el-table-column property="address" label="列分值" width="180">
                 <template slot-scope="scope">

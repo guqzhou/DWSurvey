@@ -4,7 +4,7 @@
 
 <script>
 import DwSurveyAnswerReview
-  from '../../../components/dw-survey-comp/dw-data-comp/dw-answer-data-comp/DwSurveyAnswerReview.vue'
+from '../../../components/dw-survey-comp/dw-data-comp/dw-answer-data-comp/DwSurveyAnswerReview.vue'
 
 export default {
   name: 'DwSurveyAnswerReviewV6',

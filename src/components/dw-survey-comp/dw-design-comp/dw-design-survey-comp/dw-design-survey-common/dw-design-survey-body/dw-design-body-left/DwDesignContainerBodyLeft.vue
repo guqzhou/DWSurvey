@@ -33,9 +33,10 @@
               chosen-class="dwChosenClass"
               @onAdd="onAdd"
               @start="onStart"
-              @end="onEnd">
+              @end="onEnd"
+            >
               <transition-group>
-                <div v-for="(item, index) in survey.questions" :key="`surveyQu${index}`" >
+                <div v-for="(item, index) in survey.questions" :key="`surveyQu${index}`">
                   <dw-design-catalog-qu-item v-model="survey" :index="index"></dw-design-catalog-qu-item>
                 </div>
               </transition-group>

@@ -1,13 +1,12 @@
 <template>
-  <dw-qu-score-options v-model="survey" :index="index" ></dw-qu-score-options>
+  <dw-qu-score-options v-model="survey" :index="index"></dw-qu-score-options>
 </template>
 
 <script>
-import DwQuMFbkOptions from './components/DwQuScoreOptions.vue'
 import DwQuScoreOptions from './components/DwQuScoreOptions.vue'
 export default {
   name: 'DwAnswerQuScore',
-  components: {DwQuScoreOptions, DwQuMFbkOptions},
+  components: {DwQuScoreOptions},
   model: {
     prop: 'survey',
     event: 'update-survey'

@@ -13,60 +13,61 @@
           v-for="item in checkType"
           :key="item.value"
           :label="item.label"
-          :value="item.value">
+          :value="item.value"
+        >
         </el-option>
       </el-select>
-      <el-select v-show="inputProp.commonAttr.checkType === 'TIME'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式" >
+      <el-select v-show="inputProp.commonAttr.checkType === 'TIME'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式">
         <el-option :value="5" label="时分秒（HH:mm:ss）"></el-option>
         <el-option :value="6" label="时分（HH:mm）"></el-option>
         <el-option :value="7" label="时分下拉控件（HH:mm）"></el-option>
       </el-select>
-      <el-select v-show="inputProp.commonAttr.checkType === 'DATE'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式" >
+      <el-select v-show="inputProp.commonAttr.checkType === 'DATE'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式">
         <el-option :value="3" label="年月日（YYYY-MM-DD）"></el-option>
         <el-option :value="2" label="年月（YYYY-MM）"></el-option>
         <el-option :value="1" label="年（YYYY）"></el-option>
       </el-select>
-      <el-select v-show="inputProp.commonAttr.checkType === 'DATETIME'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式" >
+      <el-select v-show="inputProp.commonAttr.checkType === 'DATETIME'" v-model="inputProp.dateTimeAttr.dateFormat" placeholder="日期格式">
         <el-option :value="4" label="年月日时分秒（YYYY-MM-DD HH:mm:ss）"></el-option>
         <!--        <el-option :value="8" label="年月日时分（YYYY-MM-DD HH:mm）"></el-option>-->
       </el-select>
     </el-form-item>
     <el-form-item label="输入提示">
-      <el-input v-model="inputProp.commonAttr.placeholder"/>
+      <el-input v-model="inputProp.commonAttr.placeholder" />
     </el-form-item>
     <el-form-item label="默认内容">
-      <el-input v-model="inputProp.commonAttr.defaultValue"/>
+      <el-input v-model="inputProp.commonAttr.defaultValue" />
     </el-form-item>
     <!--    v-show="inputProp.commonAttr.checkType==='' || inputProp.commonAttr.checkType === 'NO' || inputProp.commonAttr.checkType === 'UNSTRCN' || inputProp.commonAttr.checkType === 'STRCN'"-->
-    <el-form-item label="显示行数" >
+    <el-form-item label="显示行数">
       <el-input-number v-model="inputProp.commonAttr.inputRow" :min="1" />&nbsp;行
     </el-form-item>
 
     <el-form-item v-show="inputProp.commonAttr.checkType === 'TIME' || inputProp.commonAttr.checkType === 'DATE' || inputProp.commonAttr.checkType === 'DATETIME'" label="属性配置">
       <el-checkbox-group v-model="inputProp.dateTimeAttr.attrs" @change="changeDateAttrs">
         <!--        <el-checkbox label="show-now" >显示当前日期时间</el-checkbox>-->
-        <el-checkbox v-show="inputProp.commonAttr.checkType === 'DATE'" label="more" >可选择多个日期</el-checkbox>
-        <el-checkbox v-show="inputProp.dateTimeAttr.dateFormat!==1" label="range" >使用范围选择器</el-checkbox>
+        <el-checkbox v-show="inputProp.commonAttr.checkType === 'DATE'" label="more">可选择多个日期</el-checkbox>
+        <el-checkbox v-show="inputProp.dateTimeAttr.dateFormat!==1" label="range">使用范围选择器</el-checkbox>
       </el-checkbox-group>
     </el-form-item>
     <el-form-item v-show="(inputProp.commonAttr.checkType === 'TIME' && inputProp.dateTimeAttr.dateFormat===7) || (inputProp.commonAttr.checkType === 'TIME' && inputProp.dateTimeAttr.dateFormat!==7 && !inputProp.dateTimeAttr.attrs.includes('range'))" label="时间限制">
-      <el-time-picker v-show="inputProp.dateTimeAttr.dateFormat===7 || (inputProp.dateTimeAttr.dateFormat!==7 && !inputProp.dateTimeAttr.attrs.includes('range'))" v-model="inputProp.dateTimeAttr.timeRange.range" format="HH:mm" value-format="HH:mm" is-range style="margin-right: 10px;width: 200px;" ></el-time-picker>
-      <span v-show="inputProp.dateTimeAttr.dateFormat === 7">步长 <el-time-picker v-model="inputProp.dateTimeAttr.timeRange.step" format="HH:mm" value-format="HH:mm" style="width: 100px;" ></el-time-picker></span>
+      <el-time-picker v-show="inputProp.dateTimeAttr.dateFormat===7 || (inputProp.dateTimeAttr.dateFormat!==7 && !inputProp.dateTimeAttr.attrs.includes('range'))" v-model="inputProp.dateTimeAttr.timeRange.range" format="HH:mm" value-format="HH:mm" is-range style="margin-right: 10px;width: 200px;"></el-time-picker>
+      <span v-show="inputProp.dateTimeAttr.dateFormat === 7">步长 <el-time-picker v-model="inputProp.dateTimeAttr.timeRange.step" format="HH:mm" value-format="HH:mm" style="width: 100px;"></el-time-picker></span>
     </el-form-item>
 
     <el-form-item v-show="inputProp.commonAttr.checkType === 'NUM' || inputProp.commonAttr.checkType === 'DIGITS'" label="数据范围">
       <span>
         <div>最小值 <el-input-number v-model="inputProp.numAttr.min" style="margin-right: 10px;"></el-input-number></div>
-        <div>最大值 <el-input-number v-model="inputProp.numAttr.max" ></el-input-number></div>
+        <div>最大值 <el-input-number v-model="inputProp.numAttr.max"></el-input-number></div>
       </span>
     </el-form-item>
     <el-form-item v-show="inputProp.commonAttr.checkType === 'NUM'" label="保留精度" style="display: none;">
-      <el-input-number v-model="inputProp.numAttr.precision"/>&nbsp;位
+      <el-input-number v-model="inputProp.numAttr.precision" />&nbsp;位
     </el-form-item>
 
     <el-form-item v-show="inputProp.commonAttr.checkType !== 'NUM' && inputProp.commonAttr.checkType !== 'DIGITS' && inputProp.commonAttr.checkType !== 'TIME' && inputProp.commonAttr.checkType !== 'DATE' && inputProp.commonAttr.checkType !== 'DATETIME'" label="数据范围">
       <div>最少字数 <el-input-number v-model="inputProp.commonAttr.minlength" style="margin-right: 10px;"></el-input-number></div>
-      <div>最大字数 <el-input-number v-model="inputProp.commonAttr.maxlength" ></el-input-number></div>
+      <div>最大字数 <el-input-number v-model="inputProp.commonAttr.maxlength"></el-input-number></div>
     </el-form-item>
   </el-form>
 </template>

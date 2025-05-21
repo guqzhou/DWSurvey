@@ -1,23 +1,23 @@
 <template>
   <div>
     <div>
-      <el-row class="dw-header-row" style="" >
+      <el-row class="dw-header-row" style="">
         <el-col :span="20" :offset="2">
-          <div class="dw-header-main" >
+          <div class="dw-header-main">
             <el-row type="flex" justify="space-between" align="middle">
-              <el-col :span="4" >
+              <el-col :span="4">
                 <dw-header-logo></dw-header-logo>
               </el-col>
               <el-col :span="14">
                 <div style="padding-left: 60px;"><dw-nav-menu></dw-nav-menu></div>
               </el-col>
-              <el-col :span="6" style="text-align: right;" >
+              <el-col :span="6" style="text-align: right;">
                 <div class="dw-display-flex-right">
                   <div style="color: #c2a20c;padding-right: 20px;font-size: 14px;cursor: pointer;" @click="openSwitchLayoutDialog">
                     <i class="fa-solid fa-toggle-on"></i> 切换布局
                   </div>
                   <el-dropdown @command="handleCommand">
-                    <span class="el-dropdown-link" >
+                    <span class="el-dropdown-link">
                       {{ userName }} <i class="el-icon-arrow-down el-icon--right"></i>
                     </span>
                     <el-dropdown-menu slot="dropdown">
@@ -41,7 +41,6 @@
 import DwNavMenu from '@/components/layouts/DwNavMenu.vue'
 import DwAuthorized from '@/utils/dw-authorized'
 import {logout} from '@/api/dw-login'
-import DwHeaderLogin from './DwHeaderLogin.vue'
 import DwHeaderLogo from './DwHeaderLogo.vue'
 import SwitchLayoutDialog from './components/SwitchLayoutDialog.vue'
 
@@ -50,7 +49,6 @@ export default {
   components: {
     SwitchLayoutDialog,
     DwHeaderLogo,
-    DwHeaderLogin,
     'dw-nav-menu': DwNavMenu
   },
   data () {

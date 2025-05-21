@@ -1,7 +1,7 @@
 <template>
   <div>
-    <dw-survey-dcs-wrapper-v6 :is-answer-url-v6="true" >
-      <template v-slot:dw-dcs-main-slot="{survey}" >
+    <dw-survey-dcs-wrapper-v6 :is-answer-url-v6="true">
+      <template v-slot:dw-dcs-main-slot="{survey}">
         <div>
           <div>
             <div class="dw-dcs-main-title">
@@ -12,10 +12,10 @@
               <div class="dw-dcs-main-title">
                 <div class="dw-dcs-main-p">V6新版答卷地址</div>
               </div>
-              <el-input id="copyCodeInput" v-model="survey.answerUrlV6" readonly style="width: 500px;" ></el-input>
+              <el-input id="copyCodeInput" v-model="survey.answerUrlV6" readonly style="width: 500px;"></el-input>
               <el-button-group>
-                <el-button type="primary" icon="el-icon-copy-document" @click="copyActiveCode($event,survey.answerUrlV6 )" >复制地址</el-button>
-                <el-link :href="survey.answerUrlV6" :underline="false" target="_blank" ><el-button icon="el-icon-link" style="border-bottom-left-radius: 0px;border-top-left-radius: 0px;" >打开{{ survey.surveyTypeSimpleName }}</el-button></el-link>
+                <el-button type="primary" icon="el-icon-copy-document" @click="copyActiveCode($event,survey.answerUrlV6 )">复制地址</el-button>
+                <el-link :href="survey.answerUrlV6" :underline="false" target="_blank"><el-button icon="el-icon-link" style="border-bottom-left-radius: 0px;border-top-left-radius: 0px;">打开{{ survey.surveyTypeSimpleName }}</el-button></el-link>
               </el-button-group>
             </div>
           </div>
@@ -34,7 +34,7 @@
                   </el-image>
                 </el-col>
                 <el-col :span="20">
-                  <el-button type="primary" icon="el-icon-download" style="margin-left: 10px;" @click="downloadAnswerImg(`${survey.answerUrlQR}&down=1`)" >下载二维码</el-button>
+                  <el-button type="primary" icon="el-icon-download" style="margin-left: 10px;" @click="downloadAnswerImg(`${survey.answerUrlQR}&down=1`)">下载二维码</el-button>
                 </el-col>
               </el-row>
             </div>
@@ -52,8 +52,7 @@ import DwSurveyDcsWrapperV6 from '../../../components/common/DwSurveyDcsWrapperV
 export default {
   name: 'DwAnswerUrlV6',
   components: {
-    DwSurveyDcsWrapperV6,
-    Clipboard
+    DwSurveyDcsWrapperV6
   },
   props: {
     survey: {

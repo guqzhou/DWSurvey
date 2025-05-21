@@ -5,7 +5,8 @@
       :append-to-body="true"
       class="dw-survey-dialog1"
       title="调问产品团队"
-      width="700px">
+      width="700px"
+    >
       <div style="font-size: 14px;line-height: 170%;padding: 10px;color: rgb(119 119 119);">
         <div>
           <div>尊敬的用户，欢迎您开启全新的问卷系统之旅！</div>
@@ -24,7 +25,7 @@
                   <div>一对一为你免费解答</div>
                 </div>
                 <div style="padding: 10px;background-color: white;border-radius: 5px;margin-top: 5px;">
-                  <img src="@/assets/image/resource/dw-info/image01.png" width="130" style="border-radius: 5px;" />
+                  <img src="@/assets/image/resource/dw-info/image01.png" width="130" style="border-radius: 5px;">
                   <div style="text-align: center;">
                     <div>调问产品经理</div>
                   </div>
@@ -37,7 +38,7 @@
                   <div>这里都有关注我们吧</div>
                 </div>
                 <div style="padding: 10px;background-color: white;border-radius: 5px;margin-top: 5px;">
-                  <img src="@/assets/image/resource/dw-info/image02.jpg" width="130" style="border-radius: 5px;" />
+                  <img src="@/assets/image/resource/dw-info/image02.jpg" width="130" style="border-radius: 5px;">
                   <div style="text-align: center;">
                     <div>官方公众号</div>
                   </div>
@@ -51,9 +52,10 @@
           我们的开源之路，离不开您的鼓励 💪，感谢您在开源社区为我们
           <el-popover
             placement="top-start"
-            trigger="hover">
-            <a href="https://gitee.com/wkeyuan/DWSurvey" slot="reference" style="color: rgb(208 154 1)">点亮 ⭐ Star </a>
-            <div><img src="@/assets/image/resource/dw-info/img03.png" width="330"/></div>
+            trigger="hover"
+          >
+            <a slot="reference" href="https://gitee.com/wkeyuan/DWSurvey" style="color: rgb(208 154 1)">点亮 ⭐ Star </a>
+            <div><img src="@/assets/image/resource/dw-info/img03.png" width="330"></div>
           </el-popover>
         </div>
         <div style="padding: 10px 0;">

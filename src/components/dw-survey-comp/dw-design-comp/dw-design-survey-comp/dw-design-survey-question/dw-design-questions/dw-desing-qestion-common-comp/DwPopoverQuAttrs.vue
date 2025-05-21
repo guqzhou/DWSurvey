@@ -1,21 +1,20 @@
 <template>
   <!--  :value="survey.curEditObj[itemIndex].itemClick"-->
-  <el-popover :value="survey.questions[index].quFocusObj.quSetShow" trigger="manual" placement="right-start" width="600" popper-class="dw-qu-set-popper" >
+  <el-popover :value="survey.questions[index].quFocusObj.quSetShow" trigger="manual" placement="right-start" width="600" popper-class="dw-qu-set-popper">
     <dw-qu-attrs v-model="survey" :index="index"></dw-qu-attrs>
     <!--    @click.stop="clickShowPopoverEvent"-->
     <div slot="reference" @click.stop="clickShowPopoverEvent">
-      <slot/>
+      <slot />
     </div>
   </el-popover>
 </template>
 
 <script>
-import DwInputProps from './DwInputProps.vue'
-import DwQuAttrs from "./dw-qu-attrs/DwQuAttrs.vue";
+import DwQuAttrs from './dw-qu-attrs/DwQuAttrs.vue'
 
 export default {
   name: 'DwPopoverQuAttrs',
-  components: {DwQuAttrs, DwInputProps},
+  components: {DwQuAttrs},
   model: {
     prop: 'survey',
     event: 'update-survey'

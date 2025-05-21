@@ -1,5 +1,5 @@
 <template>
-  <dw-qu-checkbox-options ref="dwQuestion" v-model="survey" :index="index" ></dw-qu-checkbox-options>
+  <dw-qu-checkbox-options ref="dwQuestion" v-model="survey" :index="index"></dw-qu-checkbox-options>
 </template>
 
 <script>

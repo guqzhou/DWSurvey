@@ -51,12 +51,11 @@
 </template>
 
 <script>
-import DwAnswerSurveyMain from '../../dw-answer-comp/DwAnswerSurveyMain.vue'
 import DwAnswerSurvey from '../../dw-answer-comp/DwAnswerSurvey.vue'
 
 export default {
   name: 'DwSurveyAnswerReview',
-  components: {DwAnswerSurvey, DwAnswerSurveyMain},
+  components: {DwAnswerSurvey},
   props: {
     dwEsSurveyAnswer: {type: Object, default: () => {}},
     padPhoneAnBodySpan: {type: Object, default: () => {}}

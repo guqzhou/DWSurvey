@@ -2,8 +2,8 @@
   <div style="padding: 10px 0;">
     <div class="dw-display-flex" style="align-items: flex-start;">
       <div style="flex-grow: 1;">
-        <div :style="`width: ${survey.clientBrowser.matrixWidth}px`" style="overflow: scroll;" class="dw-matrix-table-content" >
-          <div style="padding: 5px 0 5px 0;width: 100%;" >
+        <div :style="`width: ${survey.clientBrowser.matrixWidth}px`" style="overflow: scroll;" class="dw-matrix-table-content">
+          <div style="padding: 5px 0 5px 0;width: 100%;">
             <div class="dw-display-flex">
               <div style="position: sticky;left: 0;z-index: 1;padding-left: 5px;font-size: 12px;color: #afafb0;">如显示不全，试试在矩阵表区域左右滑动</div>
               <div style="flex-grow: 1;"></div>
@@ -19,7 +19,7 @@
       </div>
       <div class="dw-text-align-center" style="width: 50px;">
         <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="增加新列" placement="right">
-          <div class="dw-question-toolbar dw-margin-bottom-10" @click.stop="dwAddQuItemEvent" ><i class="dw-cursor-pointer dw-event-icon dw-event-color dw-event-color fa fa-plus" aria-hidden="true"></i></div>
+          <div class="dw-question-toolbar dw-margin-bottom-10" @click.stop="dwAddQuItemEvent"><i class="dw-cursor-pointer dw-event-icon dw-event-color dw-event-color fa fa-plus" aria-hidden="true"></i></div>
         </el-tooltip>
         <el-tooltip :open-delay="openDelay" class="item" effect="dark" content="批量增加" placement="right">
           <dw-popover-more-options v-model="survey" :index="index" add-or-edit="addCol" @click-item="clickItem">

@@ -6,7 +6,7 @@
 
 <script>
 import DwStyleSurveyMain
-  from '../../../components/dw-survey-comp/dw-design-comp/dw-style-survey-comp/DwStyleSurveyMain.vue'
+from '../../../components/dw-survey-comp/dw-design-comp/dw-style-survey-comp/DwStyleSurveyMain.vue'
 export default {
   name: 'DwSurveyDesignContent',
   components: {DwStyleSurveyMain}

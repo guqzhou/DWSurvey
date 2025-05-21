@@ -17,7 +17,7 @@
                 </el-image>
               </el-col>
               <el-col :span="20">
-                <el-button type="primary" icon="el-icon-download" style="margin-left: 10px;" >下载二维码</el-button>
+                <el-button type="primary" icon="el-icon-download" style="margin-left: 10px;">下载二维码</el-button>
                 <div class="dw-dcs-main-p" style="padding: 10px;">通过手机扫一扫，或下载二维码，即可进行问卷数据收集。</div>
               </el-col>
             </el-row>
@@ -31,7 +31,7 @@
           <div class="dw-dcs-main-content">
             <div style="background-color: #F1F1F1;padding: 10px;">
               <el-row type="flex" gutter="20" justify="start" align="middle">
-                <el-col :span="8" >
+                <el-col :span="8">
                   <div class="dw-dcs-main-wx-step">1、使用微信扫一扫功能。</div>
                   <el-image src="/static/diaowen/images/img1/weixin_collect1.jpg" class="dw-dcs-main-img">
                     <div slot="placeholder" class="image-slot">
@@ -66,14 +66,14 @@
           </div>
           <div class="dw-dcs-main-content">
             <div>
-              <el-input id="copyCodeInput" v-model="survey.answerUrl" readonly style="width: 400px;" ></el-input>
-              <el-button-group >
-                <el-button type="primary" icon="el-icon-copy-document" @click="copyActiveCode($event,survey.answerUrl )" >复制地址</el-button>
+              <el-input id="copyCodeInput" v-model="survey.answerUrl" readonly style="width: 400px;"></el-input>
+              <el-button-group>
+                <el-button type="primary" icon="el-icon-copy-document" @click="copyActiveCode($event,survey.answerUrl )">复制地址</el-button>
               </el-button-group>
             </div>
             <div style="padding: 10px;background-color: #F1F1F1;margin-top: 20px;">
               <el-row type="flex" gutter="20" justify="start" align="top">
-                <el-col :span="8" >
+                <el-col :span="8">
                   <div class="dw-dcs-main-wx-step">1、打开公众账号。</div>
                   <el-image src="/static/diaowen/images/img1/weixin_b_s3.png" class="dw-dcs-main-img">
                     <div slot="placeholder" class="image-slot">
@@ -106,8 +106,7 @@ import Clipboard from 'clipboard'
 export default {
   name: 'DwAnswerWeixin',
   components: {
-    DwSurveyDcsWrapper,
-    Clipboard
+    DwSurveyDcsWrapper
   },
   data () {
     return {

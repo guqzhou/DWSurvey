@@ -3,12 +3,12 @@
     <el-row>
       <el-col :span="24" :offset="0">
         <div class="dw-table-form" style="padding-left: 60px;">
-          <el-form :inline="true" :model="formInline" class="dw-form-inline" size="medium" >
+          <el-form :inline="true" :model="formInline" class="dw-form-inline" size="medium">
             <el-form-item label="登录账号">
-              <el-input v-model="formInline.loginName" placeholder="请输入查询的账号关键字" clearable ></el-input>
+              <el-input v-model="formInline.loginName" placeholder="请输入查询的账号关键字" clearable></el-input>
             </el-form-item>
             <el-form-item label="账号状态" style="margin-left: 40px;">
-              <el-select v-model="formInline.status" placeholder="请选择账号状态" clearable >
+              <el-select v-model="formInline.status" placeholder="请选择账号状态" clearable>
                 <el-option label="不可用" value="0"></el-option>
                 <el-option label="未激活" value="1"></el-option>
                 <el-option label="激活" value="2"></el-option>
@@ -31,30 +31,30 @@
           </div>
           <el-table :data="tableData" stripe style="width: 100%">
             <el-table-column type="selection" width="55"></el-table-column>
-            <el-table-column label="登录名" >
+            <el-table-column label="登录名">
               <template slot-scope="scope">
                 <el-popover trigger="hover" placement="top">
-                  <p v-html="scope.row.loginName" ></p>
+                  <p v-html="scope.row.loginName"></p>
                   <div slot="reference" class="name-wrapper">
                     <div v-html="scope.row.loginName"></div>
                   </div>
                 </el-popover>
               </template>
             </el-table-column>
-            <el-table-column label="创建时间" width="180" >
+            <el-table-column label="创建时间" width="180">
               <template slot-scope="scope">
                 <span style="margin-left: 10px">{{ scope.row.createTime }}</span>
               </template>
             </el-table-column>
-            <el-table-column label="状态" width="80" >
+            <el-table-column label="状态" width="80">
               <template slot-scope="scope">
-                <el-tag v-if="scope.row.status === 0" type="danger" >不可用</el-tag>
-                <el-tag v-else-if="scope.row.status === 1" type="info" >未激活</el-tag>
-                <el-tag v-else-if="scope.row.status === 2" type="success" >激活</el-tag>
-                <el-tag v-else disable-transitions style="margin-left: 10px" >未知</el-tag>
+                <el-tag v-if="scope.row.status === 0" type="danger">不可用</el-tag>
+                <el-tag v-else-if="scope.row.status === 1" type="info">未激活</el-tag>
+                <el-tag v-else-if="scope.row.status === 2" type="success">激活</el-tag>
+                <el-tag v-else disable-transitions style="margin-left: 10px">未知</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="登录时间" width="180" >
+            <el-table-column label="登录时间" width="180">
               <template slot-scope="scope">
                 <i class="el-icon-time"></i>
                 <span style="margin-left: 10px">{{ scope.row.lastLoginTime }}</span>
@@ -67,7 +67,7 @@
                     <el-button size="mini" content="编辑" icon="el-icon-edit" @click="handleEdit(scope.$index, scope.row)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="删除问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-delete" @click="handleDelete(scope.$index, scope.row)" ></el-button>
+                    <el-button size="mini" icon="el-icon-delete" @click="handleDelete(scope.$index, scope.row)"></el-button>
                   </el-tooltip>
                 </el-button-group>
               </template>
@@ -88,10 +88,10 @@
       </el-col>
     </el-row>
     <div>
-      <el-dialog :title="dialogTitle" :visible.sync="dialogFormVisible" append-to-body width="40%" >
+      <el-dialog :title="dialogTitle" :visible.sync="dialogFormVisible" append-to-body width="40%">
         <el-form ref="userForm" :model="userForm" :rules="userFormRules" status-icon label-position="top">
           <el-form-item :label-width="formLabelWidth" label="设置账号" prop="loginName" style="margin-top: 0px;">
-            <el-input v-model="userForm.loginName" autocomplete="off" placeholder="请设置登录账号" show-word-limit ></el-input>
+            <el-input v-model="userForm.loginName" autocomplete="off" placeholder="请设置登录账号" show-word-limit></el-input>
           </el-form-item>
           <el-form-item :label-width="formLabelWidth" label="账号状态" prop="status" class="dw-dialog-form-item">
             <el-radio-group v-model="userForm.status">
@@ -100,8 +100,8 @@
               <el-radio :label="2">激活</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item :label-width="formLabelWidth" label="设置密码" prop="pwd" class="dw-dialog-form-item" >
-            <el-input v-model="userForm.pwd" autocomplete="off" placeholder="新建时必须设置密码，修改时不设置代表不修改。" show-password ></el-input>
+          <el-form-item :label-width="formLabelWidth" label="设置密码" prop="pwd" class="dw-dialog-form-item">
+            <el-input v-model="userForm.pwd" autocomplete="off" placeholder="新建时必须设置密码，修改时不设置代表不修改。" show-password></el-input>
           </el-form-item>
         </el-form>
         <div slot="footer" class="dialog-footer">

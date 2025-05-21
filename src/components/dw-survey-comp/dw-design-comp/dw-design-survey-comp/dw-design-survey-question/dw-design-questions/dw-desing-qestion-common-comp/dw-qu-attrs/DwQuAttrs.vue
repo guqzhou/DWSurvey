@@ -32,7 +32,7 @@
               </el-select>
             </el-form-item>
             <el-form-item v-show="survey.questions[index].hv === 1" label="每行显示">
-              <span><el-input-number v-model="survey.questions[index].cellCount" style="margin-right: 10px;" ></el-input-number>列</span>
+              <span><el-input-number v-model="survey.questions[index].cellCount" style="margin-right: 10px;"></el-input-number>列</span>
             </el-form-item>
             <template v-if="survey.questions[index].quType === 'RADIO'">
               <div style="border: 1px solid rgb(212 225 237);border-radius: 4px;padding: 5px;">
@@ -91,12 +91,12 @@
           <template v-else-if="survey.questions[index].quType === 'SCORE'">
             <el-form-item label="分值区间">
               从 <el-input-number v-model="survey.questions[index].paramInt01" style="margin-right: 10px;"></el-input-number>
-              到 <el-input-number v-model="survey.questions[index].paramInt02" ></el-input-number>
+              到 <el-input-number v-model="survey.questions[index].paramInt02"></el-input-number>
             </el-form-item>
           </template>
           <template v-else-if="survey.questions[index].quType === 'MULTIFILLBLANK'">
             <el-form-item label="最少回答">
-              <el-input-number v-model="survey.questions[index].paramInt01" style="margin-right: 10px;" ></el-input-number> 项
+              <el-input-number v-model="survey.questions[index].paramInt01" style="margin-right: 10px;"></el-input-number> 项
             </el-form-item>
             <div style="border: 2px solid rgb(212 225 237);border-radius: 4px;">
               <div style="background: rgb(212 225 237);padding: 8px 0;">

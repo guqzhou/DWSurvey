@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-row>
-      <el-col :span="24" >
+      <el-col :span="24">
         <div class="dw-dcs-main">
           <div class="dw-dcs-main-survey-title">
             <el-row type="flex" justify="space-between" align="middle">
@@ -11,53 +11,53 @@
                 </div>
               </el-col>
               <el-col :span="4">
-                <el-select :value="survey.surveyState" v-model="survey.surveyState" placeholder="请选择" @change="surveyStateChange" >
-                  <el-option key="0" :value="0" label="设计中" ></el-option>
-                  <el-option key="1" :value="1" label="发布收集" ></el-option>
-                  <el-option key="2" :value="2" label="收集结束" ></el-option>
+                <el-select v-model="survey.surveyState" :value="survey.surveyState" placeholder="请选择" @change="surveyStateChange">
+                  <el-option key="0" :value="0" label="设计中"></el-option>
+                  <el-option key="1" :value="1" label="发布收集"></el-option>
+                  <el-option key="2" :value="2" label="收集结束"></el-option>
                 </el-select>
               </el-col>
             </el-row>
           </div>
           <div class="dw-dcs-main-survey-step">
             <div class="dw-dcs-main-survey-step-item" style="padding: 13px 16px;">
-              <el-row type="flex" justify="space-between" align="middle" >
+              <el-row type="flex" justify="space-between" align="middle">
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/c/attr/${survey.id}`" :class="{ 'dw-link-primary' : isSurveySet}" class="dw-link dw-link-1" ><i class="el-icon-edit"></i>{{ survey.surveyTypeSimpleName }}设计</router-link>
-                </el-col>
-                <el-col :span="3" >
-                  <router-link :to="`${prevPath}/survey/c/url/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerUrl || isSiteShare || isSiteComp || isAnswerWx || isAnswerUrlV6}" class="dw-link dw-link-1" ><i class="el-icon-link"></i>{{ survey.surveyTypeSimpleName }}收集</router-link>
+                  <router-link :to="`${prevPath}/survey/c/attr/${survey.id}`" :class="{ 'dw-link-primary' : isSurveySet}" class="dw-link dw-link-1"><i class="el-icon-edit"></i>{{ survey.surveyTypeSimpleName }}设计</router-link>
                 </el-col>
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/d/data/${survey.id}`" :class="{ 'dw-link-primary' : isSurveyChart || isAnswerData }" class="dw-link dw-link-1" ><i class="el-icon-s-data"></i> {{ survey.surveyTypeSimpleName }}数据</router-link>
+                  <router-link :to="`${prevPath}/survey/c/url/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerUrl || isSiteShare || isSiteComp || isAnswerWx || isAnswerUrlV6}" class="dw-link dw-link-1"><i class="el-icon-link"></i>{{ survey.surveyTypeSimpleName }}收集</router-link>
+                </el-col>
+                <el-col :span="3">
+                  <router-link :to="`${prevPath}/survey/d/data/${survey.id}`" :class="{ 'dw-link-primary' : isSurveyChart || isAnswerData }" class="dw-link dw-link-1"><i class="el-icon-s-data"></i> {{ survey.surveyTypeSimpleName }}数据</router-link>
                 </el-col>
                 <el-col :span="15" style="text-align: right;">
-                  <el-button type="primary" size="small" @click="handlePush(`/v6/diaowen/dw-design/survey/${survey.id}`)" >{{ survey.surveyTypeSimpleName }}设计</el-button>
-                  <el-button size="small" @click="handlePush(`${prevPath}/survey/c/url/${survey.id}`)" >答卷地址</el-button>
+                  <el-button type="primary" size="small" @click="handlePush(`/v6/diaowen/dw-design/survey/${survey.id}`)">{{ survey.surveyTypeSimpleName }}设计</el-button>
+                  <el-button size="small" @click="handlePush(`${prevPath}/survey/c/url/${survey.id}`)">答卷地址</el-button>
                 </el-col>
               </el-row>
             </div>
             <div class="dw-dcs-main-survey-step-item" style="padding-left: 16px;">
               <el-row v-show="isSurveySet">
                 <el-col :span="3">
-                  <router-link :to="`/v6/diaowen/dw-design/survey/${survey.id}`" :class="{ 'dw-link-primary' : isSiteComp}" class="dw-link" ><i class="el-icon-edit"></i>{{ survey.surveyTypeSimpleName }}设计</router-link>
+                  <router-link :to="`/v6/diaowen/dw-design/survey/${survey.id}`" :class="{ 'dw-link-primary' : isSiteComp}" class="dw-link"><i class="el-icon-edit"></i>{{ survey.surveyTypeSimpleName }}设计</router-link>
                 </el-col>
                 <el-col :span="3">
-                  <router-link :to="`/v6/diaowen/dw-preview-style/survey/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerWx}" class="dw-link" ><i class="el-icon-brush"></i>样式设计</router-link>
+                  <router-link :to="`/v6/diaowen/dw-preview-style/survey/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerWx}" class="dw-link"><i class="el-icon-brush"></i>样式设计</router-link>
                 </el-col>
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/c/attr/${survey.id}`" :class="{ 'dw-link-primary' : isSurveySet}" class="dw-link" ><i class="el-icon-setting"></i>答卷设置</router-link>
+                  <router-link :to="`${prevPath}/survey/c/attr/${survey.id}`" :class="{ 'dw-link-primary' : isSurveySet}" class="dw-link"><i class="el-icon-setting"></i>答卷设置</router-link>
                 </el-col>
               </el-row>
               <el-row v-show="isAnswerUrl || isSiteShare || isSiteComp || isAnswerWx || isAnswerUrlV6">
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/c/url/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerUrlV6}" class="dw-link" ><i class="el-icon-link"></i>答卷地址</router-link>
+                  <router-link :to="`${prevPath}/survey/c/url/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerUrlV6}" class="dw-link"><i class="el-icon-link"></i>答卷地址</router-link>
                 </el-col>
                 <!--            <el-col :span="3">
                   <router-link :to="`${prevPath}/survey/c/share/${survey.id}`" :class="{ 'dw-link-primary' : isSiteComp}" class="dw-link" ><i class="el-icon-collection-tag"></i>答卷分享</router-link>
                 </el-col>-->
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/c/comp/${survey.id}`" :class="{ 'dw-link-primary' : isSiteComp}" class="dw-link" ><i class="el-icon-discount"></i>网站组件</router-link>
+                  <router-link :to="`${prevPath}/survey/c/comp/${survey.id}`" :class="{ 'dw-link-primary' : isSiteComp}" class="dw-link"><i class="el-icon-discount"></i>网站组件</router-link>
                 </el-col>
                 <!--                <el-col :span="3">
                   <router-link :to="`${prevPath}/survey/c/weixin/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerWx}" class="dw-link" ><i class="el-icon-connection"></i>结束跳转</router-link>
@@ -65,23 +65,23 @@
               </el-row>
               <el-row v-show="isSurveyChart || isAnswerData">
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/d/data/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerData}" class="dw-link" ><i class="el-icon-receiving"></i>原始数据</router-link>
+                  <router-link :to="`${prevPath}/survey/d/data/${survey.id}`" :class="{ 'dw-link-primary' : isAnswerData}" class="dw-link"><i class="el-icon-receiving"></i>原始数据</router-link>
                 </el-col>
                 <el-col :span="3">
-                  <router-link :to="`${prevPath}/survey/d/chart/${survey.id}`" :class="{ 'dw-link-primary' : isSurveyChart}" class="dw-link" ><i class="el-icon-discount"></i>默认统计</router-link>
+                  <router-link :to="`${prevPath}/survey/d/chart/${survey.id}`" :class="{ 'dw-link-primary' : isSurveyChart}" class="dw-link"><i class="el-icon-discount"></i>默认统计</router-link>
                 </el-col>
                 <el-col :span="3"></el-col>
                 <el-col :span="3"></el-col>
               </el-row>
             </div>
-            <div class="dw-dcs-main-survey-step-item dw-dcs-main-survey-step-item-status" >
+            <div class="dw-dcs-main-survey-step-item dw-dcs-main-survey-step-item-status">
               <el-row type="flex" justify="space-between" align="middle">
                 <el-col :span="4">
                   <div>状态：
-                    <el-tag v-if="survey.surveyState === 0" size="mini" >设计中</el-tag>
-                    <el-tag v-else-if="survey.surveyState === 1" type="success" size="mini" >收集中</el-tag>
-                    <el-tag v-else-if="survey.surveyState === 2" type="info" size="mini" >收集结束</el-tag>
-                    <el-tag v-else disable-transitions style="margin-left: 10px" size="mini" >未知</el-tag>
+                    <el-tag v-if="survey.surveyState === 0" size="mini">设计中</el-tag>
+                    <el-tag v-else-if="survey.surveyState === 1" type="success" size="mini">收集中</el-tag>
+                    <el-tag v-else-if="survey.surveyState === 2" type="info" size="mini">收集结束</el-tag>
+                    <el-tag v-else disable-transitions style="margin-left: 10px" size="mini">未知</el-tag>
                   </div>
                 </el-col>
                 <el-col :span="4">
@@ -93,7 +93,7 @@
               </el-row>
             </div>
             <div class="dw-dcs-main-survey-step-main">
-              <slot :survey="survey" name="dw-dcs-main-slot" ></slot>
+              <slot :survey="survey" name="dw-dcs-main-slot"></slot>
             </div>
           </div>
         </div>
@@ -105,7 +105,7 @@
 <script>
 import {dwSurveyInfo} from '@/api/dw-survey'
 import {dwSurveyUpState} from '../../api/dw-survey'
-import {getSurveyTypeSimpleName} from "../dw-survey-comp/dw-utils/dw-survey-common";
+import {getSurveyTypeSimpleName} from '../dw-survey-comp/dw-utils/dw-survey-common'
 export default {
   name: 'DwSurveyDcsWrapperV6',
   props: {

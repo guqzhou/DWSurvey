@@ -1,18 +1,18 @@
 <template>
   <div style="padding:6px 0;">
-    <el-row type="flex" justify="space-between" align="middle" >
-      <el-col :span="18" >
-        <el-button type="text" size="mini" style="padding: 5px;" @click="devSurvey" ><i class="fa-regular fa-pen-to-square"></i>&nbsp;题目编辑</el-button>
-        <el-button type="text" size="mini" style="padding: 5px;color: #575757;" @click="devSurvey" ><i class="fa-solid fa-palette"></i>&nbsp;样式设计</el-button>
-        <el-button type="text" size="mini" style="padding: 5px;color: #575757;" @click="setSurvey" ><i class="fa-solid fa-gear"></i>&nbsp;问卷设置</el-button>
+    <el-row type="flex" justify="space-between" align="middle">
+      <el-col :span="18">
+        <el-button type="text" size="mini" style="padding: 5px;" @click="devSurvey"><i class="fa-regular fa-pen-to-square"></i>&nbsp;题目编辑</el-button>
+        <el-button type="text" size="mini" style="padding: 5px;color: #575757;" @click="devSurvey"><i class="fa-solid fa-palette"></i>&nbsp;样式设计</el-button>
+        <el-button type="text" size="mini" style="padding: 5px;color: #575757;" @click="setSurvey"><i class="fa-solid fa-gear"></i>&nbsp;问卷设置</el-button>
       </el-col>
       <el-col :span="6">
         <div style="text-align: right;padding-right: 10px;">
           <span class="autoSave" style="margin-right: 10px;font-size: 12px;">
-            <el-switch v-model="isAutoSave" :active-text="`自动保存`" @change="autoSaveSurvey" ></el-switch>
+            <el-switch v-model="isAutoSave" :active-text="`自动保存`" @change="autoSaveSurvey"></el-switch>
             <span style="color: #afafb0;">({{ autoSaveTime }})</span>
           </span>
-          <el-button type="primary" size="mini" @click="devSurvey" ><i class="fa fa-paper-plane"></i>&nbsp;发布</el-button>
+          <el-button type="primary" size="mini" @click="devSurvey"><i class="fa fa-paper-plane"></i>&nbsp;发布</el-button>
           <el-button plain size="mini" @click="saveSurvey"><i class="fa-solid fa-floppy-disk"></i>&nbsp;保存</el-button>
           <!--          <el-button plain @click="previewSurvey"><i class="fa-solid fa-eye"></i>&nbsp;预览</el-button>-->
         </div>
@@ -24,14 +24,12 @@
 <script>
 
 import {dwSaveSurveyJson} from '../../../api/dw-design-survey-api'
-import draggable from 'vuedraggable'
 import {clearSurveyJson, getSaveSurveyJsonText, getSurveyJsonSimple} from '../../../../../dw-utils/dw-survey-design'
 import {dwFooterUtils} from '../../../../../dw-utils/dw-common/dw-footer-util'
 
 export default {
   name: 'DwDesignToolbarTop',
   components: {
-    draggable
   },
   model: {
     prop: 'survey',

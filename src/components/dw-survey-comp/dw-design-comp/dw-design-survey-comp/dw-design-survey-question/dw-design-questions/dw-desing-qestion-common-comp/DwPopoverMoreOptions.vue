@@ -1,9 +1,9 @@
 <template>
   <!--  :value="survey.curEditObj[itemIndex].itemClick" trigger="manual" trigger="click"-->
-  <el-popover :value="addOrEdit==='add'?survey.questions[index].quFocusObj.quMoreOptionShow:addOrEdit==='edit'?survey.questions[index].quFocusObj.quMoreOptionShowEdit:survey.questions[index].quFocusObj.quMoreOptionColShow" trigger="manual" placement="bottom-start" width="300" popper-class="dw-popover-more-options" @show="showPopoverLoad" >
+  <el-popover :value="addOrEdit==='add'?survey.questions[index].quFocusObj.quMoreOptionShow:addOrEdit==='edit'?survey.questions[index].quFocusObj.quMoreOptionShowEdit:survey.questions[index].quFocusObj.quMoreOptionColShow" trigger="manual" placement="bottom-start" width="300" popper-class="dw-popover-more-options" @show="showPopoverLoad">
     <div>
       <div style="font-size: 14px;padding-bottom: 5px;">{{ popoverTitle }}</div>
-      <el-input v-model="moreOptionText" :placeholder="textPlaceholder" type="textarea" rows="10" ></el-input>
+      <el-input v-model="moreOptionText" :placeholder="textPlaceholder" type="textarea" rows="10"></el-input>
       <div style="text-align: right;">
         <!--        <el-button type="text" size="small" style="margin-top:5px;" @click="cancelAddOptionEvent">取消</el-button>-->
         <span style="font-size: 13px;margin-right: 5px;color: darkgrey;">提示：点击框外任意区域关闭当前弹出框</span>
@@ -11,7 +11,7 @@
       </div>
     </div>
     <div slot="reference" @click.stop="clickShowPopoverEvent">
-      <slot/>
+      <slot />
     </div>
   </el-popover>
 </template>
@@ -24,7 +24,7 @@ import {
   dwSurveyQuAddOption
 } from '../../../../../dw-utils/dw-survey-update-question'
 import {v4 as uuidV4} from 'uuid'
-import {parseQuOptionType1Item, parseQuOptionTypeByQu} from "../../../../../dw-utils/dw-survey-parse";
+import {parseQuOptionTypeByQu} from '../../../../../dw-utils/dw-survey-parse'
 
 export default {
   name: 'DwPopoverMoreOptions',

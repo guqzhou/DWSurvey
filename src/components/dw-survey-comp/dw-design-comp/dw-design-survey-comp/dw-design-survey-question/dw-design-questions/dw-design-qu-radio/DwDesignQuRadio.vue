@@ -1,5 +1,5 @@
 <template>
-  <dw-qu-radio-options v-model="survey" :index="index" ></dw-qu-radio-options>
+  <dw-qu-radio-options v-model="survey" :index="index"></dw-qu-radio-options>
 </template>
 
 <script>

@@ -3,7 +3,8 @@
     :visible.sync="dialogVisible"
     :modal-append-to-body="false"
     title="切换布局"
-    width="30%">
+    width="30%"
+  >
     <div>
       <div style="font-size: 14px;padding-bottom: 20px;line-height: 20px;">
         系统默认提供两套布局方案，切换可以查看，更多可自定义。

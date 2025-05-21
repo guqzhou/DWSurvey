@@ -1,16 +1,16 @@
 <template>
   <!--  @click.stop="clickItem"-->
-  <div class="dw-qu-item" @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem" >
-    <div v-show="itemBtnShow" class="dw-qu-item-toolbar" >
+  <div class="dw-qu-item" @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem">
+    <div v-show="itemBtnShow" class="dw-qu-item-toolbar">
       <div class="dw-display-grid">
         <div class="dw-question-toolbar"><i class="dwMoveSortQuOption dw-cursor-pointer dw-event-color el-icon-rank" aria-hidden="true"></i></div>
-        <div class="dw-question-toolbar" @click.stop="addOptionBefore" ><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
+        <div class="dw-question-toolbar" @click.stop="addOptionBefore"><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
         <div class="dw-question-toolbar" @click.stop="deleteOption"><i class="dw-cursor-pointer dw-event-color el-icon-remove-outline" aria-hidden="true"></i></div>
       </div>
     </div>
     <div class="dw-qu-item-body">
       <div class="dw-qu-item-el-checkbox-radio">
-        <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>
+        <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue"></dw-text-edit-label>
       </div>
     </div>
   </div>

@@ -26,7 +26,8 @@
                         <el-upload
                           :on-success="handleSuccessTopImg"
                           :show-file-list="false"
-                          action="/api/dwsurvey/up/up-file.do">
+                          action="/api/dwsurvey/up/up-file.do"
+                        >
                           <el-button size="small" type="primary">上传图片</el-button>
                         </el-upload>
                       </el-col>
@@ -46,7 +47,8 @@
                         <el-upload
                           :on-success="handleSuccessBgImg"
                           :show-file-list="false"
-                          action="/api/dwsurvey/up/up-file.do">
+                          action="/api/dwsurvey/up/up-file.do"
+                        >
                           <el-button size="small" type="primary">上传图片</el-button>
                         </el-upload>
                       </el-col>
@@ -66,7 +68,8 @@
                         <el-upload
                           :on-success="handleSuccessLogoImg"
                           :show-file-list="false"
-                          action="/api/dwsurvey/up/up-file.do">
+                          action="/api/dwsurvey/up/up-file.do"
+                        >
                           <el-button size="small" type="primary">上传图片</el-button>
                         </el-upload>
                       </el-col>
@@ -80,7 +83,8 @@
                               v-for="item in options"
                               :key="item.value"
                               :label="item.label"
-                              :value="item.value">
+                              :value="item.value"
+                            >
                             </el-option>
                           </el-select>
                         </el-col>

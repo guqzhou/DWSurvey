@@ -32,7 +32,8 @@
           <el-table
             :data="tableData"
             stripe
-            style="width: 100%">
+            style="width: 100%"
+          >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column label="问卷" prop="surveyName">
             </el-table-column>

@@ -1,5 +1,5 @@
 <template>
-  <div class="dw-footer-main" >
+  <div class="dw-footer-main">
     <div>
       <div v-show="footerInfo.siteUrl !=='' || footerInfo.siteName !=='' || footerInfo.siteIcp !==''">
         <span><a :href="footerInfo.siteUrl" style="color: #333;"><strong>{{ footerInfo.siteName }}</strong></a>&nbsp;</span>

@@ -61,7 +61,7 @@
                         </div>
                       </div>
                     </div>
-                    <el-button v-loading.fullscreen.lock="fullscreenLoading" v-if="!survey.answerMsg.noSurveyJson" type="primary" class="dw-answer-button-style1" @click="submitAnswer">提交答卷</el-button>
+                    <el-button v-if="!survey.answerMsg.noSurveyJson" v-loading.fullscreen.lock="fullscreenLoading" type="primary" class="dw-answer-button-style1" @click="submitAnswer">提交答卷</el-button>
                     <el-button v-show="survey.pageAttr.curPage>1" type="primary" plain class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage-1, 'prev')">上一页</el-button>
                   </div>
                 </div>

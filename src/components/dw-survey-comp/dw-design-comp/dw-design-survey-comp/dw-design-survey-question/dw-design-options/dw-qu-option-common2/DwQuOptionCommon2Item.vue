@@ -1,10 +1,10 @@
 <template>
   <!--  @click.stop="clickItem"-->
-  <div @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem" >
+  <div @click="clickItem" @mouseover="mouseoverItem" @mouseleave="mouseleaveItem">
     <div class="dw-qu-item-body">
       <div class="dw-qu-item">
         <div class="dw-qu-item-el-checkbox-radio">
-          <el-badge :hidden="!(survey.questions[quIndex].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || options[optionIndex].scoreNum===undefined" :value="`${options[optionIndex].scoreNum}分`" class="dw-el-badge-option-score" type="warning" >
+          <el-badge :hidden="!(survey.questions[quIndex].quAttr.scoreAttr.designShowScoreNum && survey.surveyAttrs.scoreAttr.enabled) || options[optionIndex].scoreNum===undefined" :value="`${options[optionIndex].scoreNum}分`" class="dw-el-badge-option-score" type="warning">
             <i v-if="quType==='RADIO'" class="dw-qu-item-el-checkbox-radio-icon far fa-circle"></i>
             <i v-if="quType==='CHECKBOX'" class="dw-qu-item-el-checkbox-radio-icon far fa-square"></i>
           </el-badge>
@@ -13,25 +13,25 @@
             <strong style="color: red;">{{ options[optionIndex].scoreNum }}</strong>
           </div>
           -->
-          <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue" ></dw-text-edit-label>
+          <dw-text-edit-label ref="dwEditLabel" v-model="options[optionIndex].optionTitleObj" :item-status="itemStatus" @upItemClick="upItemClick" @upValue="upValue"></dw-text-edit-label>
         </div>
-        <div v-show="itemBtnShow" class="dw-qu-item-toolbar dw-display-flex-right" >
+        <div v-show="itemBtnShow" class="dw-qu-item-toolbar dw-display-flex-right">
           <el-tooltip class="item" effect="dark" content="排序选项" placement="top">
-            <div class="dw-question-toolbar dw-margin-right-10"><i class="dwMoveSortQuOption dw-cursor-pointer dw-event-color el-icon-rank" aria-hidden="true" ></i></div>
+            <div class="dw-question-toolbar dw-margin-right-10"><i class="dwMoveSortQuOption dw-cursor-pointer dw-event-color el-icon-rank" aria-hidden="true"></i></div>
           </el-tooltip>
           <el-tooltip class="item" effect="dark" content="在后添加选项" placement="top">
-            <div class="dw-question-toolbar dw-margin-right-10" @click.stop="addOptionBefore" ><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
+            <div class="dw-question-toolbar dw-margin-right-10" @click.stop="addOptionBefore"><i class="dw-cursor-pointer dw-event-color el-icon-circle-plus-outline" aria-hidden="true"></i></div>
           </el-tooltip>
           <el-tooltip class="item" effect="dark" content="删除当前选项" placement="top">
             <div class="dw-question-toolbar dw-margin-right-10" @click.stop="deleteOption"><i class="dw-cursor-pointer dw-event-color el-icon-remove-outline" aria-hidden="true"></i></div>
           </el-tooltip>
         </div>
       </div>
-      <template v-if="quType==='MULTIFILLBLANK' || ((quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)" >
-        <el-input v-if="options[optionIndex].answerInputRow>1" v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" :autosize="{ minRows: options[optionIndex].inputAttr.commonAttr.inputRow }" type="textarea" ></el-input>
+      <template v-if="quType==='MULTIFILLBLANK' || ((quType==='RADIO' || quType==='CHECKBOX') && options[optionIndex].showOptionNote)">
+        <el-input v-if="options[optionIndex].answerInputRow>1" v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" :autosize="{ minRows: options[optionIndex].inputAttr.commonAttr.inputRow }" type="textarea"></el-input>
         <el-input v-else v-model="inputText" :placeholder="options[optionIndex].inputAttr.commonAttr.placeholder" />
       </template>
-      <el-rate v-if="quType==='SCORE'" :max="survey.questions[quIndex].paramInt02" ></el-rate>
+      <el-rate v-if="quType==='SCORE'" :max="survey.questions[quIndex].paramInt02"></el-rate>
     </div>
     <!--    <div v-show="survey.curEditObj[itemIndex].itemClick" class="dw-qu-item-toolbar dw-display-flex-right" >
       <el-tooltip class="item" effect="dark" content="排序选项" placement="top">

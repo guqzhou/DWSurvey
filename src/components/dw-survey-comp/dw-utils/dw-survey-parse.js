@@ -1,7 +1,7 @@
 import {v4 as uuidv4} from 'uuid'
 import {getDefaultSurveyStyle} from './dw-common/dw-common-utils'
 import {buildMatrixQuRowCols} from './dw-survey-answer-data'
-import {getSurveyTypeSimpleName} from "./dw-survey-common";
+import {getSurveyTypeSimpleName} from './dw-survey-common'
 /**
  * 解析原始survey，使之能符合前端设计器相关规则
  * @param survey

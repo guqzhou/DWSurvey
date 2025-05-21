@@ -25,10 +25,7 @@
 
 <script>
 
-import DwDesignContainerBodyCenter
-  from '../../../dw-design-comp/dw-design-survey-comp/dw-design-survey-common/dw-design-survey-body/DwDesignContainerBodyCenter.vue'
 import DwAnswerSurveyBody from '../../dw-answer-survey-body/DwAnswerSurveyBody.vue'
-import DwFooter from '../../../../layouts/DwFooter.vue'
 import DwFooterSm from '../../../../layouts/DwFooterSm'
 import {surveyAnswerLocalStorage} from '../../dw-utils/dw-survey-answer-utils'
 
@@ -36,9 +33,7 @@ export default {
   name: 'DwAnswerDefaultLayout',
   components: {
     DwFooterSm,
-    DwFooter,
-    DwAnswerSurveyBody,
-    DwDesignContainerBodyCenter
+    DwAnswerSurveyBody
   },
   model: {
     prop: 'survey',

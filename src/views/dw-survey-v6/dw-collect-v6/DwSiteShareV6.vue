@@ -22,8 +22,7 @@ import Clipboard from 'clipboard'
 export default {
   name: 'DwSiteShare',
   components: {
-    DwSurveyDcsWrapper,
-    Clipboard
+    DwSurveyDcsWrapper
   },
   data () {
     return {

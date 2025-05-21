@@ -15,8 +15,9 @@
       :list-type="listType"
       :action="uploadAction"
       class="upload-demo"
-      multiple>
-      <el-button size="small" type="primary" plain >点击上传</el-button>
+      multiple
+    >
+      <el-button size="small" type="primary" plain>点击上传</el-button>
       <div slot="tip" class="el-upload__tip">
         <div class="dw-answer-question-remind" style="line-height: 20px;">
           <template v-if="accept!=='' && fileSize>0 && limit >0 ">

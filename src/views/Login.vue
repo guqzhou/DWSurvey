@@ -1,8 +1,8 @@
 <template>
-  <div id="loginPage" :style="{height: pageH, backgroundImage: pageBackgroundImage}" >
+  <div id="loginPage" :style="{height: pageH, backgroundImage: pageBackgroundImage}">
     <el-row :gutter="0">
-      <el-col :span="24" >
-        <div class="loginFormContent" >
+      <el-col :span="24">
+        <div class="loginFormContent">
           <div style="text-align: center;">
             <div v-if="surveyStyle.anLoginTitle === null">
               <h3>欢迎登录</h3>
@@ -18,7 +18,7 @@
           <div style="padding: 10px;" class="dw-tabs-login">
             <el-tabs v-model="tabType" @tab-click="handleClick">
               <el-tab-pane v-if="loginProp.loginPwd" label="账户密码登录" name="pwd">
-                <dw-login-pwd @login="login" ></dw-login-pwd>
+                <dw-login-pwd @login="login"></dw-login-pwd>
               </el-tab-pane>
             </el-tabs>
           </div>
@@ -70,11 +70,11 @@ export default {
       const query = this.$route.query
       if (query.hasOwnProperty('sid')) {
         answerLoginSurveyInfo(query.sid).then((response) => {
-          console.debug('answerLoginSurveyInfo',response)
+          console.debug('answerLoginSurveyInfo', response)
           const httpResult = response.data
           if (httpResult.resultCode === 200) {
             const resultData = httpResult.data
-            if (resultData.hasOwnProperty('surveyStyle')){
+            if (resultData.hasOwnProperty('surveyStyle')) {
               const surveyStyle = httpResult.data.surveyStyle
               if (surveyStyle!==null) {
                 this.surveyStyle = surveyStyle

@@ -18,10 +18,11 @@
               ghost-class="ghostClass"
               chosen-class="chosenClass"
               @start="onStart"
-              @end="onEnd">
+              @end="onEnd"
+            >
               <transition-group class="dw-list-group dw-grid">
                 <div v-for="(question,index_1) in item.questions" :key="`quBankQu_${index_1}`" class="dw-list-group-item">
-                  <dw-design-qu-bank-question :item="question" ></dw-design-qu-bank-question>
+                  <dw-design-qu-bank-question :item="question"></dw-design-qu-bank-question>
                 </div>
               </transition-group>
             </draggable>

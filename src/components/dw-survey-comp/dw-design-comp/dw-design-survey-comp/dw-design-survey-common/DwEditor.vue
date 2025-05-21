@@ -9,7 +9,8 @@
     title="高级编辑器"
     width="70%"
     custom-class="edit-dialog-root"
-    @close="closeDialogCommon">
+    @close="closeDialogCommon"
+  >
     <div style="border: 1px solid #ccc;">
       <Toolbar
         :editor="editor"

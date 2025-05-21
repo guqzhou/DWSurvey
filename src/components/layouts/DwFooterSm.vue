@@ -1,5 +1,5 @@
 <template>
-  <div class="dw-footer-main" >
+  <div class="dw-footer-main">
     <div>
       <span>Powered by <a href="http://www.diaowen.net"><strong>DWSurvey</strong></a> {{ footerInfo.versionNumber }} Vue </span>
     </div>

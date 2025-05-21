@@ -2,9 +2,9 @@
   <div>
     <div>
       <div :style="`grid-template-columns: repeat(${survey.questions[index].cellCount}, minmax(auto,1fr));`" class="dw-grid">
-        <div v-for="(item,optionIndex) in options" :key="`quOption1-${index}-${optionIndex}`" style="width: 100%;" >
+        <div v-for="(item,optionIndex) in options" :key="`quOption1-${index}-${optionIndex}`" style="width: 100%;">
           <!--            <dw-qu-option-common1-item ref="quCommonItem" v-model="item.optionTitleObj" :survey="survey" :option-index="optionIndex" :qu-type="quType" ></dw-qu-option-common1-item>-->
-          <dw-qu-option-common1-item ref="quCommonItem" v-model="survey" :options="options" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions" ></dw-qu-option-common1-item>
+          <dw-qu-option-common1-item ref="quCommonItem" v-model="survey" :options="options" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions"></dw-qu-option-common1-item>
         </div>
       </div>
     </div>
@@ -12,12 +12,11 @@
 </template>
 
 <script>
-import draggable from 'vuedraggable'
 import DwQuOptionCommon1Item from './DwQuOptionCommon1Item.vue'
 
 export default {
   name: 'DwQuOptionCommon1',
-  components: {DwQuOptionCommon1Item, draggable},
+  components: {DwQuOptionCommon1Item},
   model: {
     prop: 'survey',
     event: 'update-survey'

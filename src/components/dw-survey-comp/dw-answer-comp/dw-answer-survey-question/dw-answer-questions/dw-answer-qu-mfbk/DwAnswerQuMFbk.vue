@@ -1,5 +1,5 @@
 <template>
-  <dw-qu-m-fbk-options v-model="survey" :index="index" ></dw-qu-m-fbk-options>
+  <dw-qu-m-fbk-options v-model="survey" :index="index"></dw-qu-m-fbk-options>
 </template>
 
 <script>

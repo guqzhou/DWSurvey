@@ -4,17 +4,17 @@
       <div class="m-logbg"></div>
     </div>
     <div>
-      <el-row class="dw-header-row" >
+      <el-row class="dw-header-row">
         <el-col :span="20" :offset="2">
-          <div class="dw-header-main" >
+          <div class="dw-header-main">
             <el-row type="flex" justify="space-between" align="middle">
-              <el-col :span="4" >
+              <el-col :span="4">
                 <dw-header-logo></dw-header-logo>
               </el-col>
               <el-col :span="16">
                 <div style="padding-left: 60px;color: white;">DWSurvey OSS - 全新的社区版，简单、稳定、实用</div>
               </el-col>
-              <el-col :span="4" style="text-align: right;" >
+              <el-col :span="4" style="text-align: right;">
                 <div>
                   <div style="height: 80px;line-height: 80px;">
                     <!--                    <el-button type="primary">登录</el-button>-->
@@ -30,14 +30,12 @@
 </template>
 
 <script>
-import DwNavMenu from '@/components/layouts/DwNavMenu.vue'
 import DwHeaderLogo from './DwHeaderLogo.vue'
 
 export default {
   name: 'DwHeaderLogin',
   components: {
-    DwHeaderLogo,
-    'dw-nav-menu': DwNavMenu
+    DwHeaderLogo
   }
 }
 </script>

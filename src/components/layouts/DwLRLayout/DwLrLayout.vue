@@ -3,7 +3,7 @@
   <!--    <router-view/>-->
   <div id="dw-layout">
     <el-container style="padding: 0;">
-      <el-header style="padding: 0;position: fixed;z-index: 20;width: 100%;box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 0 6px rgba(0, 0, 0, .04);" >
+      <el-header style="padding: 0;position: fixed;z-index: 20;width: 100%;box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 0 6px rgba(0, 0, 0, .04);">
         <dw-lr-header></dw-lr-header>
       </el-header>
       <el-container style="z-index: 1;" class="dw-admin-container">

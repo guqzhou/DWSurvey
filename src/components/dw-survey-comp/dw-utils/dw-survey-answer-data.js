@@ -1,7 +1,6 @@
 import {surveyPageUtils} from './dw-survey-common'
 import {getQuestionAnswerData} from './dw-survey-answer'
-import {answerQuEventCommon} from "../dw-answer-comp/dw-utils/dw-survey-answer-common";
-import {parseQuestions} from "./dw-survey-parse";
+import {parseQuestions} from './dw-survey-parse'
 
 export function parseAnswerData (survey, answer) {
   survey.dwEsSurveyAnswer = answer

@@ -36,7 +36,8 @@
     <el-table
       :data="tableData"
       stripe
-      style="width: 100%">
+      style="width: 100%"
+    >
       <el-table-column type="selection" width="45"></el-table-column>
       <el-table-column label="序号" width="65">
         <template slot-scope="scope">
@@ -103,7 +104,8 @@
           active-text="同时压缩上传的文件并下载"
           inactive-text="仅下载数据Excel"
           active-value="1"
-          inactive-value="0">
+          inactive-value="0"
+        >
         </el-switch>
       </div>
       <div style="padding: 10px;">
@@ -122,9 +124,9 @@
           <el-option :value="1000" label="1000条"></el-option>
           <el-option :value="2000" label="2000条"></el-option>
           <el-option :value="4000" label="4000条"></el-option>
-<!--          <el-option :value="6000" label="6000条" ></el-option>-->
-<!--          <el-option :value="8000" label="8000条" ></el-option>-->
-<!--          <el-option :value="10000" label="10000条" ></el-option>-->
+          <!--          <el-option :value="6000" label="6000条" ></el-option>-->
+          <!--          <el-option :value="8000" label="8000条" ></el-option>-->
+          <!--          <el-option :value="10000" label="10000条" ></el-option>-->
         </el-select>
       </div>
       <div style="padding: 10px;">

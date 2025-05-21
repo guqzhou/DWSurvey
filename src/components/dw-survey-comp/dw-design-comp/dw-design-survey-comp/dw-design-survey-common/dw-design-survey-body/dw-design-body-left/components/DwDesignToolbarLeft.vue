@@ -1,12 +1,12 @@
 <template>
-  <div v-loading="loading" v-if="tabs.length>0" >
+  <div v-if="tabs.length>0" v-loading="loading">
     <div style="padding-bottom: 5px;">
       <el-alert title="点击或拖动可加入到问卷中" type="info" show-icon></el-alert>
     </div>
-    <el-collapse v-model="activeName" >
-      <el-collapse-item v-for="(tab, tabIndex) in tabs" :key="`quBank_${tabIndex}`" :title="tab.tabName" :name="tabIndex" >
-        <template>
-          <div v-for="(item, index) in tab.tabQus" v-if="item.questions.length>0" :key="`toolbar${index}`" class="tools_item">
+    <el-collapse v-model="activeName">
+      <el-collapse-item v-for="(tab, tabIndex) in tabs" :key="`quBank_${tabIndex}`" :title="tab.tabName" :name="tabIndex">
+        <template v-for="(item, index) in tab.tabQus">
+          <div v-if="item.questions.length>0" :key="`toolbar${index}`" class="tools_item">
             <div class="quBanks">
               <template v-if="item.eventType === undefined || item.eventType === null">
                 <div>
@@ -23,10 +23,11 @@
                   ghost-class="ghostClass"
                   chosen-class="chosenClass"
                   @start="onStart"
-                  @end="onEnd">
+                  @end="onEnd"
+                >
                   <transition-group class="dw-list-group dw-grid">
-                    <div v-for="(item, index) in item.questions" :key="`base${index}`" class="dw-list-group-item" @click.stop="clickToolbarItem(item)" >
-                      <dw-design-qu-bank-question :item="item" ></dw-design-qu-bank-question>
+                    <div v-for="(quItem, quIndex) in item.questions" :key="`base${quIndex}`" class="dw-list-group-item" @click.stop="clickToolbarItem(quItem)">
+                      <dw-design-qu-bank-question :item="quItem"></dw-design-qu-bank-question>
                     </div>
                   </transition-group>
                 </draggable>
@@ -52,19 +53,15 @@
 import {dwSaveSurveyJson, questionComps} from '../../../../api/dw-design-survey-api'
 import draggable from 'vuedraggable'
 import {initQuestionModels, parseQuestions, resetQuestion} from '../../../../../../dw-utils/dw-survey-parse'
-import DwDesignQuestion from '../../../../dw-design-survey-question/DwDesignQuestion.vue'
 import {clearSurveyJson, getSaveSurveyJsonText, getSurveyJsonSimple} from '../../../../../../dw-utils/dw-survey-design'
-import DwAnswerQuestion from '../../../../../../dw-answer-comp/dw-answer-survey-question/DwAnswerQuestion.vue'
 import {dwResetQuestionRefreshValue} from '../../../../../../dw-utils/dw-survey-update-question'
 import DwDesignQuBankQuestion
-  from '../../../../dw-design-survey-common/dw-design-survey-body/dw-design-body-right/components/DwDesignQuBankQuestion.vue'
+from '../../../../dw-design-survey-common/dw-design-survey-body/dw-design-body-right/components/DwDesignQuBankQuestion.vue'
 
 export default {
   name: 'DwDesignToolbarLeft',
   components: {
     DwDesignQuBankQuestion,
-    DwAnswerQuestion,
-    DwDesignQuestion,
     draggable
   },
   model: {

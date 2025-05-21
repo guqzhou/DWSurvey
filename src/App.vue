@@ -1,24 +1,16 @@
 <template>
-  <div id="app" >
-    <router-view/>
+  <div id="app">
+    <router-view />
   </div>
 </template>
 
 <script>
 
-import DwHeader from '@/components/layouts/DwHeader.vue'
-import DwHeaderLogin from '@/components/layouts/DwHeaderLogin.vue'
-import DwNavMenu from '@/components/layouts/DwNavMenu.vue'
-import DwFooter from '@/components/layouts/DwFooter.vue'
-import {dwUpSysThemeStyleVar} from "./utils/dw-theme/dw-common-theme";
+import {dwUpSysThemeStyleVar} from './utils/dw-theme/dw-common-theme'
 
 export default {
   name: 'App',
   components: {
-    'dw-nav-menu': DwNavMenu,
-    'dw-header': DwHeader,
-    'dw-header-login': DwHeaderLogin,
-    'dw-footer': DwFooter
   },
   data () {
     return {
@@ -55,7 +47,5 @@ body{
   /*background-color: #B3C0D1;*/
   line-height: 60px;
   color: #7c7c7c;
-}
-.el-aside {
 }
 </style>

@@ -1,18 +1,17 @@
 <template>
   <div>
-    <div v-for="(item,optionIndex) in options" :key="`quOption2-${index}-${optionIndex}`" >
-      <dw-qu-option-common2-item ref="quCommonItem" v-model="survey" :options="options" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions" ></dw-qu-option-common2-item>
+    <div v-for="(item,optionIndex) in options" :key="`quOption2-${index}-${optionIndex}`">
+      <dw-qu-option-common2-item ref="quCommonItem" v-model="survey" :options="options" :qu-index="index" :option-index="optionIndex" :qu-type="quType" @refresh-options="refreshOptions"></dw-qu-option-common2-item>
     </div>
   </div>
 </template>
 
 <script>
-import draggable from 'vuedraggable'
 import DwQuOptionCommon2Item from './DwQuOptionCommon2Item.vue'
 
 export default {
   name: 'DwQuOptionCommon2',
-  components: {DwQuOptionCommon2Item, draggable},
+  components: {DwQuOptionCommon2Item},
   model: {
     prop: 'survey',
     event: 'update-survey'

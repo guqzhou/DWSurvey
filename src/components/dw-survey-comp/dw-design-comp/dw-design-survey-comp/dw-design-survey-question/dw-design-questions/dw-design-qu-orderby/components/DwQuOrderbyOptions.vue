@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dw-qu-option-common1 v-model="survey.questions[index].quOrderbys" :survey="survey" :index="index" :qu-type="survey.questions[index].quType" ></dw-qu-option-common1>
+    <dw-qu-option-common1 v-model="survey.questions[index].quOrderbys" :survey="survey" :index="index" :qu-type="survey.questions[index].quType"></dw-qu-option-common1>
   </div>
 </template>
 

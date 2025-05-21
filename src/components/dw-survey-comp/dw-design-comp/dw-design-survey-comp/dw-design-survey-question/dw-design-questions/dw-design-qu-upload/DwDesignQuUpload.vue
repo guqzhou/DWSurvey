@@ -9,7 +9,8 @@
       :file-list="fileList"
       class="upload-demo"
       action="https://jsonplaceholder.typicode.com/posts/"
-      multiple>
+      multiple
+    >
       <el-button size="small" type="primary">点击上传</el-button>
       <div slot="tip" class="el-upload__tip">只能上传jpg/png文件，且不超过500kb</div>
     </el-upload>
@@ -17,10 +18,9 @@
 </template>
 
 <script>
-import DwDesignQuestionCommon from '../../DwDesignQuestionCommon'
 export default {
   name: 'DwDesignQuUpload',
-  components: {DwDesignQuestionCommon},
+  components: {},
   model: {
     prop: 'survey',
     event: 'update-survey'

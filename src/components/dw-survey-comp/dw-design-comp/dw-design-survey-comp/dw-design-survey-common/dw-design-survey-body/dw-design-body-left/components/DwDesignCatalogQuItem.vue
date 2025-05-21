@@ -1,11 +1,11 @@
 <template>
   <div>
-    <template v-if="survey.questions[index].quType === 'PARAGRAPH' || survey.questions[index].quType === 'PAGETAG'" >
+    <template v-if="survey.questions[index].quType === 'PARAGRAPH' || survey.questions[index].quType === 'PAGETAG'">
       <div v-if="survey.questions[index].quType === 'PAGETAG'">
-        <div class="qu-catalogue-item qu-catalogue-page" >分页：下一页({{ pageNum }}/{{ pageSize }})</div>
+        <div class="qu-catalogue-item qu-catalogue-page">分页：下一页({{ pageNum }}/{{ pageSize }})</div>
       </div>
       <div v-if="survey.questions[index].quType === 'PARAGRAPH'">
-        <div class="qu-catalogue-item qu-catalogue-paragraph" >分段：{{ survey.questions[index].quTitleObj.dwText }}</div>
+        <div class="qu-catalogue-item qu-catalogue-paragraph">分段：{{ survey.questions[index].quTitleObj.dwText }}</div>
       </div>
     </template>
     <template v-else>

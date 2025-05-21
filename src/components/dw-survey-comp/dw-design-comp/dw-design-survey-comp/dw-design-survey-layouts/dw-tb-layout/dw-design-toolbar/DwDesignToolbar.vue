@@ -1,44 +1,47 @@
 <template>
-  <el-tabs v-loading="loading" v-if="tabs.length>0" :before-leave="clickDesignStyle" value="tabQu_0" type="border-card" >
+  <el-tabs v-if="tabs.length>0" v-loading="loading" :before-leave="clickDesignStyle" value="tabQu_0" type="border-card">
     <el-tab-pane v-for="(tab, tabIndex) in tabs" :key="`tabKey_${tabIndex}`" :label="tab.tabName" :name="`tabQu_${tabIndex}`" style="padding: 0;">
       <div class="toolbars-contents">
-        <el-row type="flex" justify="space-between" align="middle" >
-          <el-col :span="18" >
+        <el-row type="flex" justify="space-between" align="middle">
+          <el-col :span="18">
             <div class="toolbars-contents-body">
-              <div v-for="(item, index) in tab.tabQus" v-if="item.questions.length>0" :key="`toolbar${index}`" class="tools_item">
-                <div class="toolbars">
-                  <template v-if="item.eventType === undefined || item.eventType === null">
-                    <draggable
-                      v-model="item.questions"
-                      :group="{ name: 'questionGroup', pull: 'clone', put: false }"
-                      :sort="false"
-                      :force-fallback="true"
-                      animation="300"
-                      class="toolbars-draggable"
-                      drag-class="dragClass"
-                      ghost-class="ghostClass"
-                      chosen-class="chosenClass"
-                      @start="onStart"
-                      @end="onEnd">
-                      <transition-group class="toolbars-draggable-group">
-                        <div v-for="(item, index) in item.questions" :key="`base${index}`" class="toolbar-item" @click.stop="clickToolbarItem(item)" >
-                          <dw-design-toolbar-question :item="item" ></dw-design-toolbar-question>
+              <template v-for="(item, index) in tab.tabQus">
+                <div v-if="item.questions.length>0" :key="`toolbar${index}`" class="tools_item">
+                  <div class="toolbars">
+                    <template v-if="item.eventType === undefined || item.eventType === null">
+                      <draggable
+                        v-model="item.questions"
+                        :group="{ name: 'questionGroup', pull: 'clone', put: false }"
+                        :sort="false"
+                        :force-fallback="true"
+                        animation="300"
+                        class="toolbars-draggable"
+                        drag-class="dragClass"
+                        ghost-class="ghostClass"
+                        chosen-class="chosenClass"
+                        @start="onStart"
+                        @end="onEnd"
+                      >
+                        <transition-group class="toolbars-draggable-group">
+                          <div v-for="(quItem, quIndex) in item.questions" :key="`base${quIndex}`" class="toolbar-item" @click.stop="clickToolbarItem(quItem)">
+                            <dw-design-toolbar-question :item="quItem"></dw-design-toolbar-question>
+                          </div>
+                        </transition-group>
+                      </draggable>
+                    </template>
+                    <template v-else>
+                      <div class="toolbars-draggable-group">
+                        <div v-for="(quItem, quIndex) in item.questions" :key="`base${quIndex}`" class="toolbar-item" style="cursor: pointer;" @click.stop="clickToolbarItem(quItem)">
+                          <dw-design-toolbar-question :item="quItem"></dw-design-toolbar-question>
                         </div>
-                      </transition-group>
-                    </draggable>
-                  </template>
-                  <template v-else>
-                    <div class="toolbars-draggable-group">
-                      <div v-for="(item, index) in item.questions" :key="`base${index}`" class="toolbar-item" style="cursor: pointer;" @click.stop="clickToolbarItem(item)" >
-                        <dw-design-toolbar-question :item="item" ></dw-design-toolbar-question>
                       </div>
-                    </div>
-                  </template>
+                    </template>
+                  </div>
+                  <div>
+                    <div class="toolbars-text">{{ item.tabQuName }}</div>
+                  </div>
                 </div>
-                <div>
-                  <div class="toolbars-text">{{ item.tabQuName }}</div>
-                </div>
-              </div>
+              </template>
             </div>
           </el-col>
           <el-col :span="6">
@@ -59,10 +62,10 @@
                 </div>
               </div>-->
               <span class="autoSave" style="margin-right: 10px;font-size: 12px;">
-                <el-switch v-model="isAutoSave" :active-text="`自动保存`" @change="autoSaveSurvey" ></el-switch>
+                <el-switch v-model="isAutoSave" :active-text="`自动保存`" @change="autoSaveSurvey"></el-switch>
                 <span style="color: #afafb0;">({{ autoSaveTime }})</span>
               </span>
-              <el-button type="primary" size="small" @click="devSurvey" ><i class="fa fa-paper-plane"></i>&nbsp;发布</el-button>
+              <el-button type="primary" size="small" @click="devSurvey"><i class="fa fa-paper-plane"></i>&nbsp;发布</el-button>
               <el-button plain size="small" style="margin-top: 10px;" @click="saveSurvey"><i class="fa-solid fa-floppy-disk"></i>&nbsp;保存</el-button>
               <!--              <el-button plain @click="previewSurvey"><i class="fa-solid fa-eye"></i>&nbsp;预览</el-button>-->
             </div>
@@ -71,7 +74,7 @@
       </div>
     </el-tab-pane>
     <!--    <el-tab-pane label="外观预览" name="designStyle" ></el-tab-pane>-->
-    <el-tab-pane label="更多题型" name="moreQus" >
+    <el-tab-pane label="更多题型" name="moreQus">
       <DwUpEntDialog ref="dwUpEntDialog"></DwUpEntDialog>
     </el-tab-pane>
   </el-tabs>
@@ -82,21 +85,17 @@
 import {dwSaveSurveyJson, questionComps} from '../../../api/dw-design-survey-api'
 import draggable from 'vuedraggable'
 import {initQuestionModels, parseQuestions, resetQuestion} from '../../../../../dw-utils/dw-survey-parse'
-import DwDesignQuestion from '../../../dw-design-survey-question/DwDesignQuestion.vue'
 import DwDesignToolbarQuestion from './components/DwDesignToolbarQuestion.vue'
 import {clearSurveyJson, getSaveSurveyJsonText, getSurveyJsonSimple} from '../../../../../dw-utils/dw-survey-design'
-import DwAnswerQuestion from '../../../../../dw-answer-comp/dw-answer-survey-question/DwAnswerQuestion.vue'
 import {dwResetQuestionRefreshValue} from '../../../../../dw-utils/dw-survey-update-question'
 import {caleDesignSurveySumScore} from '../../../../../dw-utils/dw-common/dw-survey-design-score'
-import DwUpEntDialog from "./components/DwUpEntDialog.vue";
+import DwUpEntDialog from './components/DwUpEntDialog.vue'
 
 export default {
   name: 'DwDesignToolbar',
   components: {
     DwUpEntDialog,
-    DwAnswerQuestion,
     DwDesignToolbarQuestion,
-    DwDesignQuestion,
     draggable
   },
   model: {

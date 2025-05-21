@@ -1,5 +1,5 @@
 <template>
-  <dw-qu-score-options v-model="survey" :index="index" ></dw-qu-score-options>
+  <dw-qu-score-options v-model="survey" :index="index"></dw-qu-score-options>
 </template>
 
 <script>

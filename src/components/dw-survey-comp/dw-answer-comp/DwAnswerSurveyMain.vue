@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dw-answer-default-layout v-model="survey" :ext-props="extProps" ></dw-answer-default-layout>
+    <dw-answer-default-layout v-model="survey" :ext-props="extProps"></dw-answer-default-layout>
   </div>
 </template>
 
