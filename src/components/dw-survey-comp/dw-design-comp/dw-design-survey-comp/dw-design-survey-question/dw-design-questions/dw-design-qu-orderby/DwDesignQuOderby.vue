@@ -1,16 +1,14 @@
 <template>
-  <dw-qu-orderby-options v-model="survey" :index="index" ></dw-qu-orderby-options>
+  <dw-qu-orderby-options v-model="survey" :index="index"></dw-qu-orderby-options>
 </template>
 
 <script>
 
-import DwDesignQuestionCommon from '../../DwDesignQuestionCommon'
-import DwQuOptionCommon1 from '../../dw-design-options/dw-qu-option-common2/DwQuOptionCommon2.vue'
 import DwQuOrderbyOptions from './components/DwQuOrderbyOptions'
 
 export default {
   name: 'DwDesignQuOderby',
-  components: {DwQuOrderbyOptions, DwQuOptionCommon1, DwDesignQuestionCommon},
+  components: {DwQuOrderbyOptions},
   model: {
     prop: 'survey',
     event: 'update-survey'

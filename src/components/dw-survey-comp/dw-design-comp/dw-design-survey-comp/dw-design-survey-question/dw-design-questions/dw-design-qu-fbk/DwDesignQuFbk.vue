@@ -6,11 +6,10 @@
 </template>
 
 <script>
-import DwDesignQuestionCommon from '../../DwDesignQuestionCommon'
 
 export default {
   name: 'DwDesignQuFbk',
-  components: {DwDesignQuestionCommon},
+  components: {},
   model: {
     prop: 'survey',
     event: 'update-survey'
