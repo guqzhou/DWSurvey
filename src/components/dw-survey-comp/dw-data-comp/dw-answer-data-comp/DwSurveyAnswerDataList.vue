@@ -1,15 +1,15 @@
 <template>
   <div v-if="survey!==null">
-    <div class="dw-dcs-main-title" >
+    <div class="dw-dcs-main-title">
       <div style="padding: 5px 10px;">
         <el-row type="flex">
           <el-col :span="18"><div style="font-size: 14px;"><strong>原始数据列表</strong></div></el-col>
-          <el-col :span="6" style="text-align: right;padding-right: 16px;" ><el-button type="primary" size="small" @click="handleExport" >导出数据</el-button></el-col>
+          <el-col :span="6" style="text-align: right;padding-right: 16px;"><el-button type="primary" size="small" @click="handleExport">导出数据</el-button></el-col>
         </el-row>
       </div>
       <div style="padding: 5px 10px;">
-        <el-form :inline="true" :model="formInline" label-width="50px" class="dw-form-inline" size="medium" >
-          <el-form-item label="时间" >
+        <el-form :inline="true" :model="formInline" label-width="50px" class="dw-form-inline" size="medium">
+          <el-form-item label="时间">
             <el-date-picker
               v-model="formInline.anTime"
               type="datetimerange"
@@ -20,10 +20,10 @@
             >
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="IP" >
+          <el-form-item label="IP">
             <el-input v-model="formInline.ip" placeholder="请输入查询的问卷标题" clearable></el-input>
           </el-form-item>
-          <el-form-item label="城市" >
+          <el-form-item label="城市">
             <el-input v-model="formInline.city" placeholder="请输入查询的问卷标题" clearable></el-input>
           </el-form-item>
           <el-form-item>
@@ -38,7 +38,7 @@
       stripe
       style="width: 100%">
       <el-table-column type="selection" width="45"></el-table-column>
-      <el-table-column label="序号" width="65" >
+      <el-table-column label="序号" width="65">
         <template slot-scope="scope">
           <div>{{ pageSize*(currentPage-1)+scope.$index+1 }}</div>
         </template>
@@ -49,27 +49,27 @@
           <div>{{ scope.row.answerCommon.anIp.city!=null ? scope.row.answerCommon.anIp.city: '-' }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="回答时间" >
+      <el-table-column label="回答时间">
         <template slot-scope="scope">
           <div>{{ scope.row.answerCommon.anTime.endAnDate }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="回答用时" >
+      <el-table-column label="回答用时">
         <template slot-scope="scope">
           <div>{{ scope.row.answerCommon.anTime.totalTime!=null ? secondsToHms(Math.floor(scope.row.answerCommon.anTime.totalTime/1000)):0 }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="回答题数" >
+      <el-table-column label="回答题数">
         <template slot-scope="scope">
           <div>{{ scope.row.answerCommon.anState.anQuNum!=null ? scope.row.answerCommon.anState.anQuNum:0 }}&nbsp;题</div>
         </template>
       </el-table-column>
-      <el-table-column v-if="survey!==null && ((survey.hasOwnProperty('surveyType') && survey.surveyType === 'exam') || (survey.hasOwnProperty('surveyAttrs') && survey.surveyAttrs.scoreAttr.enabled))" label="分数" >
+      <el-table-column v-if="survey!==null && ((survey.hasOwnProperty('surveyType') && survey.surveyType === 'exam') || (survey.hasOwnProperty('surveyAttrs') && survey.surveyAttrs.scoreAttr.enabled))" label="分数">
         <template slot-scope="scope">
           <div>{{ scope.row.answerCommon.sumScore!=null ? scope.row.answerCommon.sumScore:0 }}&nbsp;分</div>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="160" >
+      <el-table-column label="操作" width="160">
         <template slot-scope="scope">
           <el-button-group>
             <el-tooltip effect="dark" content="查看数据" placement="top">
@@ -94,10 +94,10 @@
       </el-pagination>
       <span v-if="total>10000" style="font-size: 10px;color: grey;"> 仅显示前1万条数据，更多可以通过改变查询条件或导出 </span>
     </div>
-    <el-dialog :visible.sync="dialogFormVisible" append-to-body title="导出答卷数据" width="40%" >
+    <el-dialog :visible.sync="dialogFormVisible" append-to-body title="导出答卷数据" width="40%">
       <div style="line-height: 30px;">是否同时下载上传题的文件</div>
       <div style="color: grey;line-height: 30px;font-size: 12px;"><span>如果有上传题，选择压缩下载可能比较占用系统资源及时间，请在空闲时间压缩下载</span></div>
-      <div style="padding: 10px;" >
+      <div style="padding: 10px;">
         <el-switch
           v-model="expUpQu"
           active-text="同时压缩上传的文件并下载"
@@ -109,19 +109,19 @@
       <div style="padding: 10px;">
         数据类型
         <el-select v-model="handleState" placeholder="请选择" style="width: 300px;">
-          <el-option :value="0" label="未审核" ></el-option>
-          <el-option :value="1" label="审核的数据" ></el-option>
-          <el-option :value="300" label="甄别的数据" ></el-option>
-          <el-option :value="100" label="全部有效数据（包含未审核与审核）" ></el-option>
+          <el-option :value="0" label="未审核"></el-option>
+          <el-option :value="1" label="审核的数据"></el-option>
+          <el-option :value="300" label="甄别的数据"></el-option>
+          <el-option :value="100" label="全部有效数据（包含未审核与审核）"></el-option>
         </el-select>
       </div>
       <div style="padding: 10px;">
         单个线程最多导出
         <el-select v-model="threadMax" placeholder="请选择" style="width: 300px;">
-              <el-option :value="500" label="500条" ></el-option>
-              <el-option :value="1000" label="1000条" ></el-option>
-              <el-option :value="2000" label="2000条" ></el-option>
-              <el-option :value="4000" label="4000条" ></el-option>
+          <el-option :value="500" label="500条"></el-option>
+          <el-option :value="1000" label="1000条"></el-option>
+          <el-option :value="2000" label="2000条"></el-option>
+          <el-option :value="4000" label="4000条"></el-option>
 <!--          <el-option :value="6000" label="6000条" ></el-option>-->
 <!--          <el-option :value="8000" label="8000条" ></el-option>-->
 <!--          <el-option :value="10000" label="10000条" ></el-option>-->
@@ -130,12 +130,12 @@
       <div style="padding: 10px;">
         导出的数据
         <el-select v-model="expDataContent" placeholder="请选择" style="width: 300px;">
-          <el-option :value="1" label="原始答卷数据" ></el-option>
-          <el-option :value="2" label="答卷选项分值" ></el-option>
+          <el-option :value="1" label="原始答卷数据"></el-option>
+          <el-option :value="2" label="答卷选项分值"></el-option>
         </el-select>
       </div>
       <div style="padding: 10px;">
-        <el-progress :percentage="percentage" :color="customColor" :text-inside="true" :stroke-width="26" ></el-progress>
+        <el-progress :percentage="percentage" :color="customColor" :text-inside="true" :stroke-width="26"></el-progress>
       </div>
       <div slot="footer" class="dialog-footer">
         <el-button @click="cancelExportData">取 消</el-button>
@@ -143,7 +143,7 @@
         <el-button :disabled="percentage<100" type="primary" @click="downloadExportData">下载数据</el-button>
       </div>
     </el-dialog>
-    <dw-survey-answer-info-dialog ref="dwAnswerInfoDialog" @refresh-data="queryList(null)" ></dw-survey-answer-info-dialog>
+    <dw-survey-answer-info-dialog ref="dwAnswerInfoDialog" @refresh-data="queryList(null)"></dw-survey-answer-info-dialog>
   </div>
 </template>
 

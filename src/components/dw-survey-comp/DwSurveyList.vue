@@ -1,9 +1,9 @@
 <template>
   <div>
     <el-row>
-      <el-col :span="24" >
+      <el-col :span="24">
         <div class="dw-table-form" style="padding-left: 60px;">
-          <el-form :inline="true" :model="formInline" class="dw-form-inline" size="medium" >
+          <el-form :inline="true" :model="formInline" class="dw-form-inline" size="medium">
             <el-form-item label="问卷标题">
               <el-input v-model="formInline.surveyName" placeholder="请输入查询的问卷标题" clearable></el-input>
             </el-form-item>
@@ -25,7 +25,7 @@
             <el-row :span="24" type="flex" justify="space-between" align="middle">
               <el-col :span="4"><h3>我的问卷</h3></el-col>
               <el-col :span="20" style="text-align: right;">
-                <el-button type="primary" size="medium" @click="createSurveyBtn" >新建问卷</el-button>
+                <el-button type="primary" size="medium" @click="createSurveyBtn">新建问卷</el-button>
               </el-col>
             </el-row>
           </div>
@@ -36,20 +36,20 @@
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column label="问卷" prop="surveyName">
             </el-table-column>
-            <el-table-column label="答卷数" width="130" >
+            <el-table-column label="答卷数" width="130">
               <template slot-scope="scope">
                 <span>{{ scope.row.answerNum!=null ? scope.row.answerNum:0 }}&nbsp;份</span>
               </template>
             </el-table-column>
-            <el-table-column label="状态" width="80" >
+            <el-table-column label="状态" width="80">
               <template slot-scope="scope">
-                <el-tag v-if="scope.row.surveyState === 0" >设计中</el-tag>
-                <el-tag v-else-if="scope.row.surveyState === 1" type="success" >收集中</el-tag>
-                <el-tag v-else-if="scope.row.surveyState === 2" type="info" >收集结束</el-tag>
-                <el-tag v-else disable-transitions style="margin-left: 10px" >未知</el-tag>
+                <el-tag v-if="scope.row.surveyState === 0">设计中</el-tag>
+                <el-tag v-else-if="scope.row.surveyState === 1" type="success">收集中</el-tag>
+                <el-tag v-else-if="scope.row.surveyState === 2" type="info">收集结束</el-tag>
+                <el-tag v-else disable-transitions style="margin-left: 10px">未知</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="创建时间" width="180" >
+            <el-table-column label="创建时间" width="180">
               <template slot-scope="scope">
                 <span>{{ scope.row.createDate }}</span>
               </template>
@@ -61,7 +61,7 @@
                     <el-button size="mini" icon="el-icon-setting" @click="handlePush(`${prevPath}/survey/c/attr/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="设计问卷" placement="top">
-                    <el-button size="mini" content="设计问卷" icon="el-icon-edit" @click="handlePush(`/v6/diaowen/dw-design/survey/${scope.row.id}`)" ></el-button>
+                    <el-button size="mini" content="设计问卷" icon="el-icon-edit" @click="handlePush(`/v6/diaowen/dw-design/survey/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="答卷地址" placement="top">
                     <el-button size="mini" icon="el-icon-share" @click="handlePush(`${prevPath}/survey/c/url/${scope.row.id}`)"></el-button>
@@ -98,10 +98,10 @@
     </el-row>
 
     <div>
-      <el-dialog :title="dialogTitle" :visible.sync="dialogFormVisible" append-to-body width="40%" >
+      <el-dialog :title="dialogTitle" :visible.sync="dialogFormVisible" append-to-body width="40%">
         <el-form :model="form" label-position="top">
-          <el-form-item :label-width="formLabelWidth" label="问卷标题" >
-            <el-input v-model="form.name" autocomplete="off" placeholder="请输入问卷标题" ></el-input>
+          <el-form-item :label-width="formLabelWidth" label="问卷标题">
+            <el-input v-model="form.name" autocomplete="off" placeholder="请输入问卷标题"></el-input>
           </el-form-item>
         </el-form>
         <div slot="footer" class="dialog-footer">
@@ -120,7 +120,7 @@
 import {dwSurveyCreate, dwSurveyList} from '@/api/dw-survey'
 import {dwSurveyCopy, dwSurveyDelete} from '../../api/dw-survey'
 import DwSurveyDialog from './dw-data-comp/dw-answer-data-comp/components/DwSurveyDialog.vue'
-import DwAuthorized from "../../utils/dw-authorized";
+import DwAuthorized from '../../utils/dw-authorized'
 
 export default {
   name: 'DwSurveyList',

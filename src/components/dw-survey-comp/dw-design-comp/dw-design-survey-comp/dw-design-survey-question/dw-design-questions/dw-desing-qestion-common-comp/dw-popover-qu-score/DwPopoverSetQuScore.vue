@@ -1,6 +1,6 @@
 <template>
   <!--  :value="survey.curEditObj[itemIndex].itemClick" trigger="manual" trigger="click"-->
-  <el-popover :value="survey.questions[index].quFocusObj.quScorePopoverShow" trigger="manual" placement="right" popper-class="dw-popover-more-options" @show="showPopoverLoad" >
+  <el-popover :value="survey.questions[index].quFocusObj.quScorePopoverShow" trigger="manual" placement="right" popper-class="dw-popover-more-options" @show="showPopoverLoad">
     <div style="display: block;">
       <div style="font-size: 14px;padding-bottom: 5px;">{{ popoverTitle }}</div>
       <div>
@@ -8,7 +8,8 @@
           <div>
             <el-table
               ref="singleTable"
-              :data="survey.questions[index].quRadios">
+              :data="survey.questions[index].quRadios"
+            >
               <el-table-column property="optionTitleObj.dwText" label="选项内容" width="520"></el-table-column>
               <el-table-column property="address" label="选项分值" width="180">
                 <template slot-scope="scope">
@@ -22,7 +23,8 @@
           <div>
             <el-table
               ref="singleTable"
-              :data="survey.questions[index].quCheckboxs">
+              :data="survey.questions[index].quCheckboxs"
+            >
               <el-table-column property="optionTitleObj.dwText" label="选项内容" width="520">
               </el-table-column>
               <el-table-column property="address" label="选项分值" width="180">
@@ -37,7 +39,7 @@
           <div v-if="survey.questions[index].quCols!==null">
             <el-table
               ref="singleTable"
-              :data="survey.questions[index].quCols.slice(1)" >
+              :data="survey.questions[index].quCols.slice(1)">
               <el-table-column property="optionTitleObj.dwText" label="列标题" width="520"></el-table-column>
               <el-table-column property="address" label="列分值" width="180">
                 <template slot-scope="scope">
@@ -54,7 +56,7 @@
       </div>
     </div>
     <div slot="reference" @click.stop="clickShowPopoverEvent">
-      <slot/>
+      <slot />
     </div>
   </el-popover>
 </template>

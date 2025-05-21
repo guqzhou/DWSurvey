@@ -1,7 +1,7 @@
 <template>
   <div>
-    <dw-survey-dcs-wrapper-v6 :is-survey-set="true" >
-      <template v-slot:dw-dcs-main-slot="{survey}" >
+    <dw-survey-dcs-wrapper-v6 :is-survey-set="true">
+      <template v-slot:dw-dcs-main-slot="{survey}">
         <div v-loading="loading">
           <div v-if="thSurvey!==null">
             <div class="dw-dcs-main-title">
@@ -11,28 +11,28 @@
             <div class="dw-dcs-main-content">
 
               <div style="padding: 0 30px;">
-                <el-form ref="form" :label-position="labelPosition" :model="form" >
+                <el-form ref="form" :label-position="labelPosition" :model="form">
                   <el-row>
                     <el-col :span="12">
                       <h5>回答限制</h5>
                       <div style="padding-left: 10px;">
                         <el-form-item>
-                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anBroAttr.enabled" >启用浏览器终端回答限制</el-checkbox></div>
+                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anBroAttr.enabled">启用浏览器终端回答限制</el-checkbox></div>
                           <div style="font-size: 12px;">
-                            每个浏览器可回答次数 <el-input-number :min="1" :max="100000" v-model="thSurvey.surveyAttrs.anBroAttr.anNum" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
+                            每个浏览器可回答次数 <el-input-number v-model="thSurvey.surveyAttrs.anBroAttr.anNum" :min="1" :max="100000" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
                           </div>
                         </el-form-item>
                         <el-form-item>
                           <div><el-checkbox v-model="thSurvey.surveyAttrs.anIpAttr.enabled" >启用IP回答限制</el-checkbox></div>
                           <div style="font-size: 12px;">
-                            每个IP可回答次数 <el-input-number :min="1" :max="100000" v-model="thSurvey.surveyAttrs.anIpAttr.anNum" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
+                            每个IP可回答次数 <el-input-number v-model="thSurvey.surveyAttrs.anIpAttr.anNum" :min="1" :max="100000" size="mini" style="width: 130px;"></el-input-number>&nbsp;次
                           </div>
                         </el-form-item>
                         <el-form-item>
-                          <el-checkbox v-model="thSurvey.surveyAttrs.anRefreshAttr.randomCode" >重复回答启用验证码</el-checkbox>
+                          <el-checkbox v-model="thSurvey.surveyAttrs.anRefreshAttr.randomCode">重复回答启用验证码</el-checkbox>
                         </el-form-item>
                         <el-form-item>
-                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anPwdAttr.enabled" >启用通过密码答卷</el-checkbox></div>
+                          <div><el-checkbox v-model="thSurvey.surveyAttrs.anPwdAttr.enabled">启用通过密码答卷</el-checkbox></div>
                           <div><el-input v-model="thSurvey.surveyAttrs.anPwdAttr.anPwdCode" size="mini" placeholder="请输入密码" style="width: 160px;"></el-input></div>
                         </el-form-item>
                       </div>
@@ -42,7 +42,7 @@
                       <div style="padding-left: 10px;">
                         <el-form-item>
                           <el-checkbox v-model="thSurvey.surveyAttrs.anEndNumAttr.enabled">收集到
-                            <el-input-number :min="1" :max="100000" v-model="thSurvey.surveyAttrs.anEndNumAttr.endNum" label="份数" controls-position="right"></el-input-number>
+                            <el-input-number v-model="thSurvey.surveyAttrs.anEndNumAttr.endNum" :min="1" :max="100000" label="份数" controls-position="right"></el-input-number>
                             份时结束</el-checkbox>
                         </el-form-item>
                         <el-form-item>
@@ -51,7 +51,8 @@
                               v-model="thSurvey.surveyAttrs.anEndTimeAttr.endTime"
                               value-format="yyyy-MM-dd HH:mm:ss"
                               type="datetime"
-                              placeholder="选择日期时间" >
+                              placeholder="选择日期时间"
+                            >
                             </el-date-picker>
                             时结束
                           </el-checkbox>
@@ -98,8 +99,6 @@
 <script>
 
 import DwSurveyDcsWrapperV6 from '../../../components/common/DwSurveyDcsWrapperV6.vue'
-import DwDesignSurveyAttrs
-  from '../../../components/dw-survey-comp/dw-design-comp/dw-design-survey-comp/dw-design-survey-common/dw-design-survey-body/dw-design-body-left/components/DwDesignSurveyAttrs.vue'
 import {getDesignSurveyJsonBySurveyId} from '../../../components/dw-survey-comp/dw-utils/dw-survey-common'
 import {clearSurveyJson, getSurveyJsonSimple} from '../../../components/dw-survey-comp/dw-utils/dw-survey-design'
 import {clearSurveyAnswer} from '../../../components/dw-survey-comp/dw-answer-comp/dw-utils/dw-survey-answer-clear'
@@ -110,7 +109,6 @@ import {
 export default {
   name: 'DwSurveyAttr',
   components: {
-    DwDesignSurveyAttrs,
     DwSurveyDcsWrapperV6
   },
   data () {

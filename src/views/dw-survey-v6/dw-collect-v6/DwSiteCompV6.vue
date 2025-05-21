@@ -1,7 +1,7 @@
 <template>
   <div>
     <dw-survey-dcs-wrapper-v6 :is-site-comp="true">
-      <template v-slot:dw-dcs-main-slot="{survey}" >
+      <template v-slot:dw-dcs-main-slot="{survey}">
         <div>
           <div class="dw-dcs-main-title">
             <h4>通过网站挂件快速收集问卷</h4>
@@ -20,7 +20,7 @@
                       <div class="dw-c-from-item">挂件位置：
                         <el-radio-group v-model="radio" size="small" @change="handleLRButton($event)">
                           <el-radio-button label="左边"></el-radio-button>
-                          <el-radio-button label="右边" ></el-radio-button>
+                          <el-radio-button label="右边"></el-radio-button>
                         </el-radio-group>
                       </div>
                       <div class="dw-c-from-item dw-c-from-item-color">
@@ -40,7 +40,8 @@
                             v-model="value"
                             vertical
                             height="200px"
-                            @input="handleSlider">
+                            @input="handleSlider"
+                          >
                           </el-slider>
                         </div>
                         <div style="padding-top: 15px;">
@@ -66,7 +67,7 @@
               </div>
             </el-col>
           </el-row>
-          <div v-html="survey.siteCompCodeRoot" > </div>
+          <div v-html="survey.siteCompCodeRoot"> </div>
         </div>
       </template>
     </dw-survey-dcs-wrapper-v6>
@@ -81,8 +82,7 @@ import DwSurveyDcsWrapperV6 from '../../../components/common/DwSurveyDcsWrapperV
 export default {
   name: 'DwSiteComp',
   components: {
-    DwSurveyDcsWrapperV6,
-    Clipboard
+    DwSurveyDcsWrapperV6
   },
   data () {
     return {

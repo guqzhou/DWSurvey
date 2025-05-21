@@ -3,14 +3,14 @@
     <!--    {{ survey.questions[index].anQuestion }}-->
     <!--    :class="hover || survey.curEditObj[itemIndex].itemClick ? 'focus-question':''" -->
     <div class="dw-question-root" @mouseover="mouseover" @mouseleave="mouseleave">
-      <div class="dw-question-body" >
+      <div class="dw-question-body">
         <!--        <div class="dw-question-body-left dw-text-align-center dw-padding-top-2"></div>-->
         <!--        {{ survey.questions[index].validateObj }}-->
         <div class="dw-question-body-center">
-          <div class="dw-question-body-center-body dw-color-333" >
+          <div class="dw-question-body-center-body dw-color-333">
             <div class="dw-qu-content">
               <div class="dw-qu-title-body dw-display-flex dw-width-100bf" style="align-items: baseline;flex-wrap: wrap;">
-                <template v-if="survey.questions[index].quType !== 'PAGETAG'" >
+                <template v-if="survey.questions[index].quType !== 'PAGETAG'">
                   <div class="dw-display-flex" style="align-items: baseline;">
                     <!--<div v-if="survey.questions[index].quType !== 'PARAGRAPH'" class="dw-qu-num" >
                       <span v-show="survey.questions[index].isRequired === 1" style="color: #f56c6c;">*</span>{{ quNum }}、
@@ -22,7 +22,7 @@
                       <div v-else class="dw-qu-title dw-qu-paragraph">
                         <dw-html-label-common ref="dwQuTitle" v-model="survey.questions[index].quTitleObj" :survey="survey" :is-required="false"></dw-html-label-common>
                       </div>
-                      <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showQuTypeName') && survey.surveyStyle.showQuTypeName" class="dw-qu-type-name" >
+                      <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showQuTypeName') && survey.surveyStyle.showQuTypeName" class="dw-qu-type-name">
                         <div class="dw-font-12 dw-color-grey-10">【{{ survey.questions[index].quTypeName }}】</div>
                       </div>
                       <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showQuScoreNum') && survey.surveyStyle.showQuScoreNum" style="margin-left: 2px;">
@@ -34,19 +34,19 @@
                 <template v-else>
                   <div class="dw-width-100bf">
                     <template v-if="survey.hasOwnProperty('pageAttr') && survey.pageAttr.hasOwnProperty('curPage') && !survey.readonly">
-                      <el-button type="primary" class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage+1, 'next')" >下一页（{{ survey.pageAttr.curPage }}/{{ survey.pageAttr.pageSize }}）</el-button>
-                      <el-button v-show="survey.pageAttr.curPage>1" type="primary" plain class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage-1, 'prev')" >上一页</el-button>
+                      <el-button type="primary" class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage+1, 'next')">下一页（{{ survey.pageAttr.curPage }}/{{ survey.pageAttr.pageSize }}）</el-button>
+                      <el-button v-show="survey.pageAttr.curPage>1" type="primary" plain class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage-1, 'prev')">上一页</el-button>
                     </template>
                   </div>
                 </template>
               </div>
-              <div v-show="survey.questions[index].quNoteObj.dwHtml !==null && survey.questions[index].quNoteObj.dwHtml !=='' " style="font-size: 12px;color: grey;margin-bottom: 5px;" >
-                <dw-html-label-common ref="dwQuNote" v-model="survey.questions[index].quNoteObj" :survey="survey" ></dw-html-label-common>
+              <div v-show="survey.questions[index].quNoteObj.dwHtml !==null && survey.questions[index].quNoteObj.dwHtml !=='' " style="font-size: 12px;color: grey;margin-bottom: 5px;">
+                <dw-html-label-common ref="dwQuNote" v-model="survey.questions[index].quNoteObj" :survey="survey"></dw-html-label-common>
               </div>
               <div class="dw-qu-content-body" style="padding-top: 5px;">
 
                 <div class="dw-qu-content-body-content">
-                  <slot name="editQuContent" ></slot>
+                  <slot name="editQuContent"></slot>
                 </div>
 
                 <div class="dw-question-body-bottom">
@@ -61,17 +61,17 @@
                   </div>
                   <div v-if="survey.hasOwnProperty('isShowScore') && survey.isShowScore && survey.questions[index].hasOwnProperty('anQuestion') && survey.questions[index].anQuestion.hasOwnProperty('quAnScore')" class="dw-qu-answer-score">
                     本题得：
-                    <template v-if="survey.questions[index].quAttr.scoreAttr.maxScore === survey.questions[index].anQuestion.quAnScore" >
+                    <template v-if="survey.questions[index].quAttr.scoreAttr.maxScore === survey.questions[index].anQuestion.quAnScore">
                       <span style="color: green;">
                         满分{{ survey.questions[index].anQuestion.quAnScore }}分 <i class="fa-solid fa-check"></i>
                       </span>
                     </template>
-                    <template v-else-if="survey.questions[index].quAttr.scoreAttr.maxScore>0 && survey.questions[index].anQuestion.quAnScore===0" >
+                    <template v-else-if="survey.questions[index].quAttr.scoreAttr.maxScore>0 && survey.questions[index].anQuestion.quAnScore===0">
                       <span style="color: red;">
                         {{ survey.questions[index].anQuestion.quAnScore }}分 <i class="fa-solid fa-xmark"></i>
                       </span>
                     </template>
-                    <template v-else >
+                    <template v-else>
                       <span style="color: red;">
                         {{ survey.questions[index].anQuestion.quAnScore }}分
                       </span>
@@ -93,24 +93,19 @@
 
 <script>
 
-import DwTextEditLabel from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-common/DwTextEditLabel'
-import DwTextEditLabelCommon from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-common/DwTextEditLabelCommon'
-import DwPopoverMoreOptions from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-question/dw-design-questions/dw-desing-qestion-common-comp/DwPopoverMoreOptions.vue'
 import {
   dwResetQuestionRefreshValue,
   dwSurveyQuAddOption
 } from '../../dw-utils/dw-survey-update-question'
 import {clickQuItem, upAllItemClick} from '../../dw-utils/dw-survey-update-item-click'
-import DwPopoverQuAttrs from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-question/dw-design-questions/dw-desing-qestion-common-comp/DwPopoverQuAttrs.vue'
 import DwHtmlLabelCommon from '../dw-answer-survey-common/DwHtmlLabelCommon.vue'
 import {showPageByIndex} from '../../dw-utils/dw-survey-answer-data'
-import {validateQuestionsBool, validateQuestionsBoolBySurvey} from '../../dw-utils/dw-survey-answer-validate'
-import {answerQuEventCommon} from "../dw-utils/dw-survey-answer-common";
+import {validateQuestionsBoolBySurvey} from '../../dw-utils/dw-survey-answer-validate'
 import {v4 as uuidv4} from 'uuid'
 
 export default {
   name: 'DwAnswerQuestionCommon',
-  components: {DwHtmlLabelCommon, DwPopoverQuAttrs, DwPopoverMoreOptions, DwTextEditLabelCommon, DwTextEditLabel},
+  components: {DwHtmlLabelCommon},
   model: {
     prop: 'survey',
     event: 'update-survey'

@@ -1,18 +1,18 @@
 <template>
   <!--  编辑器上下结构 @click="documentClick" -->
-  <div @click="documentClick" >
-    <div v-if="survey!=null" class="dw-design-container" >
+  <div @click="documentClick">
+    <div v-if="survey!=null" class="dw-design-container">
       <el-container>
         <el-header class="header" style="">
-          <dw-design-header v-model="survey" ></dw-design-header>
+          <dw-design-header v-model="survey"></dw-design-header>
         </el-header>
         <el-main style="padding: 0;">
           <div style="min-height: 600px;">
             <div>
-              <div id="tools_wrap" ref="toolsWrap" :style="`top:${headerQuToolbarStyle.top};z-index: ${headerQuToolbarStyle.index};`" >
-                <dw-design-toolbar-top v-model="survey" @start-drag="onStartToolbar" @end-drag="onEnd" ></dw-design-toolbar-top>
+              <div id="tools_wrap" ref="toolsWrap" :style="`top:${headerQuToolbarStyle.top};z-index: ${headerQuToolbarStyle.index};`">
+                <dw-design-toolbar-top v-model="survey" @start-drag="onStartToolbar" @end-drag="onEnd"></dw-design-toolbar-top>
               </div>
-              <div style="margin-top: 50px;margin-bottom: 0;" >
+              <div style="margin-top: 50px;margin-bottom: 0;">
                 <div class="dw-container-body">
                   <el-row :gutter="10" style="margin: 0;">
                     <el-col :span="4">
@@ -21,11 +21,11 @@
                       </div>
                     </el-col>
                     <el-col :span="16" :offset="4">
-                      <dw-design-container-body-center ref="designContainerBody" v-model="survey" @start-drag-container="onStartDragContainer" @end-drag="onEnd" ></dw-design-container-body-center>
+                      <dw-design-container-body-center ref="designContainerBody" v-model="survey" @start-drag-container="onStartDragContainer" @end-drag="onEnd"></dw-design-container-body-center>
                     </el-col>
                     <el-col :span="4">
                       <div :style="`top:${containerLRStyle.top};z-index: ${containerLRStyle.index};`" class="dw-container-body-center-right dw-container-body-lr dw-container-body-lr-flex">
-                        <dw-design-container-body-right v-model="survey" :lr-content-height="lrContentHeight" @start-drag-right="onStartRight" @end-drag="onEnd" ></dw-design-container-body-right>
+                        <dw-design-container-body-right v-model="survey" :lr-content-height="lrContentHeight" @start-drag-right="onStartRight" @end-drag="onEnd"></dw-design-container-body-right>
                       </div>
                     </el-col>
                   </el-row>
@@ -47,18 +47,11 @@
 
 <script>
 
-import draggable from 'vuedraggable'
-import DwDesignQuestion from '../../dw-design-survey-question/DwDesignQuestion'
-import DwTextEditLabel from '../../dw-design-survey-common/DwTextEditLabel'
-import DwDesignQuRadio from '../../dw-design-survey-question/dw-design-questions/dw-design-qu-radio/DwDesignQuRadio'
-import DwTextEditLabelCommon from '../../dw-design-survey-common/DwTextEditLabelCommon'
-import DwDesignContainerBodyCenter
-  from '../../dw-design-survey-common/dw-design-survey-body/DwDesignContainerBodyCenter'
+import DwDesignContainerBodyCenter from '../../dw-design-survey-common/dw-design-survey-body/DwDesignContainerBodyCenter'
 import DwDesignContainerBodyLeft from '../../dw-design-survey-common/dw-design-survey-body/dw-design-body-left/DwDesignContainerBodyLeft.vue'
 import DwDesignContainerBodyRight from '../../dw-design-survey-common/dw-design-survey-body/dw-design-body-right/DwDesignContainerBodyRight.vue'
 import DwFooter from '../../../../../layouts/DwFooter.vue'
 import {resetOtherClickItem} from '../../../../dw-utils/dw-survey-update-item-click'
-import DwDesignToolbar from '../dw-tb-layout/dw-design-toolbar/DwDesignToolbar.vue'
 import DwDesignToolbarTop from './dw-design-toolbar/DwDesignToolbarTop.vue'
 import DwDesignHeader from '../dw-tb-layout/comp/DwDesignHeader.vue'
 
@@ -67,16 +60,10 @@ export default {
   components: {
     DwDesignHeader,
     DwDesignToolbarTop,
-    DwDesignToolbar,
     DwFooter,
     DwDesignContainerBodyRight,
     DwDesignContainerBodyLeft,
-    DwDesignContainerBodyCenter,
-    DwTextEditLabelCommon,
-    DwDesignQuRadio,
-    DwTextEditLabel,
-    DwDesignQuestion,
-    draggable
+    DwDesignContainerBodyCenter
   },
   model: {
     prop: 'survey',

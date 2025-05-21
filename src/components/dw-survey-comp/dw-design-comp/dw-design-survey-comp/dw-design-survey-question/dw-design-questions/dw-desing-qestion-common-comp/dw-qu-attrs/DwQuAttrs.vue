@@ -10,7 +10,7 @@
     </div>
     <div style="padding: 5px;">
       <div style="min-height: 50px;">
-        <el-form ref="form" label-width="80px" size="mini" >
+        <el-form ref="form" label-width="80px" size="mini">
           <el-form-item label="是否必答">
             <el-radio-group v-model="survey.questions[index].quAttr.isRequired">
               <el-radio :label="true">是</el-radio>
@@ -102,13 +102,14 @@
               <div style="background: rgb(212 225 237);padding: 8px 0;">
                 <el-form-item label="选项属性" style="margin-bottom: 0;">
                   配置选项 <el-select v-model="tempForm.selectOptionIndex" placeholder="请选择选项">
-                  <el-option
-                    v-for="(item, optionIndex) in survey.questions[index].quMultiFillblanks"
-                    :key="`quMFbk${optionIndex}`"
-                    :label="item.optionTitleObj.dwText"
-                    :value="optionIndex">
-                  </el-option>
-                </el-select> 的属性规则如下
+                    <el-option
+                      v-for="(item, optionIndex) in survey.questions[index].quMultiFillblanks"
+                      :key="`quMFbk${optionIndex}`"
+                      :label="item.optionTitleObj.dwText"
+                      :value="optionIndex"
+                    >
+                    </el-option>
+                  </el-select> 的属性规则如下
                 </el-form-item>
               </div>
               <div style="padding-top: 8px;padding-right: 8px;">
@@ -118,11 +119,11 @@
           </template>
           <template v-else-if="survey.questions[index].quType === 'UPLOADFILE'">
             <el-form-item label="文件类型">
-              <el-select v-model="survey.questions[index].fileAccept" placeholder="请选择文件类型" style="width: 290px;" >
+              <el-select v-model="survey.questions[index].fileAccept" placeholder="请选择文件类型" style="width: 290px;">
                 <el-option :value="0" label="不限"></el-option>
                 <el-option :value="1" label="图片(.jpg,.jpeg,.png,.gif,.bmp)"></el-option>
                 <el-option :value="2" label="文档(.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx)"></el-option>
-                <el-option :value="100" label="自定义" ></el-option>
+                <el-option :value="100" label="自定义"></el-option>
               </el-select>
               <el-input v-show="survey.questions[index].fileAccept === 100" v-model="survey.questions[index].customFileAccept" style="width: 160px;"></el-input>
             </el-form-item>

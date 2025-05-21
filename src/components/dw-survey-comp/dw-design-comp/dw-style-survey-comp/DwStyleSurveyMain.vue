@@ -1,5 +1,5 @@
 <template>
-  <div v-if="survey!==null" class="dw-preview-container" >
+  <div v-if="survey!==null" class="dw-preview-container">
     <div class="dw-preview-header">
       <div class="dw-preview-header-left">
         <label><i class="dw-icon-button fa-solid fa-palette active" style=""></i>{{ survey.surveyTypeSimpleName }}样式配置</label>
@@ -85,11 +85,8 @@
 </template>
 
 <script>
-import DwAnswerSurveyMain from '../../dw-answer-comp/DwAnswerSurveyMain.vue'
 import {dwDevSurvey, dwSaveSurveyJson} from '../dw-design-survey-comp/api/dw-design-survey-api'
-import DwAnswerSurvey from '../../dw-answer-comp/DwAnswerSurvey.vue'
-import DwAnswerDefaultLayout
-  from '../../dw-answer-comp/dw-anaswer-survey-layouts/dw-answer-default-layout/DwAnswerDefaultLayout.vue'
+import DwAnswerDefaultLayout from '../../dw-answer-comp/dw-anaswer-survey-layouts/dw-answer-default-layout/DwAnswerDefaultLayout.vue'
 import {getDesignSurveyJsonBySurveyId} from '../../dw-utils/dw-survey-common'
 import {initAnswerBySurvey, showPageByIndex} from '../../dw-utils/dw-survey-answer-data'
 import {initAnswerSurveyProgress} from '../../dw-answer-comp/dw-utils/dw-survey-answer-progress'
@@ -107,7 +104,7 @@ import {dwFooterUtils} from '../../dw-utils/dw-common/dw-footer-util'
 export default {
   name: 'DwStyleSurveyMain',
   components: {
-    DwSurveyStyleDesignAside, DwAnswerDefaultLayout, DwAnswerSurvey, DwAnswerSurveyMain},
+    DwSurveyStyleDesignAside, DwAnswerDefaultLayout},
   data () {
     return {
       loading: true,
@@ -270,9 +267,6 @@ export default {
   /*color: #409EFF;*/
   color: var(--dw-primary-text-color-active);
   font-size: 18px;
-}
-.dw-preview-main{
-  /*padding-top: 38px;*/
 }
 .dw-preview-answer-survey-container .dw-preview-pc{
   /*height: calc(100vh);*/

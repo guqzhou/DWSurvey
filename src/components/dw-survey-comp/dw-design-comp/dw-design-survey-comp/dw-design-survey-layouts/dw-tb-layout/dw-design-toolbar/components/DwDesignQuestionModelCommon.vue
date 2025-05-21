@@ -2,86 +2,86 @@
   <div class="dw-answer-custom-theme">
     <slot></slot>
     <template v-if="item.dwsurveyfont !== null">
-      <slot name="quModelTagDwsurveyfont" ></slot>
+      <slot name="quModelTagDwsurveyfont"></slot>
       <div class="cloneQuRoot">
         <div>
-          <dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question>
+          <dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question>
         </div>
       </div>
     </template>
     <template v-else>
       <div v-if="item.quType === 'RADIO'">
         <div v-if="item.hv === 4">
-          <slot name="quModelTagXialati" ></slot>
+          <slot name="quModelTagXialati"></slot>
           <div class="cloneQuRoot">
             <div>
-              <dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question>
+              <dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question>
             </div>
           </div>
         </div>
         <div v-else>
-          <slot name="quModelTagDanxuan" ></slot>
+          <slot name="quModelTagDanxuan"></slot>
           <div class="cloneQuRoot">
             <div>
-              <dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question>
+              <dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question>
             </div>
           </div>
         </div>
       </div>
       <div v-else-if="item.quType === 'CHECKBOX'">
-        <slot name="quModelTagDuoxuan" ></slot>
+        <slot name="quModelTagDuoxuan"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'FILLBLANK'">
         <div v-if="item.answerInputRow > 1">
-          <slot name="quModelTagDuoxiangwenben" ></slot>
+          <slot name="quModelTagDuoxiangwenben"></slot>
           <div class="cloneQuRoot">
-            <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+            <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
           </div>
         </div>
         <div v-else>
-          <slot name="quModelTagTiankong" ></slot>
+          <slot name="quModelTagTiankong"></slot>
           <div class="cloneQuRoot">
-            <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+            <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
           </div>
         </div>
       </div>
       <div v-else-if="item.quType === 'SCORE'">
-        <slot name="quModelTagPingfen" ></slot>
+        <slot name="quModelTagPingfen"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'ORDERQU'">
-        <slot name="quModelTagPaixu" ></slot>
+        <slot name="quModelTagPaixu"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'MULTIFILLBLANK'">
-        <slot name="quModelTagDuoxiangtiankong" ></slot>
+        <slot name="quModelTagDuoxiangtiankong"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'UPLOADFILE'">
-        <slot name="quModelTagShangchuan" ></slot>
+        <slot name="quModelTagShangchuan"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'PAGETAG'">
-        <slot name="quModelTagFenye" ></slot>
+        <slot name="quModelTagFenye"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else-if="item.quType === 'PARAGRAPH'">
-        <slot name="quModelTagFenduan" ></slot>
+        <slot name="quModelTagFenduan"></slot>
         <div class="cloneQuRoot">
-          <div><dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question></div>
+          <div><dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question></div>
         </div>
       </div>
       <div v-else>
@@ -92,7 +92,7 @@
         </slot>
         <div class="cloneQuRoot">
           <div>
-            <dw-answer-question :index="index" :item="item" v-model="survey" ></dw-answer-question>
+            <dw-answer-question v-model="survey" :index="index" :item="item"></dw-answer-question>
           </div>
         </div>
       </div>
@@ -102,12 +102,11 @@
 
 <script>
 
-import DwDesignQuestion from '../../../../dw-design-survey-question/DwDesignQuestion.vue'
 import DwAnswerQuestion from '../../../../../../dw-answer-comp/dw-answer-survey-question/DwAnswerQuestion.vue'
 
 export default {
   name: 'DwDesignQuestionModelCommon',
-  components: {DwAnswerQuestion, DwDesignQuestion},
+  components: {DwAnswerQuestion},
   props: {
     item: {type: Object, default: () => {}}
   },

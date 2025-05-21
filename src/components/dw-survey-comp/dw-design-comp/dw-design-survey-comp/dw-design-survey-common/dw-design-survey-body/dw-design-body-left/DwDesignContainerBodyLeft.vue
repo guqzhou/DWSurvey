@@ -3,7 +3,7 @@
     <el-tabs type="border-card">
       <el-tab-pane v-if="survey.hasOwnProperty('designLayout') && survey.designLayout === 'LR'" label="题型">
         <div :style="`height:${lrContentHeight}px;`" style="overflow-y: scroll;" class="scrollable-hidden scrollable-y">
-          <dw-design-toolbar-left v-model="survey" ></dw-design-toolbar-left>
+          <dw-design-toolbar-left v-model="survey"></dw-design-toolbar-left>
         </div>
       </el-tab-pane>
       <el-tab-pane label="大纲">
@@ -45,7 +45,7 @@
       </el-tab-pane>
       <el-tab-pane label="题库">
         <div :style="`height:${lrContentHeight}px;`" class="scrollable-hidden scrollable-y">
-          <dw-design-qu-banks v-model="survey" @start-drag-right="onStartRight" @end-drag="onEnd" ></dw-design-qu-banks>
+          <dw-design-qu-banks v-model="survey" @start-drag-right="onStartRight" @end-drag="onEnd"></dw-design-qu-banks>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -57,16 +57,14 @@
 import draggable from 'vuedraggable'
 import {dwResetQuestionRefreshValue} from '../../../../../dw-utils/dw-survey-update-question'
 import DwDesignCatalogQuItem from './components/DwDesignCatalogQuItem.vue'
-import DwDesignSurveyAttrs from './components/DwDesignSurveyAttrs.vue'
 import DwDesignToolbarLeft from './components/DwDesignToolbarLeft.vue'
-import DwDesignQuBanks from "../dw-design-body-right/components/DwDesignQuBanks.vue";
+import DwDesignQuBanks from '../dw-design-body-right/components/DwDesignQuBanks.vue'
 
 export default {
   name: 'DwDesignContainerBodyLeft',
   components: {
     DwDesignQuBanks,
     DwDesignToolbarLeft,
-    DwDesignSurveyAttrs,
     DwDesignCatalogQuItem,
     draggable
   },

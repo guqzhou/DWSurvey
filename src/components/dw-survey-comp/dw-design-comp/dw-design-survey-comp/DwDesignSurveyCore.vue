@@ -1,5 +1,5 @@
 <template>
-  <div v-if="survey!=null" >
+  <div v-if="survey!=null">
     <div v-if="survey.hasOwnProperty('designLayout') && survey.designLayout === 'TB'">
       <dw-design-top-bottom-layout v-model="survey"></dw-design-top-bottom-layout>
     </div>
@@ -11,12 +11,7 @@
 
 <script>
 
-import draggable from 'vuedraggable'
 import {questionComps} from './api/dw-design-survey-api'
-import DwDesignQuestion from './dw-design-survey-question/DwDesignQuestion'
-import DwTextEditLabel from './dw-design-survey-common/DwTextEditLabel'
-import DwDesignQuRadio from './dw-design-survey-question/dw-design-questions/dw-design-qu-radio/DwDesignQuRadio'
-import DwTextEditLabelCommon from './dw-design-survey-common/DwTextEditLabelCommon'
 import DwDesignTopBottomLayout from './dw-design-survey-layouts/dw-tb-layout/DwDesignTopBottomLayout'
 import DwDesignLeftRightLayout from './dw-design-survey-layouts/dw-lr-layout/DwDesignLeftRightLayout'
 
@@ -24,12 +19,7 @@ export default {
   name: 'DwDesignSurveyCore',
   components: {
     DwDesignLeftRightLayout,
-    DwDesignTopBottomLayout,
-    DwTextEditLabelCommon,
-    DwDesignQuRadio,
-    DwTextEditLabel,
-    DwDesignQuestion,
-    draggable
+    DwDesignTopBottomLayout
   },
   model: {
     prop: 'survey',

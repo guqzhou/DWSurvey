@@ -5,20 +5,19 @@
 </template>
 
 <script>
-import DwAnswerSurveyBody from './dw-answer-survey-body/DwAnswerSurveyBody.vue'
 import DwAnswerDefaultLayout from './dw-anaswer-survey-layouts/dw-answer-default-layout/DwAnswerDefaultLayout.vue'
 import {Loading} from 'element-ui'
 import {dwSurveyAnswerById} from './api/dw-survey-answer'
 import {initAnswerBySurvey, parseAnswerData, showPageByIndex} from '../dw-utils/dw-survey-answer-data'
 import {getSurveyAnswerJsonBySurveyId} from './dw-utils/dw-survey-answer-common'
-import {getEsId, surveyAnswerLocalStorage, surveyInitLocalStorage} from './dw-utils/dw-survey-answer-utils'
+import {getEsId, surveyAnswerLocalStorage} from './dw-utils/dw-survey-answer-utils'
 import {getSurveyAnswerData} from '../dw-utils/dw-survey-answer'
 import {initAnswerSurveyProgress} from './dw-utils/dw-survey-answer-progress'
 import {dwSurveyAnswerLogicLoad} from './dw-utils/dw-survey-answer-logic'
 
 export default {
   name: 'DwAnswerSurveyMain',
-  components: {DwAnswerDefaultLayout, DwAnswerSurveyBody},
+  components: {DwAnswerDefaultLayout},
   props: {
     extProps: {type: Object, default: () => {}},
     answerProps: {type: Object, default: () => {}}
@@ -254,10 +253,6 @@ export default {
 }
 </script>
 <style>
-.dw-loading .el-loading-spinner *{
-  /*font-size: 20px!important;
-  color: #023e79;*/
-}
 .dw-answer-custom-theme .el-loading-spinner *{
   font-size: 20px!important;
   color: #127ee5 !important;

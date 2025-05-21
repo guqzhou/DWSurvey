@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dw-design-question-model-common :item="item" >
+    <dw-design-question-model-common :item="item">
       <template v-slot:quModelTagDwsurveyfont>
         <div class="toolbar-item-content">
           <div :class="item.dwsurveyfont" class="dwToolbar_icon dwsurveyfont "></div>
@@ -68,13 +68,11 @@
 
 <script>
 
-import DwDesignQuestion from '../../../../dw-design-survey-question/DwDesignQuestion.vue'
-import DwAnswerQuestion from '../../../../../../dw-answer-comp/dw-answer-survey-question/DwAnswerQuestion.vue'
 import DwDesignQuestionModelCommon from './DwDesignQuestionModelCommon.vue'
 
 export default {
   name: 'DwDesignToolbarQuestion',
-  components: {DwDesignQuestionModelCommon, DwAnswerQuestion, DwDesignQuestion},
+  components: {DwDesignQuestionModelCommon},
   props: {
     item: {type: Object, default: () => {}}
   },

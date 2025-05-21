@@ -1,7 +1,7 @@
 <template>
   <!--    <img src="./assets/logo.png">-->
   <!--    <router-view/>-->
-  <div id="dw-layout" >
+  <div id="dw-layout">
     <el-container style="padding: 0;">
       <el-header style="padding: 0;position: fixed;z-index: 20;width: 100%;box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 0 6px rgba(0, 0, 0, .04);" >
         <dw-lr-header></dw-lr-header>
@@ -12,7 +12,7 @@
         </div>
         <el-container :style="`padding-left: ${containerPaddingLeft}px;`" style="padding-top: 60px;">
           <el-main style="padding: 0;">
-            <el-main style="padding: 20px;" >
+            <el-main style="padding: 20px;">
               <router-view></router-view>
             </el-main>
             <el-footer style="height: auto;"><dw-footer></dw-footer></el-footer>
@@ -25,8 +25,9 @@
       class="dw-menu-collapse"
       @click="collapseClick"
       @mouseenter="mouseEnterIsCollapse"
-      @mouseleave="mouseLeaveIsCollapse">
-      <span style="width:24px;text-align: center;" > <i :class="isCollapse ? 'el-icon-s-unfold' : 'el-icon-s-fold'"></i> </span>
+      @mouseleave="mouseLeaveIsCollapse"
+    >
+      <span style="width:24px;text-align: center;"> <i :class="isCollapse ? 'el-icon-s-unfold' : 'el-icon-s-fold'"></i> </span>
     </div>
   </div>
 </template>
@@ -89,9 +90,6 @@ body{
   background-color: #F1F1F1;
   /*#ffb25c*/
   background-image: none;
-}
-.dw-admin-container{
-  /*height: calc(100vh - 60px);*/
 }
 .dw-menu-collapse{
   /*background: #213242;*/

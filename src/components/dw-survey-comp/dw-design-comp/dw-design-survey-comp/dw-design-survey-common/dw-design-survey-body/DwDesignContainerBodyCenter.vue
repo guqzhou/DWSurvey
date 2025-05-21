@@ -5,10 +5,10 @@
         本卷最大总分：<strong style="">{{ survey.surveyAttrs.scoreAttr.maxScore }}</strong> 分
       </div>
       <div style="text-align: center;padding: 20px;">
-        <dw-text-edit-label-common v-model="survey.surveyNameObj" :survey="survey" ></dw-text-edit-label-common>
+        <dw-text-edit-label-common v-model="survey.surveyNameObj" :survey="survey"></dw-text-edit-label-common>
       </div>
       <div style="padding: 0 40px;">
-        <dw-text-edit-label-common v-model="survey.surveyDetail.surveyNodeObj" :survey="survey" ></dw-text-edit-label-common>
+        <dw-text-edit-label-common v-model="survey.surveyDetail.surveyNodeObj" :survey="survey"></dw-text-edit-label-common>
       </div>
       <div style="margin-top: 10px;">
         <div>
@@ -28,10 +28,11 @@
             class="dwDraggable"
             @add="onAdd"
             @start="onStart"
-            @end="onEnd">
+            @end="onEnd"
+          >
             <transition-group>
-              <div v-for="(item, index) in survey.questions" :key="item.hasOwnProperty('dwId') ? `quDwId_${item.dwId}`: `Qu_${index}`" >
-                <dw-design-question ref="designQuestion" :index="index" :item="item" v-model="survey" ></dw-design-question>
+              <div v-for="(item, index) in survey.questions" :key="item.hasOwnProperty('dwId') ? `quDwId_${item.dwId}`: `Qu_${index}`">
+                <dw-design-question ref="designQuestion" v-model="survey" :index="index" :item="item"></dw-design-question>
               </div>
             </transition-group>
           </draggable>
@@ -48,32 +49,19 @@
 </template>
 
 <script>
-import DwDesignToolbar from '../../dw-design-survey-layouts/dw-tb-layout/dw-design-toolbar/DwDesignToolbar.vue'
-import DwDesignHeader from '../../dw-design-survey-layouts/dw-tb-layout/comp/DwDesignHeader'
 import DwTextEditLabelCommon from '../DwTextEditLabelCommon'
-import DwDesignQuRadio from '../../dw-design-survey-question/dw-design-questions/dw-design-qu-radio/DwDesignQuRadio'
-import DwTextEditLabel from '../DwTextEditLabel'
 import DwDesignQuestion from '../../dw-design-survey-question/DwDesignQuestion'
 import draggable from 'vuedraggable'
-import DwFooter from '../../../../../layouts/DwFooter'
-import DwDesignQuestionCommon from '../../dw-design-survey-question/DwDesignQuestionCommon.vue'
 import {dwResetQuestionRefreshValue} from '../../../../dw-utils/dw-survey-update-question'
 import {resetQuestion} from '../../../../dw-utils/dw-survey-parse'
-import DwAddNewQuDialog
-  from '../../dw-design-survey-layouts/dw-tb-layout/dw-design-toolbar/components/DwAddNewQuDialog.vue'
+import DwAddNewQuDialog from '../../dw-design-survey-layouts/dw-tb-layout/dw-design-toolbar/components/DwAddNewQuDialog.vue'
 import {caleDesignSurveySumScore} from '../../../../dw-utils/dw-common/dw-survey-design-score'
 
 export default {
   name: 'DwDesignContainerBodyCenter',
   components: {
     DwAddNewQuDialog,
-    DwDesignQuestionCommon,
-    DwFooter,
-    DwDesignToolbar,
-    DwDesignHeader,
     DwTextEditLabelCommon,
-    DwDesignQuRadio,
-    DwTextEditLabel,
     DwDesignQuestion,
     draggable
   },

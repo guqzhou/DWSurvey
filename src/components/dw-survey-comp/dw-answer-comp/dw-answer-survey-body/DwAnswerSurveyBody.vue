@@ -19,14 +19,14 @@
                     </template>
                   </div>
                 </div>
-                <div v-if="survey.surveyStyle.logoImg.enabled && survey.surveyStyle.logoImg.hasOwnProperty('httpSrc') && survey.surveyStyle.logoImg.httpSrc!==null" >
-                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoLeft'" class="dw-display-flex-left dw-answer-logo-bg-color" >
+                <div v-if="survey.surveyStyle.logoImg.enabled && survey.surveyStyle.logoImg.hasOwnProperty('httpSrc') && survey.surveyStyle.logoImg.httpSrc!==null">
+                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoLeft'" class="dw-display-flex-left dw-answer-logo-bg-color">
                     <div style="padding: 10px;"><el-image :src="survey.surveyStyle.logoImg.httpSrc" style="height: 40px;display: block;" fit="cover"></el-image></div>
                   </div>
-                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoCenter'" class="dw-display-flex-center dw-answer-logo-bg-color" >
+                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoCenter'" class="dw-display-flex-center dw-answer-logo-bg-color">
                     <div style="padding: 10px;"><el-image :src="survey.surveyStyle.logoImg.httpSrc" style="height: 40px;display: block;" fit="cover"></el-image></div>
                   </div>
-                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoRight'" class="dw-display-flex-right dw-answer-logo-bg-color" >
+                  <div v-if="survey.surveyStyle.logoImg.position==='topLogoRight'" class="dw-display-flex-right dw-answer-logo-bg-color">
                     <div style="padding: 10px;"><el-image :src="survey.surveyStyle.logoImg.httpSrc" style="height: 40px;display: block;" fit="cover"></el-image></div>
                   </div>
                 </div>
@@ -35,10 +35,10 @@
                 </div>
                 <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showPageHeader') && survey.surveyStyle.showPageHeader" style="padding: 20px 20px 0 20px;">
                   <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showSurveyTitle') && survey.surveyStyle.showSurveyTitle" style="text-align: center;font-weight: bold;padding: 10px 0;">
-                    <dw-html-label-common v-model="survey.surveyNameObj" :survey="survey" ></dw-html-label-common>
+                    <dw-html-label-common v-model="survey.surveyNameObj" :survey="survey"></dw-html-label-common>
                   </div>
                   <div v-show="survey.hasOwnProperty('surveyStyle') && survey.surveyStyle.hasOwnProperty('showSurveyNote') && survey.surveyStyle.showSurveyNote" style="font-size: 13px;color: #7b7b7b;line-height: 20px;padding-top: 15px;">
-                    <dw-html-label-common v-if="survey.surveyDetail !== undefined" v-model="survey.surveyDetail.surveyNodeObj" :survey="survey" ></dw-html-label-common>
+                    <dw-html-label-common v-if="survey.surveyDetail !== undefined" v-model="survey.surveyDetail.surveyNodeObj" :survey="survey"></dw-html-label-common>
                   </div>
                 </div>
                 <div class="dw-survey-answer-body" style="padding-top: 20px;">
@@ -46,7 +46,7 @@
                     <div>
                       <transition-group>
                         <div v-for="(item, index) in survey.questions" :key="`surveyQu${index}`" ref="designQuestionRoot">
-                          <dw-answer-question ref="designQuestion" v-model="survey" :index="index" :item="item" ></dw-answer-question>
+                          <dw-answer-question ref="designQuestion" v-model="survey" :index="index" :item="item"></dw-answer-question>
                         </div>
                       </transition-group>
                     </div>
@@ -56,25 +56,25 @@
                       <div v-if="survey.hasOwnProperty('answerCheckResult') && survey.answerCheckResult!==null && survey.answerCheckResult.showCaptcha">
                         <!--                        {{ survey.answerCheckResult }}-->
                         <div class="dw-display-flex" style="margin-bottom: 10px;">
-                          <div style="width: 160px;"><el-input v-model="anRandomCode" placeholder="请输入右侧验证码" ></el-input></div>
-                          <div style="margin-left: 5px;"><el-image src="/api/dwsurvey/anon/jcap/jcaptcha.do" ></el-image></div>
+                          <div style="width: 160px;"><el-input v-model="anRandomCode" placeholder="请输入右侧验证码"></el-input></div>
+                          <div style="margin-left: 5px;"><el-image src="/api/dwsurvey/anon/jcap/jcaptcha.do"></el-image></div>
                         </div>
                       </div>
                     </div>
-                    <el-button v-loading.fullscreen.lock="fullscreenLoading" v-if="!survey.answerMsg.noSurveyJson" type="primary" class="dw-answer-button-style1" @click="submitAnswer" >提交答卷</el-button>
-                    <el-button v-show="survey.pageAttr.curPage>1" type="primary" plain class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage-1, 'prev')" >上一页</el-button>
+                    <el-button v-loading.fullscreen.lock="fullscreenLoading" v-if="!survey.answerMsg.noSurveyJson" type="primary" class="dw-answer-button-style1" @click="submitAnswer">提交答卷</el-button>
+                    <el-button v-show="survey.pageAttr.curPage>1" type="primary" plain class="dw-answer-button-style1" @click="nextPage(survey.pageAttr.curPage-1, 'prev')">上一页</el-button>
                   </div>
                 </div>
               </div>
-              <div v-show="survey.dwDebug" class="dw-debug" >{{ answer }}</div>
+              <div v-show="survey.dwDebug" class="dw-debug">{{ answer }}</div>
             </div>
           </div>
         </div>
         <div v-else>
           <div style="padding: 50px 20px;text-align: center;background: white;">
             <div style="padding-bottom: 20px;">
-              <div v-if="!survey.answerMsg.noSurveyJson" style="text-align: center;font-weight: bold;" >
-                <dw-html-label-common v-model="survey.surveyNameObj" :survey="survey" ></dw-html-label-common>
+              <div v-if="!survey.answerMsg.noSurveyJson" style="text-align: center;font-weight: bold;">
+                <dw-html-label-common v-model="survey.surveyNameObj" :survey="survey"></dw-html-label-common>
               </div>
             </div>
             <div v-if="survey.answerMsg.hasOwnProperty('showAnswerPwd') && survey.answerMsg.showAnswerPwd" style="text-align: left;">
@@ -113,29 +113,20 @@
 
 <script>
 
-import DwTextEditLabelCommon
-  from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-common/DwTextEditLabelCommon.vue'
-import DwDesignQuestion from '../../dw-design-comp/dw-design-survey-comp/dw-design-survey-question/DwDesignQuestion.vue'
-import DwFooter from '../../../layouts/DwFooter.vue'
 import DwAnswerQuestion from '../dw-answer-survey-question/DwAnswerQuestion.vue'
 import DwHtmlLabelCommon from '../dw-answer-survey-common/DwHtmlLabelCommon.vue'
 import {getSurveyAnswerData} from '../../dw-utils/dw-survey-answer'
 import {validateQuestionsBool, validateQuestionsBoolBySurvey} from '../../dw-utils/dw-survey-answer-validate'
 import {dwSaveSurveyAnswerJson, dwSurveyAnswerCheckPwd} from '../api/dw-survey-answer'
-import DwAnswerMessageBody from '../dw-answer-message-body/DwAnswerMessageBody'
-import {getEsId, surveyAnswerLocalStorage, surveyInitLocalStorage} from '../dw-utils/dw-survey-answer-utils'
+import {getEsId, surveyAnswerLocalStorage} from '../dw-utils/dw-survey-answer-utils'
 import {dwUpSurveyStyle} from '../dw-utils/dw-survey-answer-style'
 import {showPageByIndex} from '../../dw-utils/dw-survey-answer-data'
 
 export default {
   name: 'DwAnswerSurveyBody',
   components: {
-    DwAnswerMessageBody,
     DwHtmlLabelCommon,
-    DwAnswerQuestion,
-    DwFooter,
-    DwDesignQuestion,
-    DwTextEditLabelCommon
+    DwAnswerQuestion
   },
   model: {
     prop: 'survey',
