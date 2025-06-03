@@ -181,12 +181,7 @@ export default {
       if (quType === 'FILLBLANK') {
         try {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
-            const answer = this.survey.questions[this.index].answer
-            if (/^-?\d+(\.\d+)?$/.test(answer)) {
-              this.inputAnswer = this.survey.questions[this.index].answer
-            } else {
-              this.inputAnswer = JSON.parse(this.survey.questions[this.index].answer)
-            }
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].answer)
           }
         } catch (e) {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
@@ -196,7 +191,8 @@ export default {
       } else if (quType === 'MULTIFILLBLANK') {
         try {
           if (this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].hasOwnProperty('inputText') && this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].hasOwnProperty('inputText') && this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText!==undefined) {
@@ -206,7 +202,8 @@ export default {
       } else if (quType === 'RADIO') {
         try {
           if (this.survey.questions[this.index].quRadios[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quRadios[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quRadios[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quRadios[this.optionIndex].otherText!==undefined) {
@@ -216,7 +213,8 @@ export default {
       } else if (quType === 'CHECKBOX') {
         try {
           if (this.survey.questions[this.index].quCheckboxs[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quCheckboxs[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText!==undefined) {
@@ -226,7 +224,8 @@ export default {
       } else if (quType === 'ORDERQU') {
         try {
           if (this.survey.questions[this.index].quOrderbys[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quOrderbys[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText!==undefined) {
@@ -256,6 +255,15 @@ export default {
         this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText = this.inputAnswer
       }
       answerQuEventCommonExt(this.survey, this.index, true)
+    },
+    parseInputAnswer (answer) {
+      let inputAnswer = null
+      if (/^-?\d+(\.\d+)?$/.test(answer)) {
+        inputAnswer = answer
+      } else {
+        inputAnswer = JSON.parse(answer)
+      }
+      return inputAnswer
     }
   }
 }
