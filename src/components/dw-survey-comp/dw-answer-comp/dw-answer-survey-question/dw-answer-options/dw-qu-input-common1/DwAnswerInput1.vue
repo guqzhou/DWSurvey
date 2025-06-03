@@ -2,46 +2,46 @@
   <div style="padding: 0;margin-bottom: 5px;" class="dw-qu-item">
     <!--    <div>{{ survey.questions[index].quAttr }}</div>-->
     <template v-if="inputAttr.commonAttr.checkType==='TIME'">
-      <template v-if="inputAttr.dateTimeAttr.dateFormat===7" >
+      <template v-if="inputAttr.dateTimeAttr.dateFormat===7">
         <!-- dateFormat 为7 =HH:ss，使用下拉时间选择框，且可以设置步长              -->
         <div>
-          <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')" >
+          <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')">
             <!-- 使用范围选择器           -->
             <div>
               <template v-if="inputAttr.dateTimeAttr.timeRange.step!=null && inputAttr.dateTimeAttr.timeRange.range!==null">
                 <!-- STEP、range 都不为空              -->
-                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
-                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
               <template v-if="inputAttr.dateTimeAttr.timeRange.step===null && inputAttr.dateTimeAttr.timeRange.range!==null">
                 <!-- step为空，range不为空，但注意STEP點认值 = 00:30              -->
-                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
-                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
               <template v-else-if="inputAttr.dateTimeAttr.timeRange.step!==null && inputAttr.dateTimeAttr.timeRange.range===null">
                 <!-- step不为空，range为空             -->
-                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
-                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.startTime" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="起始时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer.endTime" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, minTime: inputAnswer.startTime, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="结束时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
             </div>
           </template>
-          <template v-else >
+          <template v-else>
             <!-- 不使用范围选择器           -->
             <div>
               <template v-if="inputAttr.dateTimeAttr.timeRange.step!=null && inputAttr.dateTimeAttr.timeRange.range!==null">
                 <!-- STEP、range 都不为空              -->
-                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], step: inputAttr.dateTimeAttr.timeRange.step, end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
               <template v-if="inputAttr.dateTimeAttr.timeRange.step===null && inputAttr.dateTimeAttr.timeRange.range!==null">
                 <!-- step为空，range不为空，但注意STEP點认值 = 00:30              -->
-                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{start:inputAttr.dateTimeAttr.timeRange.range[0], end:inputAttr.dateTimeAttr.timeRange.range[1], format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
               <template v-else-if="inputAttr.dateTimeAttr.timeRange.step!==null && inputAttr.dateTimeAttr.timeRange.range===null">
                 <!-- step不为空，range为空             -->
-                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{step: inputAttr.dateTimeAttr.timeRange.step, format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
               <template v-else>
-                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-time-select></div>
+                <div><el-time-select v-model="inputAnswer" :editable="false" :picker-options="{format: inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'}" :disabled="survey.readonly" placeholder="请选择时间" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-time-select></div>
               </template>
             </div>
           </template>
@@ -49,7 +49,7 @@
       </template>
       <template v-else>
         <!--  dateFormat 为5 = 'HH:mm:ss'，6 = 'HH:mm'     -->
-        <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')" >
+        <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')">
           <el-time-picker
             v-model="inputAnswer"
             :format="inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'"
@@ -63,14 +63,15 @@
             placeholder="选择时间范围"
             class="dw-answer-custom-theme"
             @blur="onBlur"
-            @input="onBlur"/>
+            @input="onBlur"
+          />
         </template>
         <template v-else>
-          <template v-if="inputAttr.dateTimeAttr.timeRange.range!==null" >
-            <el-time-picker v-model="inputAnswer" :editable="false" :picker-options="{selectableRange: inputAttr.dateTimeAttr.timeRange.range!==null ? `${inputAttr.dateTimeAttr.timeRange.range[0]} - ${inputAttr.dateTimeAttr.timeRange.range[1]}`: null}" :format="inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" popper-class="dw-answer-custom-theme" @blur="onBlur" @input="onBlur"/>
+          <template v-if="inputAttr.dateTimeAttr.timeRange.range!==null">
+            <el-time-picker v-model="inputAnswer" :editable="false" :picker-options="{selectableRange: inputAttr.dateTimeAttr.timeRange.range!==null ? `${inputAttr.dateTimeAttr.timeRange.range[0]} - ${inputAttr.dateTimeAttr.timeRange.range[1]}`: null}" :format="inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" popper-class="dw-answer-custom-theme" @blur="onBlur" @input="onBlur" />
           </template>
           <template v-else>
-            <el-time-picker v-model="inputAnswer" :editable="false" :format="inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" popper-class="dw-answer-custom-theme" @blur="onBlur" @input="onBlur"/>
+            <el-time-picker v-model="inputAnswer" :editable="false" :format="inputAttr.dateTimeAttr.dateFormat===5 ? 'HH:mm:ss': 'HH:mm'" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" popper-class="dw-answer-custom-theme" @blur="onBlur" @input="onBlur" />
           </template>
         </template>
       </template>
@@ -78,44 +79,44 @@
     <template v-else-if="inputAttr.commonAttr.checkType==='DATE'">
       <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')">
         <template v-if="inputAttr.dateTimeAttr.dateFormat===3">
-          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="daterange" start-placeholder="开始日期" end-placeholder="结束日期" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="daterange" start-placeholder="开始日期" end-placeholder="结束日期" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
         <template v-else-if="inputAttr.dateTimeAttr.dateFormat===2">
-          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="monthrange" start-placeholder="开始月份" end-placeholder="结束月份" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="monthrange" start-placeholder="开始月份" end-placeholder="结束月份" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
         <template v-else-if="inputAttr.dateTimeAttr.dateFormat===1">
-          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="date" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :disabled="survey.readonly" :editable="false" type="date" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
       </template>
       <template v-else>
         <template v-if="inputAttr.dateTimeAttr.dateFormat===3">
-          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'dates':'date'" :disabled="survey.readonly" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'dates':'date'" :disabled="survey.readonly" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
         <template v-else-if="inputAttr.dateTimeAttr.dateFormat===2">
-          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'months':'month'" :disabled="survey.readonly" placeholder="选择月" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'months':'month'" :disabled="survey.readonly" placeholder="选择月" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
         <template v-else-if="inputAttr.dateTimeAttr.dateFormat===1">
-          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'years':'year'" :disabled="survey.readonly" placeholder="选择年" popper-popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+          <el-date-picker v-model="inputAnswer" :editable="false" :type="inputAttr.dateTimeAttr.attrs.includes('more') ? 'years':'year'" :disabled="survey.readonly" placeholder="选择年" popper-popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
         </template>
       </template>
     </template>
     <template v-else-if="inputAttr.commonAttr.checkType==='DATETIME'">
       <!--    DATE DATETIME-->
       <template v-if="inputAttr.dateTimeAttr.attrs.includes('range')">
-        <el-date-picker v-model="inputAnswer" :editable="false" :disabled="survey.readonly" type="datetimerange" start-placeholder="开始日期" end-placeholder="结束日期" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+        <el-date-picker v-model="inputAnswer" :editable="false" :disabled="survey.readonly" type="datetimerange" start-placeholder="开始日期" end-placeholder="结束日期" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
       </template>
       <template v-else>
-        <el-date-picker v-model="inputAnswer" :editable="false" :disabled="survey.readonly" type="datetime" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur" ></el-date-picker>
+        <el-date-picker v-model="inputAnswer" :editable="false" :disabled="survey.readonly" type="datetime" placeholder="选择日期" popper-class="dw-answer-custom-theme" @blur="onBlur"></el-date-picker>
       </template>
     </template>
     <template v-else-if="inputAttr.commonAttr.checkType==='NUM'">
       <!--    NUM-->
-      <el-input v-model="inputAnswer" :disabled="survey.readonly" :controls="false" :placeholder="inputAttr.commonAttr.placeholder" controls-position="none" @blur="onBlur" @input="onBlur" ></el-input>
+      <el-input v-model="inputAnswer" :disabled="survey.readonly" :controls="false" :placeholder="inputAttr.commonAttr.placeholder" controls-position="none" @blur="onBlur" @input="onBlur"></el-input>
       <!--      <div v-show="inputAttr.numAttr.min>0 || inputAttr.numAttr.max>0" class="dw-answer-input-note">最小值： {{ inputAttr.numAttr.min }}，最大值： {{ inputAttr.numAttr.max }}</div>-->
     </template>
     <template v-else-if="inputAttr.commonAttr.checkType==='DIGITS'">
       <!--    DIGITS  -->
-      <el-input v-model="inputAnswer" :disabled="survey.readonly" :controls="false" :placeholder="inputAttr.commonAttr.placeholder" controls-position="none" @blur="onBlur" @input="onBlur" ></el-input>
+      <el-input v-model="inputAnswer" :disabled="survey.readonly" :controls="false" :placeholder="inputAttr.commonAttr.placeholder" controls-position="none" @blur="onBlur" @input="onBlur"></el-input>
       <!--      <div v-show="inputAttr.numAttr.min>0 || inputAttr.numAttr.max>0" class="dw-answer-input-note">最小值： {{ inputAttr.numAttr.min }}，最大值： {{ inputAttr.numAttr.max }}</div>-->
     </template>
     <template v-else>
@@ -123,7 +124,7 @@
         <el-input v-model="inputAnswer" :minlength="inputAttr.commonAttr.minlength" :maxlength="inputAttr.commonAttr.maxlength" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :autosize="{ minRows: inputAttr.commonAttr.inputRow }" type="textarea" @blur="onBlur" @input="onBlur"></el-input>
       </template>
       <template v-else>
-        <el-input v-model="inputAnswer" :minlength="inputAttr.commonAttr.minlength" :maxlength="inputAttr.commonAttr.maxlength" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" show-word-limit @blur="onBlur" @input="onBlur"/>
+        <el-input v-model="inputAnswer" :minlength="inputAttr.commonAttr.minlength" :maxlength="inputAttr.commonAttr.maxlength" :class="isAnswer ? 'dw-input-active':''" :placeholder="inputAttr.commonAttr.placeholder" :disabled="survey.readonly" show-word-limit @blur="onBlur" @input="onBlur" />
       </template>
     </template>
   </div>
@@ -180,7 +181,7 @@ export default {
       if (quType === 'FILLBLANK') {
         try {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].answer)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].answer)
           }
         } catch (e) {
           if (this.survey.questions[this.index].hasOwnProperty('answer') && this.survey.questions[this.index].answer!==undefined) {
@@ -190,7 +191,8 @@ export default {
       } else if (quType === 'MULTIFILLBLANK') {
         try {
           if (this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].hasOwnProperty('inputText') && this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].hasOwnProperty('inputText') && this.survey.questions[this.index].quMultiFillblanks[this.optionIndex].inputText!==undefined) {
@@ -200,7 +202,8 @@ export default {
       } else if (quType === 'RADIO') {
         try {
           if (this.survey.questions[this.index].quRadios[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quRadios[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quRadios[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quRadios[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quRadios[this.optionIndex].otherText!==undefined) {
@@ -210,7 +213,8 @@ export default {
       } else if (quType === 'CHECKBOX') {
         try {
           if (this.survey.questions[this.index].quCheckboxs[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quCheckboxs[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText!==undefined) {
@@ -220,7 +224,8 @@ export default {
       } else if (quType === 'ORDERQU') {
         try {
           if (this.survey.questions[this.index].quOrderbys[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText!==undefined) {
-            this.inputAnswer = JSON.parse(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
+            // this.inputAnswer = JSON.parse(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
+            this.inputAnswer = this.parseInputAnswer(this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText)
           }
         } catch (e) {
           if (this.survey.questions[this.index].quOrderbys[this.optionIndex].hasOwnProperty('otherText') && this.survey.questions[this.index].quOrderbys[this.optionIndex].otherText!==undefined) {
@@ -250,6 +255,15 @@ export default {
         this.survey.questions[this.index].quCheckboxs[this.optionIndex].otherText = this.inputAnswer
       }
       answerQuEventCommonExt(this.survey, this.index, true)
+    },
+    parseInputAnswer (answer) {
+      let inputAnswer = null
+      if (/^-?\d+(\.\d+)?$/.test(answer)) {
+        inputAnswer = answer
+      } else {
+        inputAnswer = JSON.parse(answer)
+      }
+      return inputAnswer
     }
   }
 }
