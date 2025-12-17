@@ -23,21 +23,23 @@
         <div class="dw-table">
           <div class="dw-table-title">
             <el-row :span="24" type="flex" justify="space-between" align="middle">
-              <el-col :span="4">
-                <h3>我的问卷</h3>
-              </el-col>
+              <el-col :span="4"><h3>我的问卷</h3></el-col>
               <el-col :span="20" style="text-align: right;">
                 <el-button type="primary" size="medium" @click="createSurveyBtn">新建问卷</el-button>
               </el-col>
             </el-row>
           </div>
-          <el-table :data="tableData" stripe style="width: 100%">
+          <el-table
+            :data="tableData"
+            stripe
+            style="width: 100%"
+          >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column label="问卷" prop="surveyName">
             </el-table-column>
             <el-table-column label="答卷数" width="130">
               <template slot-scope="scope">
-                <span>{{ scope.row.answerNum != null ? scope.row.answerNum : 0 }}&nbsp;份</span>
+                <span>{{ scope.row.answerNum!=null ? scope.row.answerNum:0 }}&nbsp;份</span>
               </template>
             </el-table-column>
             <el-table-column label="状态" width="80">
@@ -57,39 +59,39 @@
               <template slot-scope="scope">
                 <el-button-group>
                   <el-tooltip effect="dark" content="问卷属性" placement="top">
-                    <el-button size="mini" icon="el-icon-setting"
-                      @click="handlePush(`${prevPath}/survey/c/attr/${scope.row.id}`)"></el-button>
+                    <el-button size="mini" icon="el-icon-setting" @click="handlePush(`${prevPath}/survey/c/attr/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="设计问卷" placement="top">
-                    <el-button size="mini" content="设计问卷" icon="el-icon-edit"
-                      @click="handlePush(`/v6/diaowen/dw-design/survey/${scope.row.id}`)"></el-button>
+                    <el-button size="mini" content="设计问卷" icon="el-icon-edit" @click="handlePush(`/v6/diaowen/dw-design/survey/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="答卷地址" placement="top">
-                    <el-button size="mini" icon="el-icon-share"
-                      @click="handlePush(`${prevPath}/survey/c/url/${scope.row.id}`)"></el-button>
+                    <el-button size="mini" icon="el-icon-share" @click="handlePush(`${prevPath}/survey/c/url/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="答卷数据" placement="top">
-                    <el-button size="mini" icon="el-icon-s-data"
-                      @click="handlePush(`${prevPath}/survey/d/data/${scope.row.id}`)"></el-button>
+                    <el-button size="mini" icon="el-icon-s-data" @click="handlePush(`${prevPath}/survey/d/data/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <el-tooltip effect="dark" content="预览问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-view"
-                      @click="handlePush(`/v6/diaowen/dw-preview-style/survey/${scope.row.id}`)"></el-button>
+                    <el-button size="mini" icon="el-icon-view" @click="handlePush(`/v6/diaowen/dw-preview-style/survey/${scope.row.id}`)"></el-button>
                   </el-tooltip>
                   <!--                  <el-tooltip effect="dark" content="复制问卷" placement="top">
                     <el-button size="mini" icon="el-icon-copy-document" @click="handleCopy(scope.$index, scope.row)"></el-button>
                   </el-tooltip>-->
                   <el-tooltip effect="dark" content="删除问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-delete"
-                      @click="handleDelete(scope.$index, scope.row)"></el-button>
+                    <el-button size="mini" icon="el-icon-delete" @click="handleDelete(scope.$index, scope.row)"></el-button>
                   </el-tooltip>
                 </el-button-group>
               </template>
             </el-table-column>
           </el-table>
           <div class="dw-pagination">
-            <el-pagination :page-size="pageSize" :current-page="currentPage" :total="total" background
-              layout="prev, pager, next" @current-change="handleCurrentChange">
+            <el-pagination
+              :page-size="pageSize"
+              :current-page="currentPage"
+              :total="total"
+              background
+              layout="prev, pager, next"
+              @current-change="handleCurrentChange"
+            >
             </el-pagination>
           </div>
         </div>
@@ -116,15 +118,15 @@
 
 <script>
 
-import { dwSurveyCreate, dwSurveyList } from '@/api/dw-survey'
-import { dwSurveyCopy, dwSurveyDelete } from '../../api/dw-survey'
+import {dwSurveyCreate, dwSurveyList} from '@/api/dw-survey'
+import {dwSurveyCopy, dwSurveyDelete} from '../../api/dw-survey'
 import DwSurveyDialog from './dw-data-comp/dw-answer-data-comp/components/DwSurveyDialog.vue'
 import DwAuthorized from '../../utils/dw-authorized'
 
 export default {
   name: 'DwSurveyList',
-  components: { DwSurveyDialog },
-  data() {
+  components: {DwSurveyDialog},
+  data () {
     return {
       tableData: [],
       pageSize: 10,
@@ -145,33 +147,33 @@ export default {
       prevPath: '/v6/dw'
     }
   },
-  mounted() {
+  mounted () {
     this.queryList(1)
     const routePath = this.$route.path
     if (routePath.indexOf('/v6/lr') >= 0) {
       this.prevPath = '/v6/lr/dw'
     }
     const loginCount = DwAuthorized.getLoginCount()
-    if (loginCount !== undefined && loginCount <= 1) {
+    if (loginCount!==undefined && loginCount<=1) {
       this.$refs.dwSurveyDialog.openDialog()
       DwAuthorized.setLoginCount(2)
     }
   },
   methods: {
-    handleCommand(command) {
-      this.form.id = null
-      this.form.name = null
+    handleCommand (command) {
+      this.form.id=null
+      this.form.name=null
       this.form.surveyType = command
       this.dialogTitle = '创建问卷'
       this.dialogFormVisible = true
     },
-    buttonClickA(href) {
+    buttonClickA (href) {
       window.location.href = href
     },
     handlePush: function (to) {
       this.$router.push(to)
     },
-    handleCopy(index, row) {
+    handleCopy (index, row) {
       console.log(index, row)
       this.form.id = row.id
       if (row.surveyNameText !== undefined && row.surveyNameText !== null) {
@@ -182,9 +184,9 @@ export default {
       this.dialogFormVisible = true
       this.dialogTitle = '复制问卷'
     },
-    handleDelete(index, row) {
-      this.$msgbox.confirm('确认删除此问卷吗？', '删除警告', { type: 'warning', confirmButtonText: '确认删除' }).then(() => {
-        const data = { id: [row.id] }
+    handleDelete (index, row) {
+      this.$msgbox.confirm('确认删除此问卷吗？', '删除警告', {type: 'warning', confirmButtonText: '确认删除'}).then(() => {
+        const data = {id: [row.id]}
         dwSurveyDelete(data).then((response) => {
           console.log(response)
           const httpResult = response.data
@@ -195,21 +197,21 @@ export default {
             this.$message.error('删除问卷失败')
           }
         })
-      }).catch(() => { })
+      }).catch(() => {})
     },
-    onReset() {
-      this.formInline = { surveyName: null, surveyState: null }
+    onReset () {
+      this.formInline = {surveyName: null, surveyState: null}
       this.queryList(1)
     },
-    onSubmit() {
+    onSubmit () {
       console.log('submit!')
       this.queryList(1)
     },
-    handleCurrentChange(val) {
+    handleCurrentChange (val) {
       this.queryList(val)
     },
-    queryList(pageNo) {
-      const { surveyName, surveyState } = this.formInline
+    queryList (pageNo) {
+      const {surveyName, surveyState} = this.formInline
       dwSurveyList(this.pageSize, pageNo, surveyName, surveyState).then((response) => {
         const resultData = response.data.data
         this.tableData = resultData
@@ -218,25 +220,21 @@ export default {
         this.pageSize = response.data.pageSize
       })
     },
-    handleDialogConfirm() {
-      if (!this.form.name || this.form.name.trim() === '') {
-        this.$message.warning('请输入问卷标题')
-        return
-      }
+    handleDialogConfirm () {
       if (this.form.id === null) {
         this.createSurvey()
       } else {
         this.copySurvey(this.form.id)
       }
     },
-    createSurvey() {
-      const data = { surveyName: this.form.name, surveyType: this.form.surveyType }
+    createSurvey () {
+      const data = {surveyName: this.form.name, surveyType: this.form.surveyType}
       dwSurveyCreate(data).then((response) => {
         const httpResult = response.data
         const resultData = httpResult.data
         if (httpResult.resultCode === 200) {
           this.dialogFormVisible = false
-          this.$confirm('问卷创建成功，点击“继续编辑问卷”进入问卷编辑。', '系统提示', { confirmButtonText: '继续编辑问卷' }).then(({ value }) => {
+          this.$confirm('问卷创建成功，点击“继续编辑问卷”进入问卷编辑。', '系统提示', {confirmButtonText: '继续编辑问卷'}).then(({value}) => {
             // window.location.href=`/static/diaowen/design.html?surveyId=${resultData.id}`
             this.$router.push(`/v6/diaowen/dw-design/survey/${resultData.id}`)
           }).catch(() => {
@@ -247,13 +245,13 @@ export default {
         }
       })
     },
-    copySurvey(surveyId) {
+    copySurvey (surveyId) {
       dwSurveyCopy(surveyId, this.form.name).then((response) => {
         const httpResult = response.data
         const resultData = httpResult.data
         if (httpResult.resultCode === 200) {
           this.dialogFormVisible = false
-          this.$confirm('问卷复制成功，点击“继续编辑问卷”进入问卷编辑。', '系统提示', { confirmButtonText: '继续编辑问卷' }).then(({ value }) => {
+          this.$confirm('问卷复制成功，点击“继续编辑问卷”进入问卷编辑。', '系统提示', {confirmButtonText: '继续编辑问卷'}).then(({value}) => {
             // window.location.href=`/static/diaowen/design.html?surveyId=${resultData.id}`
             this.$router.push(`/v6/diaowen/dw-design/survey/${resultData.id}`)
           }).catch(() => {
@@ -264,9 +262,9 @@ export default {
         }
       })
     },
-    createSurveyBtn() {
-      this.form.id = null
-      this.form.name = null
+    createSurveyBtn () {
+      this.form.id=null
+      this.form.name=null
       this.dialogTitle = '创建问卷'
       this.dialogFormVisible = true
     }
@@ -274,32 +272,27 @@ export default {
 }
 </script>
 <style scoped>
-.dw-table-form {
+.dw-table-form{
   background-color: white;
   padding: 20px;
   margin-bottom: 20px;
 }
-
-.dw-table {
+.dw-table{
   background: white;
   padding: 20px;
 }
-
-.dw-table .dw-table-title {
+.dw-table .dw-table-title{
   padding-bottom: 20px;
   border-bottom: 1px solid #f3f3f3;
 }
-
-.dw-table .dw-table-title h3 {
+.dw-table .dw-table-title h3{
   padding: 0px;
   margin: 0px;
 }
-
-.el-form-item {
+.el-form-item{
   margin-bottom: 0px;
 }
-
-.dw-pagination {
+.dw-pagination{
   padding-top: 20px;
   text-align: right;
 }
