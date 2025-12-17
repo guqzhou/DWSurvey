@@ -221,6 +221,10 @@ export default {
       })
     },
     handleDialogConfirm () {
+      if (!this.form.name || this.form.name.trim() === '') {
+        this.$message.warning('请输入问卷标题')
+        return
+      }
       if (this.form.id === null) {
         this.createSurvey()
       } else {
