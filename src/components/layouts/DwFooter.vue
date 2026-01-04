@@ -1,17 +1,9 @@
 <template>
   <div class="dw-footer-main">
-    <div>
-      <div v-show="footerInfo.siteUrl !=='' || footerInfo.siteName !=='' || footerInfo.siteIcp !==''">
-        <span><a :href="footerInfo.siteUrl" style="color: #333;"><strong>{{ footerInfo.siteName }}</strong></a>&nbsp;</span>
-        <span><a href="/" style="text-decoration: none;color: #333;">{{ footerInfo.siteIcp }}</a></span>
-      </div>
-      <div v-show="footerInfo.siteMail !=='' || footerInfo.sitePhone !==''">
-        <span>&nbsp;{{ footerInfo.siteMail }}&nbsp;{{ footerInfo.sitePhone }}</span>
-      </div>
-    </div>
-    <div>
-      <span>Powered by <a href="http://www.diaowen.net"><strong>DWSurvey</strong></a> {{ footerInfo.versionNumber }} Vue </span>
-      <span> © {{ footerInfo.years }} <a href="http://www.diaowen.net"><strong>调问网</strong></a></span>
+    <div class="footer-content">
+      <span class="footer-text" v-if="showBranding">
+        Power by <a href="http://www.diaowen.net" target="_blank">diaowen.net</a>
+      </span>
     </div>
   </div>
 </template>
@@ -21,10 +13,16 @@ import {dwFooterUtils} from '../dw-survey-comp/dw-utils/dw-common/dw-footer-util
 
 export default {
   name: 'DwFooter',
+  props: {
+    showBranding: {
+      type: Boolean,
+      default: false
+    }
+  },
   data () {
     return {
       footerInfo: {
-        siteName: '调问网',
+        siteName: '问卷调查管理系统',
         siteUrl: 'http://www.diaowen.net',
         siteIcp: '京ICP备13050030号-3',
         siteMail: 'service@diaowen.net',
@@ -52,15 +50,31 @@ export default {
 
 <style scoped>
 .dw-footer-main{
-  text-align: center;
-  font-size: 12px;
-  color: grey;
-  line-height: 30px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
+
+.footer-content {
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #606266;
+  line-height: 30px;
+}
+
 .dw-footer-main a{
   text-decoration: none;
-  color: grey;
+  color: #606266;
+  transition: color 0.3s ease;
+}
+
+.dw-footer-main a:hover {
+  color: #409eff;
 }
 </style>

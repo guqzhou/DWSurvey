@@ -61,7 +61,7 @@
 ### 产品介绍
 
 <p>
-调问网官网地址：
+问卷调查管理系统官网地址：
 <strong>
 <a href="https://www.diaowen.net" target="_blank">https://www.diaowen.net</a>
 </strong>

@@ -7,6 +7,7 @@
             <el-row type="flex" justify="space-between" align="middle">
               <el-col>
                 <div class="dw-dcs-main-survey-title-content">
+                  <el-button icon="el-icon-arrow-left" style="margin-right: 10px; border: none; font-size: 20px; padding: 0 10px; background: transparent;" @click="$router.push(`${prevPath}/survey`)"></el-button>
                   {{ survey.surveyName }}
                 </div>
               </el-col>
@@ -196,6 +197,8 @@ export default {
 .dw-dcs-main-survey-title-content{
   font-size: 26px;
   font-weight: 300;
+  display: flex;
+  align-items: center;
 }
 .dw-dcs-main-survey-step{
   padding: 0px;

@@ -11,10 +11,10 @@
           <dw-lr-aside-menu :is-collapse="isCollapse"></dw-lr-aside-menu>
         </div>
         <el-container :style="`padding-left: ${containerPaddingLeft}px;`" style="padding-top: 60px;">
-          <el-main style="padding: 0;">
-            <el-main style="padding: 20px;">
+          <el-main style="padding: 0;background-color: #f0f2f5;height: calc(100vh - 60px);overflow-x: hidden;overflow-y: auto;">
+            <div style="padding: 20px 20px 0 20px;">
               <router-view></router-view>
-            </el-main>
+            </div>
             <el-footer style="height: auto;"><dw-footer></dw-footer></el-footer>
           </el-main>
         </el-container>

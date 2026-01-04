@@ -6,7 +6,13 @@
           <div class="dw-header-main">
             <el-row type="flex" justify="space-between" align="middle">
               <el-col :span="4">
-                <dw-header-logo></dw-header-logo>
+                <div class="header-content-left">
+                  <div class="logo">
+                    <router-link :to="`${prevPath}/dw/survey`">
+                      <h1>问卷调查管理系统</h1>
+                    </router-link>
+                  </div>
+                </div>
               </el-col>
               <el-col :span="14">
                 <div style="padding-left: 60px;"><dw-nav-menu></dw-nav-menu></div>
@@ -41,14 +47,12 @@
 import DwNavMenu from '@/components/layouts/DwNavMenu.vue'
 import DwAuthorized from '@/utils/dw-authorized'
 import {logout} from '@/api/dw-login'
-import DwHeaderLogo from './DwHeaderLogo.vue'
 import SwitchLayoutDialog from './components/SwitchLayoutDialog.vue'
 
 export default {
   name: 'DwHeader',
   components: {
     SwitchLayoutDialog,
-    DwHeaderLogo,
     'dw-nav-menu': DwNavMenu
   },
   data () {
@@ -88,6 +92,14 @@ export default {
 }
 </script>
 
+<style>
+@font-face {
+  font-family: 'AlimamaShuHeiTi-Bold';
+  src: url('/static/fonts/AlimamaShuHeiTi-Bold.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+</style>
 <style scoped>
 .dw-header-row{
   background-color: var(--dw-primary-bg-color);
@@ -107,5 +119,23 @@ export default {
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+
+.dw-header-main .header-content-left {
+  display: flex;
+  line-height: 60px;
+}
+
+.dw-header-main .header-content-left .logo img{
+  vertical-align: middle;
+}
+.dw-header-main .header-content-left .logo h1{
+  display: inline-block;
+  margin: 0 0 0 0px;
+  color: #fff;
+  font-weight: 400;
+  font-size: 24px;
+  vertical-align: top;
+  font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
 }
 </style>

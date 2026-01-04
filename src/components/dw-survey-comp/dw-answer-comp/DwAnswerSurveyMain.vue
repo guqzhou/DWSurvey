@@ -98,7 +98,7 @@ export default {
           if (this.survey!==null) this.survey.answerCheckResult = this.answerCheckResult
         }
         const surveyName = survey.surveyNameObj.dwText
-        document.title = surveyName+' - 调问网'
+        document.title = surveyName+' - 问卷调查管理系统'
         // 以服务的方式调用的 Loading 需要异步关闭
         this.$nextTick(() => { loadingInstance.close() })
       }, (answerCheckResult) => {

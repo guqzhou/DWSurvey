@@ -91,7 +91,7 @@ export default {
   data () {
     return {
       form: {
-        siteName: '调问网',
+        siteName: '问卷调查管理系统',
         // # 站点名称，对应的URL地址
         siteUrl: 'http://www.diaowen.net',
         // # 站点备案号

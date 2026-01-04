@@ -45,6 +45,7 @@
             mode="horizontal"
             @select="handleSelect"
           >
+            <el-menu-item :index="`${prevPath}/dw/survey`">返回列表</el-menu-item>
             <el-menu-item :index="`${prevPath}/dw/survey`">我的项目</el-menu-item>
             <el-menu-item :index="`${prevPath}/dw/survey/d/chart/${$route.params.dwSurveyId}`">数据统计</el-menu-item>
             <el-menu-item :index="`${prevPath}/dw/survey/c/url/${$route.params.dwSurveyId}`">答卷收集</el-menu-item>
@@ -72,7 +73,7 @@ export default {
   },
   data () {
     return {
-      logoTitle: '调问网-全新问卷编辑器',
+      logoTitle: '问卷调查管理系统',
       logoTitleNote: '拖动或点击控件即可加入新题目',
       switchValue: '上下',
       defActive: `/v6/diaowen/dw-design/survey/${this.$route.params.dwSurveyId}`,
@@ -91,7 +92,7 @@ export default {
         dwFooterUtils.isLayoutLr((footerInfo) => { this.prevPath = '/v6/lr' })
       })
       getSurveyTypeName(this.survey)
-      this.logoTitle = `调问网-全新${this.survey.surveyTypeSimpleName}编辑器`
+      this.logoTitle = `问卷调查管理系统-全新${this.survey.surveyTypeSimpleName}编辑器`
     },
     handleSelect (key, keyPath) {
       console.log(key, keyPath)

@@ -1,7 +1,7 @@
 <template>
   <div class="dw-footer-main">
     <div>
-      <span>Powered by <a href="http://www.diaowen.net"><strong>DWSurvey</strong></a> {{ footerInfo.versionNumber }} Vue </span>
+      <span></span>
     </div>
   </div>
 </template>
@@ -14,7 +14,7 @@ export default {
   data () {
     return {
       footerInfo: {
-        siteName: '调问网',
+        siteName: '问卷调查管理系统',
         siteUrl: 'http://www.diaowen.net',
         siteIcp: '京ICP备13050030号-3',
         siteMail: 'service@diaowen.net',

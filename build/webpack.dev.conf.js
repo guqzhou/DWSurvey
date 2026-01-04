@@ -31,6 +31,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
     hot: true,
     contentBase: false, // since we use CopyWebpackPlugin.
     compress: true,
+    disableHostCheck: true,
     host: HOST || config.dev.host,
     port: PORT || config.dev.port,
     open: config.dev.autoOpenBrowser,
@@ -68,6 +69,8 @@ const devWebpackConfig = merge(baseWebpackConfig, {
   ]
 })
 
+const os = require('os')
+
 module.exports = new Promise((resolve, reject) => {
   portfinder.basePort = process.env.PORT || config.dev.port
   portfinder.getPort((err, port) => {
@@ -79,10 +82,36 @@ module.exports = new Promise((resolve, reject) => {
       // add port to devServer config
       devWebpackConfig.devServer.port = port
 
+      // Find external IPv4
+      let hostIP = devWebpackConfig.devServer.host
+      let messages = [
+        `Your application is running here: `,
+        ` - Local:   http://localhost:${port}`
+      ]
+      
+      if (hostIP === '0.0.0.0') {
+        try {
+          const interfaces = os.networkInterfaces()
+          for (const devName in interfaces) {
+            const iface = interfaces[devName]
+            for (let i = 0; i < iface.length; i++) {
+              const alias = iface[i]
+              if (alias.family === 'IPv4' && alias.address !== '127.0.0.1' && !alias.internal) {
+                messages.push(` - Network: http://${alias.address}:${port}`)
+              }
+            }
+          }
+        } catch (e) {
+          hostIP = 'localhost'
+        }
+      } else {
+        messages.push(` - Network: http://${hostIP}:${port}`)
+      }
+
       // Add FriendlyErrorsPlugin
       devWebpackConfig.plugins.push(new FriendlyErrorsPlugin({
         compilationSuccessInfo: {
-          messages: [`Your application is running here: http://${devWebpackConfig.devServer.host}:${port}`],
+          messages: messages,
         },
         onErrors: config.dev.notifyOnErrors
         ? utils.createNotifierCallback()

@@ -7,21 +7,21 @@
   "glyphs": [
     {
       "icon_id": "26127673",
-      "name": "单选-调问网",
+      "name": "单选-问卷调查管理系统",
       "font_class": "danxuan",
       "unicode": "e603",
       "unicode_decimal": 58883
     },
     {
       "icon_id": "26129757",
-      "name": "多选-调问网",
+      "name": "多选-问卷调查管理系统",
       "font_class": "duoxuan",
       "unicode": "e605",
       "unicode_decimal": 58885
     },
     {
       "icon_id": "26129758",
-      "name": "填空-调问网",
+      "name": "填空-问卷调查管理系统",
       "font_class": "tiankong",
       "unicode": "e606",
       "unicode_decimal": 58886

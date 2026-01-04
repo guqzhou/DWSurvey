@@ -1,19 +1,15 @@
 <template>
-  <div id="dw-layout" style="height: 100vh;" class="dw-layout-body">
-    <el-container>
-      <el-container style="padding: 0px;height: calc(100vh - 80px);">
-        <el-header height="80" style="padding: 0px;">
-          <dw-header-login></dw-header-login>
-        </el-header>
-        <el-container style="z-index: 1;">
-          <el-container>
-            <el-main style="padding: 20px 0px;">
-              <router-view></router-view>
-            </el-main>
-          </el-container>
-        </el-container>
+  <div id="dw-layout" style="height: 100vh; overflow: hidden;" class="dw-layout-body">
+    <el-container style="height: 100vh; overflow: hidden;">
+      <el-header height="60" style="padding: 0px; background: transparent;">
+        <dw-header-login></dw-header-login>
+      </el-header>
+      <el-container style="height: calc(100vh - 90px); overflow: hidden;">
+        <el-main style="padding: 0; overflow: hidden;">
+          <router-view></router-view>
+        </el-main>
       </el-container>
-      <el-footer height="80" class="dw-footer-container"><dw-footer></dw-footer></el-footer>
+      <el-footer height="30" class="dw-footer-container"><dw-footer :show-branding="true"></dw-footer></el-footer>
     </el-container>
   </div>
 </template>
@@ -55,8 +51,9 @@ export default {
   bottom: 0px;
   width: 100%;
   text-align: center;
-  background: #F1F1F1;
-  padding-top: 20px;
+  background: transparent;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 .dw-layout-body{
   background-image: url("/static/diaowen/images/style-model/login_bg/1.jpg");

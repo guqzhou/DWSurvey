@@ -1,30 +1,22 @@
 <template>
   <div id="loginPage" :style="{height: pageH, backgroundImage: pageBackgroundImage}">
-    <el-row :gutter="0">
-      <el-col :span="24">
-        <div class="loginFormContent">
-          <div style="text-align: center;">
-            <div v-if="surveyStyle.anLoginTitle === null">
-              <h3>欢迎登录</h3>
-            </div>
-            <div v-else>
-              <h3>{{ surveyStyle.anLoginTitle }}</h3>
-              <div>
-                <el-tag v-if="surveyStyle.anLoginTitleNote === null" type="success">请登录再作答此问卷</el-tag>
-                <div v-else style="font-size: 14px;color: #a1a2a2;">{{ surveyStyle.anLoginTitleNote }}</div>
-              </div>
-            </div>
-          </div>
-          <div style="padding: 10px;" class="dw-tabs-login">
-            <el-tabs v-model="tabType" @tab-click="handleClick">
-              <el-tab-pane v-if="loginProp.loginPwd" label="账户密码登录" name="pwd">
-                <dw-login-pwd @login="login"></dw-login-pwd>
-              </el-tab-pane>
-            </el-tabs>
+    <div class="loginFormContent" :class="{'shake': isShake}">
+      <div class="login-title-section">
+        <div v-if="surveyStyle.anLoginTitle === null">
+          <h2 class="login-title">欢迎登录</h2>
+        </div>
+        <div v-else>
+          <h2 class="login-title">{{ surveyStyle.anLoginTitle }}</h2>
+          <div class="login-subtitle">
+            <span v-if="surveyStyle.anLoginTitleNote === null">请登录再作答此问卷</span>
+            <span v-else>{{ surveyStyle.anLoginTitleNote }}</span>
           </div>
         </div>
-      </el-col>
-    </el-row>
+      </div>
+      <div class="dw-tabs-login">
+        <dw-login-pwd @login="login" @error="handleLoginError"></dw-login-pwd>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -34,7 +26,7 @@ import {msgError} from '../utils/dw-msg'
 import {answerLoginSurveyInfo, dwLogin} from '../api/dw-login'
 import DwLoginPwd from '../components/common/dw-login/dwLoginPwd'
 import {getBrowser} from '../utils/dw-common'
-import {dwFooterUtils} from '../components/dw-survey-comp/dw-utils/dw-common/dw-footer-util'
+
 export default {
   name: 'Login',
   components: {DwLoginPwd},
@@ -43,7 +35,7 @@ export default {
       tabType: 'pwd',
       loading: false,
       surveyName: '',
-      pageH: '600px',
+      pageH: '100%',
       pageBackgroundImage: '',
       surveyStyle: {
         surveyId: null,
@@ -58,14 +50,20 @@ export default {
         loginPhone: true,
         loginPwd: true,
         register: true
-      }
+      },
+      isShake: false
     }
   },
   mounted () {
-    this.pageH = window.height
     this.load()
   },
   methods: {
+    handleLoginError () {
+      this.isShake = true
+      setTimeout(() => {
+        this.isShake = false
+      }, 820)
+    },
     load () {
       const query = this.$route.query
       if (query.hasOwnProperty('sid')) {
@@ -88,7 +86,6 @@ export default {
             }
           }
         })
-        this.pageH = `${window.innerHeight}px`
       }
       const browser = getBrowser()
       console.debug('browser', browser)
@@ -116,10 +113,10 @@ export default {
           if (query.hasOwnProperty('sid')) {
             this.$router.push(`/diaowen/${query.sid}`)
           } else {
-            dwFooterUtils.setLayout('lr')
             this.$router.push('/')
           }
         } else {
+          this.handleLoginError()
           if (type !== 'weixin') {
             if (resultData.hasOwnProperty('httpResult') && resultData.httpResult!=null && resultData.httpResult.hasOwnProperty('resultMsg')) {
               const resultMsg = resultData.httpResult.resultMsg
@@ -135,6 +132,8 @@ export default {
             }
           }
         }
+      }).catch(() => {
+        this.handleLoginError()
       })
     }
   }
@@ -147,23 +146,117 @@ export default {
   -moz-background-size: cover;
   background-size: cover;
   background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.loginFormContent{
-  width: 320px;
-  margin: 0px auto;
+
+.loginFormContent {
+  width: 280px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.6s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.loginFormContent{
-  padding: 20px;
-  margin-top: 50px;
-  background-color: white;
-  border: 1px solid gainsboro;
-  border-radius: 3px;
+
+.loginFormContent.shake {
+  animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
 }
-.dw-tabs-login /deep/
-.el-tabs__nav-wrap
-.el-tabs__nav-scroll{
+
+.loginFormContent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.login-title-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.dw-tabs-login {
+  padding: 0;
+}
+
+.dw-tabs-login /deep/ .el-tabs__header {
+  margin: 0 0 20px 0;
+}
+
+.dw-tabs-login /deep/ .el-tabs__nav-wrap .el-tabs__nav-scroll{
   width: 100%;
   display: flex;
   justify-content: space-around;
+}
+
+.dw-tabs-login /deep/ .el-tabs__item {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.dw-tabs-login /deep/ .el-tabs__item.is-active {
+  color: #ffffff;
+}
+
+.dw-tabs-login /deep/ .el-tabs__active-bar {
+  background-color: #ffffff;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .loginFormContent {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
 }
 </style>

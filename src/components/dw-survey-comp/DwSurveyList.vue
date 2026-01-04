@@ -2,7 +2,7 @@
   <div>
     <el-row>
       <el-col :span="24">
-        <div class="dw-table-form" style="padding-left: 60px;">
+        <div class="dw-table-form">
           <el-form :inline="true" :model="formInline" class="dw-form-inline" size="medium">
             <el-form-item label="问卷标题">
               <el-input v-model="formInline.surveyName" placeholder="请输入查询的问卷标题" clearable></el-input>
@@ -29,60 +29,58 @@
               </el-col>
             </el-row>
           </div>
-          <el-table
-            :data="tableData"
-            stripe
-            style="width: 100%"
-          >
-            <el-table-column type="selection" width="55"></el-table-column>
-            <el-table-column label="问卷" prop="surveyName">
-            </el-table-column>
-            <el-table-column label="答卷数" width="130">
-              <template slot-scope="scope">
-                <span>{{ scope.row.answerNum!=null ? scope.row.answerNum:0 }}&nbsp;份</span>
-              </template>
-            </el-table-column>
-            <el-table-column label="状态" width="80">
-              <template slot-scope="scope">
-                <el-tag v-if="scope.row.surveyState === 0">设计中</el-tag>
-                <el-tag v-else-if="scope.row.surveyState === 1" type="success">收集中</el-tag>
-                <el-tag v-else-if="scope.row.surveyState === 2" type="info">收集结束</el-tag>
-                <el-tag v-else disable-transitions style="margin-left: 10px">未知</el-tag>
-              </template>
-            </el-table-column>
-            <el-table-column label="创建时间" width="180">
-              <template slot-scope="scope">
-                <span>{{ scope.row.createDate }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column label="操作" width="280">
-              <template slot-scope="scope">
-                <el-button-group>
-                  <el-tooltip effect="dark" content="问卷属性" placement="top">
-                    <el-button size="mini" icon="el-icon-setting" @click="handlePush(`${prevPath}/survey/c/attr/${scope.row.id}`)"></el-button>
-                  </el-tooltip>
-                  <el-tooltip effect="dark" content="设计问卷" placement="top">
-                    <el-button size="mini" content="设计问卷" icon="el-icon-edit" @click="handlePush(`/v6/diaowen/dw-design/survey/${scope.row.id}`)"></el-button>
-                  </el-tooltip>
-                  <el-tooltip effect="dark" content="答卷地址" placement="top">
-                    <el-button size="mini" icon="el-icon-share" @click="handlePush(`${prevPath}/survey/c/url/${scope.row.id}`)"></el-button>
-                  </el-tooltip>
-                  <el-tooltip effect="dark" content="答卷数据" placement="top">
-                    <el-button size="mini" icon="el-icon-s-data" @click="handlePush(`${prevPath}/survey/d/data/${scope.row.id}`)"></el-button>
-                  </el-tooltip>
-                  <el-tooltip effect="dark" content="预览问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-view" @click="handlePush(`/v6/diaowen/dw-preview-style/survey/${scope.row.id}`)"></el-button>
-                  </el-tooltip>
-                  <!--                  <el-tooltip effect="dark" content="复制问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-copy-document" @click="handleCopy(scope.$index, scope.row)"></el-button>
-                  </el-tooltip>-->
-                  <el-tooltip effect="dark" content="删除问卷" placement="top">
-                    <el-button size="mini" icon="el-icon-delete" @click="handleDelete(scope.$index, scope.row)"></el-button>
-                  </el-tooltip>
-                </el-button-group>
-              </template>
-            </el-table-column>
-          </el-table>
+          <div v-loading="loading">
+            <el-row v-if="tableData.length > 0" :gutter="20">
+              <el-col v-for="(item, index) in tableData" :key="index" :xs="24" :sm="12" :md="8" :lg="6" :xl="4" style="margin-bottom: 20px;">
+                <el-card class="box-card survey-card" shadow="hover" :body-style="{ padding: '0px' }">
+                  <div class="survey-card-header">
+                    <div style="font-size: 14px;">
+                      状态：
+                      <el-tag v-if="item.surveyState === 0" size="mini">设计中</el-tag>
+                      <el-tag v-else-if="item.surveyState === 1" size="mini" type="success">收集中</el-tag>
+                      <el-tag v-else-if="item.surveyState === 2" size="mini" type="info">收集结束</el-tag>
+                      <el-tag v-else size="mini" disable-transitions style="margin-left: 10px">未知</el-tag>
+                    </div>
+                    <div class="survey-opt">
+                      <el-dropdown trigger="click" @command="handleCommandOpt($event, item, index)">
+                        <span class="el-dropdown-link">
+                          <i class="el-icon-more"></i>
+                        </span>
+                        <el-dropdown-menu slot="dropdown">
+                          <el-dropdown-item command="edit" icon="el-icon-edit">设计问卷</el-dropdown-item>
+                          <el-dropdown-item command="publish" icon="el-icon-video-play">发布/停止</el-dropdown-item>
+                          <el-dropdown-item command="preview" icon="el-icon-view">预览问卷</el-dropdown-item>
+                          <el-dropdown-item command="copy" icon="el-icon-document-copy">复制问卷</el-dropdown-item>
+                          <el-dropdown-item command="delete" icon="el-icon-delete" divided style="color: #F56C6C;">删除问卷</el-dropdown-item>
+                        </el-dropdown-menu>
+                      </el-dropdown>
+                    </div>
+                  </div>
+                  <div class="survey-content">
+                    <h3 class="survey-title" @click="handlePush(`/v6/diaowen/dw-design/survey/${item.id}`)">{{ item.surveyName }}</h3>
+                    <div class="survey-meta">
+                      <div class="meta-item">
+                        <span class="label">答卷数</span>
+                        <span class="value">{{ item.answerNum!=null ? item.answerNum:0 }}</span>
+                      </div>
+                      <div class="meta-item">
+                        <span class="label">创建时间</span>
+                        <span class="value">{{ item.createDate ? item.createDate.split(' ')[0] : '' }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="survey-footer">
+                    <el-button-group class="survey-btn-group">
+                      <el-button size="small" icon="el-icon-edit" @click="handlePush(`/v6/diaowen/dw-design/survey/${item.id}`)">设计</el-button>
+                      <el-button size="small" icon="el-icon-s-data" @click="handlePush(`${prevPath}/survey/d/data/${item.id}`)">数据</el-button>
+                      <el-button size="small" icon="el-icon-share" @click="handlePush(`${prevPath}/survey/c/url/${item.id}`)">分享</el-button>
+                    </el-button-group>
+                  </div>
+                </el-card>
+              </el-col>
+            </el-row>
+            <el-empty v-else description="暂无问卷数据"></el-empty>
+          </div>
           <div class="dw-pagination">
             <el-pagination
               :page-size="pageSize"
@@ -144,7 +142,8 @@ export default {
         surveyType: 'survey'
       },
       formLabelWidth: '120px',
-      prevPath: '/v6/dw'
+      prevPath: '/v6/dw',
+      loading: false
     }
   },
   mounted () {
@@ -207,17 +206,34 @@ export default {
       console.log('submit!')
       this.queryList(1)
     },
+    handleCommandOpt (command, row, index) {
+      if (command === 'edit') {
+        this.handlePush(`/v6/diaowen/dw-design/survey/${row.id}`)
+      } else if (command === 'preview') {
+        this.handlePush(`/v6/diaowen/dw-preview-style/survey/${row.id}`)
+      } else if (command === 'copy') {
+        this.handleCopy(index, row)
+      } else if (command === 'delete') {
+        this.handleDelete(index, row)
+      } else if (command === 'publish') {
+        this.handlePush(`${this.prevPath}/survey/c/url/${row.id}`)
+      }
+    },
     handleCurrentChange (val) {
       this.queryList(val)
     },
     queryList (pageNo) {
       const {surveyName, surveyState} = this.formInline
+      this.loading = true
       dwSurveyList(this.pageSize, pageNo, surveyName, surveyState).then((response) => {
         const resultData = response.data.data
         this.tableData = resultData
         this.total = response.data.total
         this.currentPage = response.data.current
         this.pageSize = response.data.pageSize
+        this.loading = false
+      }).catch(() => {
+        this.loading = false
       })
     },
     handleDialogConfirm () {
@@ -278,8 +294,7 @@ export default {
 <style scoped>
 .dw-table-form{
   background-color: white;
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 20px 20px 0 20px;
 }
 .dw-table{
   background: white;
@@ -287,7 +302,7 @@ export default {
 }
 .dw-table .dw-table-title{
   padding-bottom: 20px;
-  border-bottom: 1px solid #f3f3f3;
+  /*border-bottom: 1px solid #f3f3f3;*/
 }
 .dw-table .dw-table-title h3{
   padding: 0px;
@@ -300,4 +315,92 @@ export default {
   padding-top: 20px;
   text-align: right;
 }
+
+.survey-card {
+  transition: all 0.3s;
+  border: 1px solid #e8e8e8;
+}
+.survey-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+}
+.survey-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 15px 0 15px;
+}
+.survey-status .el-tag {
+  border-radius: 2px;
+}
+.survey-opt .el-dropdown-link {
+  cursor: pointer;
+  color: #909399;
+  font-size: 16px;
+}
+.survey-opt .el-dropdown-link:hover {
+  color: var(--dw-primary-theme-color);
+}
+.survey-content {
+  padding: 10px 15px 15px 15px;
+  cursor: pointer;
+}
+.survey-title {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #303133;
+  font-weight: 500;
+  line-height: 1.4;
+  height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.survey-title:hover {
+  color: var(--dw-primary-theme-color);
+}
+.survey-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #909399;
+  font-size: 12px;
+  margin-top: 15px;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+.meta-item .label {
+  margin-bottom: 4px;
+}
+.meta-item .value {
+  color: #606266;
+  font-weight: 500;
+}
+.survey-footer {
+  border-top: 1px solid #f2f6fc;
+  background-color: #f9fafc;
+}
+.survey-btn-group {
+  width: 100%;
+  display: flex;
+}
+.survey-btn-group .el-button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  color: #606266;
+  padding: 12px 0;
+}
+.survey-btn-group .el-button:not(:last-child) {
+  border-right: 1px solid #ebeef5;
+}
+.survey-btn-group .el-button:hover {
+  color: var(--dw-primary-theme-color);
+  background-color: #ecf5ff;
+}
+
 </style>
